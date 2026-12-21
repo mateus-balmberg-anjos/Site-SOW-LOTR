@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquivo de Mordor</title><meta name="color-scheme" content="dark"><style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+:root{
+--ink:#0d0a08;--soot:#15110e;--stone:#1d1814;--stone2:#272019;--iron:#3b3632;--iron-l:#7a736b;--ash:#a59c8f;
+--leather:#3d2617;--leather-l:#5a3a24;
+--parch:#d9c7a0;--parch2:#cdb88c;--parch-edge:#a88f62;--pink:#2b1d11;--pink-soft:#5b4630;
+--blood:#8e1b12;--blood-l:#c0362a;--gold:#b0904f;--gold-d:#7d6637;
+--serif:'EB Garamond',Georgia,'Times New Roman',serif;--caps:'Cinzel','Trajan Pro',Georgia,serif;
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--stain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:#d8cfc2;font:400 18px/1.6 var(--serif);min-height:100vh;
+background-image:var(--noise),radial-gradient(ellipse at 70% -10%,#2a1a12 0,transparent 55%),radial-gradient(ellipse at 10% 110%,#1f0d0a 0,transparent 50%);background-attachment:fixed}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--caps);font-weight:600;letter-spacing:.04em;margin:0}
+.sc{font-family:var(--caps);font-size:.72em;letter-spacing:.16em;text-transform:uppercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- espinha (navegação) ---------- */
+.spine{position:fixed;inset:0 auto 0 0;width:248px;z-index:20;display:flex;flex-direction:column;
+background:var(--leather);background-image:var(--noise),linear-gradient(90deg,#2a190e,#4a2e1b 40%,#3a2314);
+border-right:1px solid #120b06;box-shadow:inset -8px 0 18px rgba(0,0,0,.55)}
+.spine::before,.spine::after{content:"";position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(201,165,106,.35)}
+.spine::before{left:10px}.spine::after{right:10px}
+.spine-head{padding:28px 26px 18px;border-bottom:1px solid rgba(0,0,0,.4);text-align:center}
+.spine-head a{text-decoration:none;color:var(--gold)}
+.spine-head .t{font:700 15px/1.25 var(--caps);letter-spacing:.2em;display:block}
+.spine-head .s{font:italic 14px/1.3 var(--serif);color:#c4ab7d;display:block;margin-top:6px}
+.eye{display:block;margin:0 auto 12px;width:46px;height:26px}
+.spine ol{list-style:none;margin:0;padding:14px 0;flex:1;overflow:auto}
+.spine li a{display:grid;grid-template-columns:42px 1fr;align-items:baseline;gap:4px;padding:11px 22px 11px 26px;text-decoration:none;color:#d6c3a0;border-left:3px solid transparent;min-height:44px}
+.spine li a .n{font:600 13px/1 var(--caps);color:var(--gold-d);letter-spacing:.08em}
+.spine li a .l{font:500 17px/1.2 var(--serif)}
+.spine li a:hover{background:rgba(0,0,0,.18);color:#f0e2c4}
+.spine li a[aria-current=page]{border-left-color:var(--blood-l);background:rgba(0,0,0,.32);color:#fff1d6}
+.spine li a[aria-current=page] .n{color:var(--blood-l)}
+.spine-foot{padding:14px 24px 22px;font:italic 13px/1.4 var(--serif);color:#a88d63;border-top:1px solid rgba(0,0,0,.4)}
+.topbar{display:none}
+main{margin-left:248px;min-height:100vh}
+.chapter{display:none;padding:56px clamp(20px,5vw,72px) 96px;max-width:1240px}
+.chapter.on{display:block;animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:960px){
+ .spine{transform:translateX(-100%);transition:transform .25s ease;width:min(300px,86vw)}
+ .spine.open{transform:none}
+ main{margin-left:0}
+ .topbar{display:flex;position:sticky;top:0;z-index:15;align-items:center;gap:12px;padding:8px 14px;background:#24160d;background-image:var(--noise);border-bottom:1px solid #000;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+ .topbar button{min-height:44px;min-width:44px;background:transparent;border:1px solid var(--gold-d);color:var(--gold);border-radius:2px;font:600 12px/1 var(--caps);letter-spacing:.14em;padding:0 12px;cursor:pointer}
+ .topbar .cur{font:600 14px/1.2 var(--caps);letter-spacing:.1em;color:#e7d3ad;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:19;display:none}
+ .scrim.on{display:block}
+ .chapter{padding-top:32px}
+}
+
+/* ---------- elementos comuns ---------- */
+.chead{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:end;margin-bottom:44px;padding-bottom:26px;border-bottom:1px solid #3a2c20;position:relative}
+.chead::after{content:"";position:absolute;left:0;bottom:-4px;width:120px;height:3px;background:var(--blood)}
+.chead .num{font:400 clamp(64px,10vw,120px)/.8 var(--caps);color:var(--blood);text-shadow:0 0 30px rgba(142,27,18,.35);grid-row:span 2}
+.chead .kicker{color:var(--gold);}
+.chead h1{font-size:clamp(30px,4.4vw,54px);line-height:1.02;color:#efe1c4;font-weight:600}
+.chead .epi{grid-column:1/-1;font-style:italic;color:#ab9f8c;max-width:46em;margin:14px 0 0;font-size:19px}
+@media(max-width:600px){.chead{grid-template-columns:1fr}.chead .num{grid-row:auto}}
+
+.parch{position:relative;color:var(--pink);background-color:var(--parch);
+background-image:var(--stain),var(--noise),radial-gradient(ellipse at center,rgba(255,248,225,.35),transparent 70%);
+box-shadow:inset 0 0 60px rgba(97,62,24,.55),inset 0 0 6px rgba(60,35,10,.6),0 14px 40px rgba(0,0,0,.6);border-radius:3px}
+.parch a{color:var(--blood)}
+.iron{position:relative;background:#1e1b19;background-image:var(--noise),linear-gradient(180deg,#2c2926,#1a1715);border:1px solid #4a4440;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.5);border-radius:3px}
+.iron::before,.iron::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a928a,#3a3531 70%);top:9px;left:9px;box-shadow:calc(100% * 0) 0 0}
+.iron::after{left:auto;right:9px}
+.stone{background:var(--stone);background-image:var(--noise);border:1px solid #2f2720;border-radius:3px}
+.drop::first-letter{float:left;font:600 3.4em/.82 var(--caps);color:var(--blood);padding:6px 10px 0 0}
+.tag{display:inline-block;font:600 10.5px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px 4px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.t-ok{color:#5f7a3a}.parch .t-ok{color:#3f5a22}
+.t-rel{color:var(--gold)}.parch .t-rel{color:#7a5a1d}
+.t-unk{color:var(--iron-l)}.parch .t-unk{color:#6b5d4b}
+.t-leg{color:var(--blood-l)}.parch .t-leg{color:var(--blood)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font:600 12.5px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;border-radius:2px;cursor:pointer;border:1px solid var(--gold-d);background:linear-gradient(180deg,#3a2a1a,#241810);color:#e8cf96}
+.btn:hover{border-color:var(--gold);color:#fff0c8}
+.btn.red{background:linear-gradient(180deg,#7a1810,#4c0e09);border-color:#a32a1e;color:#f5dcc4}
+.btn.ghost{background:transparent}
+.parch .btn{background:transparent;color:var(--pink);border-color:var(--pink-soft)}
+.parch .btn:hover{background:rgba(43,29,17,.08)}
+.parch .btn[aria-pressed=true]{background:var(--pink);color:var(--parch)}
+.pill{min-height:40px;padding:8px 13px;border:1px solid #4d4136;background:rgba(0,0,0,.25);color:#cfc3b0;border-radius:2px;cursor:pointer;font:500 15px/1.1 var(--serif)}
+.pill:hover{border-color:var(--gold-d)}
+.pill[aria-pressed=true]{border-color:var(--blood-l);background:rgba(142,27,18,.28);color:#fff0dc}
+.parch .pill{border-color:#a08a63;background:rgba(255,250,235,.25);color:var(--pink)}
+.parch .pill[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--parch)}
+input[type=search],input[type=text],input[type=number],select{min-height:44px;padding:8px 12px;font:400 17px/1.2 var(--serif);border-radius:2px;border:1px solid #4d4136;background:#120e0b;color:#ece0cc}
+.parch input,.parch select{background:rgba(255,250,235,.45);border-color:#9b8560;color:var(--pink)}
+.gloss{font-style:italic;color:var(--blood);font-size:16px;line-height:1.45}
+.note-red{border-left:3px solid var(--blood);padding:4px 0 4px 16px;color:#c9b9a2;font-style:italic}
+hr.orn{border:0;height:18px;margin:48px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cpath d='M0 9h46M74 9h46' stroke='%237d6637'/%3E%3Cpath d='M60 2l7 7-7 7-7-7z' fill='none' stroke='%23b0904f'/%3E%3Ccircle cx='60' cy='9' r='2' fill='%238e1b12'/%3E%3C/svg%3E") center/120px 18px no-repeat}
+
+/* ---------- 0. Registro (índice) ---------- */
+.register{padding:clamp(26px,5vw,56px)}
+.register .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--pink);padding-bottom:14px}
+.register h2{font-size:clamp(22px,3vw,32px)}
+.ledger{width:100%;border-collapse:collapse;margin-top:6px}
+.ledger th{font:600 11px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:14px 10px 10px;color:var(--pink-soft);border-bottom:1px solid var(--pink-soft)}
+.ledger td{padding:16px 10px;border-bottom:1px dotted #8e7754;vertical-align:top}
+.ledger tr{cursor:pointer}
+.ledger tbody tr:hover td{background:rgba(142,27,18,.07)}
+.ledger .rn{font:600 22px/1 var(--caps);color:var(--blood);width:64px}
+.ledger .ch{font:600 19px/1.2 var(--caps);letter-spacing:.03em}
+.ledger .ch a{color:var(--pink);text-decoration:none}
+.ledger .fm{font-style:italic;color:var(--pink-soft);white-space:nowrap}
+.ledger .ds{color:#4a3826}
+@media(max-width:700px){.ledger thead{display:none}.ledger tr{display:grid;grid-template-columns:52px 1fr}.ledger td{border:0;padding:6px}.ledger tr{border-bottom:1px dotted #8e7754;padding:10px 0}.ledger .ds{grid-column:2}.ledger .fm{grid-column:2}}
+.preface{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:56px}
+@media(max-width:860px){.preface{grid-template-columns:1fr}}
+.preface p{margin:0 0 14px}
+.seals{display:flex;flex-direction:column;gap:14px}
+.seals div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+
+/* ---------- I. Recrutamento ---------- */
+.manuscript{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 36px}
+@media(max-width:1100px){.manuscript{grid-template-columns:1fr}.margin{display:none}}
+.plate{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:30px;margin-bottom:26px}
+@media(max-width:700px){.plate{grid-template-columns:1fr;padding:22px}}
+.plate .fig{border:1px solid #8b7450;background:rgba(255,250,235,.2);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.plate .fig svg{width:100%;height:auto}
+.plate .fig figcaption{font:italic 13px/1.2 var(--serif);color:var(--pink-soft);margin-top:6px;text-align:center}
+@media(max-width:700px){.plate .fig{max-width:220px;aspect-ratio:auto}}
+.plate .lam{font:600 11px/1 var(--caps);letter-spacing:.2em;color:var(--blood);text-transform:uppercase}
+.plate h3{font-size:24px;margin:8px 0 12px;color:var(--pink)}
+.plate p{margin:0 0 10px}
+.plate ul{margin:6px 0 0;padding-left:20px}
+.plate li{margin-bottom:6px}
+.margin .gloss{position:relative;padding-top:10px;margin-bottom:200px;border-top:1px solid rgba(142,27,18,.4)}
+.margin .gloss b{font-style:normal;font:600 11px/1 var(--caps);letter-spacing:.16em;display:block;margin-bottom:6px}
+.fate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#8b7450;border:1px solid #8b7450;margin-top:14px}
+.fate div{background:var(--parch);background-image:var(--noise);padding:14px}
+.fate h4{font-size:14px;letter-spacing:.12em;color:var(--blood);margin-bottom:6px}
+.fate p{font-size:16px;margin:0}
+@media(max-width:700px){.fate{grid-template-columns:1fr}}
+/* tábua de julgamento */
+.judge{margin-top:44px;padding:34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}
+@media(max-width:900px){.judge{grid-template-columns:1fr;padding:24px}}
+.judge h2{font-size:26px;color:#ecdcbc}
+.judge .lead{color:#b3a794;margin:8px 0 24px}
+.fs{border:0;margin:0 0 18px;padding:0}
+.fs legend{font:600 11px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.lvls{display:flex;gap:16px;flex-wrap:wrap}
+.lvls label{display:flex;flex-direction:column;gap:6px;font:600 11px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lvls input{width:120px}
+.verdict{border-left:1px solid #4a4440;padding-left:32px}
+@media(max-width:900px){.verdict{border-left:0;padding-left:0;border-top:1px solid #4a4440;padding-top:26px}}
+.score{font:400 88px/.85 var(--caps);color:#f1e3c3}
+.score small{font-size:22px;color:var(--iron-l)}
+.meter{height:10px;border:1px solid #5a524b;margin:14px 0 18px;background:#0f0d0c}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#5d120c,#b0281c);width:0;transition:width .3s}
+.vd{font:600 20px/1.25 var(--caps);color:#f0dcae;margin-bottom:10px}
+.why{margin:0;padding-left:18px;color:#c9bca8;font-size:16.5px}
+.why li{margin-bottom:8px}
+.why b{color:#efe0c2;font-weight:600}
+.fine{font-size:14px;color:var(--iron-l);font-style:italic;margin-top:16px}
+
+/* ---------- II. Bestiário ---------- */
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);min-height:640px;padding:0;overflow:hidden}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% * .8 / 2.4);width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(70,40,15,.35) 45%,rgba(40,20,5,.5) 50%,rgba(70,40,15,.35) 55%,transparent);pointer-events:none}
+@media(max-width:860px){.book{grid-template-columns:1fr}.book::after{display:none}}
+.bidx{padding:36px 34px}
+.bidx h2{font-size:15px;letter-spacing:.2em;color:var(--blood);margin-bottom:6px}
+.bidx p{font-style:italic;color:var(--pink-soft);font-size:15.5px;margin:0 0 18px}
+.bidx ol{list-style:none;margin:0;padding:0;counter-reset:b}
+.bidx li button{display:grid;grid-template-columns:34px 1fr;gap:4px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #8d7652;padding:11px 4px;cursor:pointer;color:var(--pink);min-height:44px;align-items:baseline}
+.bidx li button .r{font:600 13px/1 var(--caps);color:var(--pink-soft)}
+.bidx li button .nm{font:500 18px/1.2 var(--serif)}
+.bidx li button .nm i{font-size:14px;color:var(--pink-soft)}
+.bidx li button:hover{background:rgba(142,27,18,.06)}
+.bidx li button[aria-current=true]{color:var(--blood)}
+.bidx li button[aria-current=true] .r{color:var(--blood)}
+.bentry{padding:40px 46px 34px;display:flex;flex-direction:column}
+@media(max-width:700px){.bentry{padding:28px 22px}}
+.bentry .folio{display:flex;justify-content:space-between;font:italic 14px/1 var(--serif);color:var(--pink-soft)}
+.bentry h2{font-size:clamp(30px,4vw,46px);margin:16px 0 0;color:var(--pink);line-height:1}
+.bentry .lat{font:italic 18px/1.3 var(--serif);color:var(--pink-soft);margin:4px 0 20px}
+.bentry .nat{font-size:19px;margin:0 0 22px}
+.bcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+@media(max-width:700px){.bcols{grid-template-columns:1fr}}
+.bcols h4{font-size:12px;letter-spacing:.18em;color:var(--blood);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(142,27,18,.35)}
+.bcols p{margin:0;font-size:17px}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 8px;padding-top:18px;border-top:1px solid #8d7652}
+@media(max-width:560px){.gauges{grid-template-columns:1fr}}
+.gauge span{font:600 10.5px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft)}
+.pips{display:flex;gap:4px;margin-top:7px}
+.pips i{flex:1;height:12px;border:1px solid var(--pink-soft);transform:skewX(-18deg)}
+.pips i.f{background:var(--blood);border-color:var(--blood)}
+.bnav{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px}
+.bentry .est{font-size:13.5px;font-style:italic;color:var(--pink-soft)}
+
+/* ---------- III. Tabelas ---------- */
+.tabs{display:flex;gap:0;border-bottom:1px solid #4a3a2b;margin-bottom:0;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:12px 22px;background:transparent;border:1px solid transparent;border-bottom:0;color:#b8a990;font:600 13px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-bottom:-1px;border-radius:3px 3px 0 0}
+.tabs button[aria-selected=true]{background:var(--stone2);border-color:#4a3a2b;color:#f2dfb8}
+.tabs button[aria-selected=true]::before{content:"";display:inline-block;width:6px;height:6px;background:var(--blood-l);transform:rotate(45deg);margin-right:10px;vertical-align:2px}
+.tablewrap{background:var(--stone2);background-image:var(--noise);border:1px solid #4a3a2b;border-top:0;padding:22px}
+.tbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tbar input{flex:1 1 260px}
+.tbar .cnt{font-style:italic;color:var(--iron-l)}
+.scroll{overflow-x:auto}
+table.ref{width:100%;border-collapse:collapse;min-width:720px}
+table.ref th{text-align:left;font:600 11px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:12px;border-bottom:2px solid var(--blood);background:#1a1511;position:sticky;top:0}
+table.ref th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+table.ref th button:focus-visible{outline:2px solid var(--gold)}
+table.ref td{padding:14px 12px;border-bottom:1px solid #3a2f25;vertical-align:top;font-size:16.5px}
+table.ref tbody tr:nth-child(even) td{background:rgba(0,0,0,.14)}
+table.ref td:first-child{font:600 16px/1.25 var(--caps);letter-spacing:.02em;color:#efdcb8;width:22%}
+table.ref td.p{white-space:nowrap}
+.prio{display:inline-flex;gap:3px;vertical-align:middle}
+.prio i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--blood-l)}
+.prio i.f{background:var(--blood-l)}
+tr.trap td{background:rgba(142,27,18,.16)!important}
+.legendrow{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14.5px;color:var(--iron-l);font-style:italic}
+
+/* ---------- IV. Formação ---------- */
+.war{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1060px){.war{grid-template-columns:1fr}}
+.roll{padding:24px}
+.roll h2{font-size:17px;letter-spacing:.16em;color:#ead6ae}
+.roll .sub{font-style:italic;color:#a39785;font-size:15px;margin:6px 0 14px}
+.roster{list-style:none;margin:0 0 16px;padding:0;max-height:460px;overflow:auto;border-top:1px solid #4a4440}
+.roster li{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:10px 4px;border-bottom:1px solid #35302c}
+.roster li.pick{cursor:pointer}
+.roster li.pick:hover{background:rgba(176,144,79,.08)}
+.roster li[aria-disabled=true]{opacity:.45}
+.roster .n{font:600 15.5px/1.2 var(--caps);color:#ecdab5}
+.roster .m{font-size:14px;color:#a99d8b}
+.roster .x{min-height:36px;min-width:36px;background:none;border:1px solid #4a4440;color:#a99d8b;border-radius:2px;cursor:pointer}
+details.inscribe{border:1px solid #4a4440;padding:0 14px;border-radius:2px}
+details.inscribe summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 12px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ins{display:grid;gap:12px;padding:4px 0 16px}
+.ins label{display:grid;gap:5px;font:600 10.5px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#bda57a}
+.ins .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ins .opts .pill{font-size:14px;min-height:36px;padding:6px 10px}
+.board{padding:0;overflow:hidden}
+.board-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:20px 24px;border-bottom:1px solid #8b7450}
+.board-head h2{font-size:18px;letter-spacing:.14em;color:var(--pink)}
+.board-head p{margin:2px 0 0;font-style:italic;color:var(--pink-soft);font-size:15px}
+.field{position:relative;padding:20px}
+.field svg.plan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.zones{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.zone{grid-column:span 6;border:1px dashed #7e6846;padding:12px;background:rgba(255,250,235,.18)}
+.zone.half{grid-column:span 3}
+@media(max-width:640px){.zone.half{grid-column:span 6}}
+.zone h3{font-size:12px;letter-spacing:.18em;color:var(--blood);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.zone h3 span{color:var(--pink-soft);font-family:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-weight:400;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.slot{min-height:92px;border:1px solid #8b7450;background:rgba(255,250,235,.35);border-radius:2px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--pink)}
+.slot .lbl{font:600 10px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft)}
+.slot .who{font:600 16px/1.15 var(--caps)}
+.slot .meta{font-size:13.5px;color:#5b4630}
+.slot.empty .who{font:italic 15px/1.2 var(--serif);color:#8a7350}
+.slot.sel{outline:2px solid var(--blood);outline-offset:1px;background:rgba(142,27,18,.1)}
+.slot.over{background:rgba(142,27,18,.18)}
+.slot .ok{color:#3f5a22}.slot .bad{color:var(--blood)}
+.report{padding:22px 24px 26px;border-top:1px solid #8b7450;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+@media(max-width:760px){.report{grid-template-columns:1fr}}
+.report h3{font-size:12.5px;letter-spacing:.18em;color:var(--blood);margin-bottom:10px}
+.cov{display:grid;gap:6px}
+.cov div{display:grid;grid-template-columns:120px 1fr 30px;gap:10px;align-items:center;font-size:15.5px}
+.cov .bar{height:9px;border:1px solid var(--pink-soft)}
+.cov .bar i{display:block;height:100%;background:var(--pink)}
+.orders{margin:0;padding-left:18px;font-size:16px}
+.orders li{margin-bottom:7px}
+.hint{font-style:italic;color:#a99d8b;font-size:15px;margin:12px 0 0}
+
+/* ---------- V. Hierarquia ---------- */
+.hier{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:980px){.hier{grid-template-columns:1fr}}
+.chart{padding:30px 24px 34px;position:relative}
+.tier{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;margin-bottom:44px}
+.tier:last-child{margin-bottom:0}
+.tier::after{content:"";position:absolute;left:50%;bottom:-44px;height:44px;border-left:2px solid #5a4f46}
+.tier:last-child::after{display:none}
+.tierlabel{position:absolute;left:0;top:50%;transform:translateY(-50%);font:600 10px/1 var(--caps);letter-spacing:.18em;color:#7c7065;writing-mode:vertical-rl;rotate:180deg}
+@media(max-width:600px){.tierlabel{display:none}}
+.node{min-width:132px;min-height:56px;padding:10px 14px;border:1px solid #5a524b;background:#171412;color:#e3d4bb;cursor:pointer;border-radius:2px;text-align:center;font:600 14px/1.2 var(--caps);letter-spacing:.06em;position:relative}
+.node small{display:block;font:italic 13px/1.2 var(--serif);letter-spacing:0;color:#9c907f;margin-top:3px}
+.node:hover{border-color:var(--gold-d)}
+.node[aria-pressed=true]{border-color:var(--blood-l);background:#2a120e;color:#fff0d8;box-shadow:0 0 0 1px var(--blood) inset,0 0 18px rgba(142,27,18,.4)}
+.node.top{min-width:220px;min-height:70px;font-size:17px;border-color:var(--gold-d);background:linear-gradient(180deg,#2b2118,#171210)}
+.node.sm{min-width:100px;font-size:12.5px;min-height:48px}
+.node.ally{border-style:dashed;border-color:#6d7a55}
+.sidebranch{margin-top:34px;padding-top:24px;border-top:1px dashed #4a4440}
+.sidebranch h3{font-size:12px;letter-spacing:.18em;color:#93a173;margin-bottom:14px;text-align:center}
+.writ{padding:30px 30px 26px;position:sticky;top:24px}
+@media(max-width:980px){.writ{position:relative;top:0}}
+.writ .k{font:600 11px/1 var(--caps);letter-spacing:.2em;color:var(--blood);text-transform:uppercase}
+.writ h2{font-size:28px;color:var(--pink);margin:8px 0 14px}
+.writ dl{margin:0}
+.writ dt{font:600 11.5px/1 var(--caps);letter-spacing:.14em;color:var(--pink-soft);text-transform:uppercase;margin-top:16px}
+.writ dd{margin:6px 0 0;font-size:17px}
+.struggles{margin-top:40px}
+.struggles h2{font-size:22px;color:#ecdcbc;margin-bottom:16px}
+.strip{display:flex;gap:0;overflow-x:auto;border:1px solid #3d332a}
+.strip div{flex:1 0 210px;padding:18px;border-right:1px solid #3d332a;background:rgba(0,0,0,.2)}
+.strip div:last-child{border-right:0}
+.strip h4{font-size:14px;color:var(--gold);letter-spacing:.1em;margin-bottom:6px}
+.strip p{margin:0;font-size:16px;color:#c3b6a3}
+
+/* ---------- VI. Mapa tático ---------- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+@media(max-width:980px){.mapwrap{grid-template-columns:1fr}}
+.map{position:relative;border-right:1px solid #8b7450}
+@media(max-width:980px){.map{border-right:0;border-bottom:1px solid #8b7450}}
+.map svg{display:block;width:100%;height:auto}
+.map .mk{cursor:pointer}
+.map .mk circle.r{fill:var(--parch);stroke:var(--blood);stroke-width:2}
+.map .mk text{font:700 15px var(--caps);fill:var(--blood);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map .mk:hover circle.r,.map .mk:focus circle.r{fill:#f4e6c6}
+.map .mk.on circle.r{fill:var(--blood)}
+.map .mk.on text{fill:var(--parch)}
+.map .mk:focus{outline:none}
+.map .mk:focus-visible circle.halo{stroke:var(--gold);stroke-width:3}
+.mapside{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.mode{display:flex;gap:0;border:1px solid var(--pink-soft);align-self:flex-start}
+.mode button{min-height:42px;padding:8px 16px;background:transparent;border:0;font:600 12px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--pink);color:var(--parch)}
+.iron .mode button{color:#e3d4bb}.iron .mode button[aria-pressed=true]{background:var(--blood);color:#fff1da}
+.phase .k{font:600 11px/1 var(--caps);letter-spacing:.2em;color:var(--blood)}
+.phase h3{font-size:24px;margin:6px 0 10px;color:var(--pink)}
+.phase p{margin:0 0 10px}
+.phase ul{margin:0;padding-left:20px}
+.phase li{margin-bottom:6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.steps button{min-width:44px;min-height:44px;border:1px solid var(--pink-soft);background:transparent;font:600 14px/1 var(--caps);color:var(--pink);cursor:pointer;border-radius:2px}
+.steps button[aria-current=true]{background:var(--blood);border-color:var(--blood);color:var(--parch)}
+.regions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;margin-top:40px}
+@media(max-width:900px){.regions{grid-template-columns:1fr}}
+.tribes{padding:24px}
+.tribes h2{font-size:20px;color:#ecdcbc}
+.tribes .opts{margin:14px 0 18px}
+.counsel{border-top:1px solid #4a4440;padding-top:16px}
+.counsel h3{font-size:22px;color:#f0dcb0}
+.counsel .en{font-style:italic;color:#9c907f;margin-bottom:12px}
+.counsel dl{margin:0}
+.counsel dt{font:600 11px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:14px}
+.counsel dd{margin:5px 0 0;color:#d4c7b3}
+.forts{padding:24px}
+.forts h2{font-size:20px;color:#ecdcbc;margin-bottom:10px}
+.forts ol{list-style:none;margin:0;padding:0}
+.forts li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #3a2f25}
+.forts li .rn{font:600 20px/1 var(--caps);color:var(--blood-l)}
+.forts li h3{font-size:17px;color:#ead6ae}
+.forts li p{margin:4px 0 0;font-size:16px;color:#b9ac98}
+
+/* ---------- VII. Lendários ---------- */
+.archive{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:980px){.archive{grid-template-columns:1fr}}
+.drawer{padding:20px}
+.drawer .progress{display:flex;justify-content:space-between;align-items:baseline;font-style:italic;color:#a99d8b;margin-bottom:8px}
+.drawer .meter{margin:0 0 16px}
+.drawer .opts{margin:12px 0}
+.drawer .opts .pill{font-size:14px;min-height:36px;padding:6px 10px}
+.drawer .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;color:#c3b6a3}
+.files{list-style:none;margin:6px 0 0;padding:0;max-height:620px;overflow:auto;border-top:1px solid #4a4440}
+.files li button{display:grid;grid-template-columns:62px 1fr 16px;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2f2a26;padding:10px 6px;cursor:pointer;color:#ddd0ba;min-height:48px;align-items:center}
+.files li button:hover{background:rgba(176,144,79,.07)}
+.files li button[aria-current=true]{background:rgba(142,27,18,.22);color:#fff1da}
+.files .reg{font:600 11px/1 var(--caps);letter-spacing:.06em;color:#8f8476}
+.files .nm{font:500 16.5px/1.2 var(--serif)}
+.files .dot{width:9px;height:9px;border:1px solid #8f8476;transform:rotate(45deg)}
+.files .dot.got{background:var(--gold);border-color:var(--gold)}
+.files .dot.leg{border-color:var(--blood-l)}
+.files .grph{font:600 10px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);padding:16px 6px 6px;border-bottom:1px solid #2f2a26}
+.dossier{padding:40px 44px 36px;min-height:520px}
+@media(max-width:700px){.dossier{padding:28px 22px}}
+.dossier .clip{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:italic 15px/1.3 var(--serif);color:var(--pink-soft);border-bottom:1px solid #8d7652;padding-bottom:12px}
+.dossier h2{font-size:clamp(30px,4vw,44px);line-height:1.02;color:var(--pink);margin:44px 0 4px}
+.dossier .en{font-style:italic;color:var(--pink-soft);font-size:19px}
+.stamp{position:absolute;top:72px;right:44px;transform:rotate(-8deg);border:3px double var(--blood);color:var(--blood);padding:8px 14px;font:700 14px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;opacity:.8;mix-blend-mode:multiply}
+@media(max-width:700px){.stamp{position:static;display:inline-block;margin-top:14px}}
+.dfields{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;margin-top:28px;border-top:1px solid #8d7652}
+.dfields dt,.dfields dd{padding:14px 0;border-bottom:1px dotted #8d7652;margin:0}
+.dfields dt{font:600 11px/1.4 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft);padding-top:17px}
+.dfields dd{font-size:18px}
+@media(max-width:560px){.dfields{grid-template-columns:1fr}.dfields dt{border-bottom:0;padding-bottom:0}}
+.dossier .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.dossier label.got{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font:600 12px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase}
+input[type=checkbox]{appearance:none;width:22px;height:22px;margin:0;border:1px solid currentColor;border-radius:2px;display:grid;place-items:center;cursor:pointer;background:transparent;flex:none}
+input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px solid currentColor;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.oracle{margin-top:44px;padding:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+@media(max-width:900px){.oracle{grid-template-columns:1fr;padding:22px}}
+.oracle h2{font-size:24px;color:#ecdcbc}
+.oracle .lead{color:#b3a794;margin:8px 0 20px}
+.prophecy{border-left:1px solid #4a4440;padding-left:28px}
+@media(max-width:900px){.prophecy{border-left:0;padding-left:0;border-top:1px solid #4a4440;padding-top:22px}}
+.prophecy .rc{padding:16px 0;border-bottom:1px solid #35302c}
+.prophecy .rc h4{font-size:19px;color:#f0dcae}
+.prophecy .rc p{margin:6px 0 10px;color:#c9bca8;font-size:16.5px}
+.foot{margin-left:248px;padding:26px clamp(20px,5vw,72px) 40px;font-size:14px;font-style:italic;color:#7c7166;border-top:1px solid #241c16}
+@media(max-width:960px){.foot{margin-left:0}}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--blood-l)}100%{box-shadow:0 0 0 0 transparent}}
+.imgslot{margin:18px 0 0;border:1px solid #8b7450}
+.imgslot img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+.imgslot figcaption{font:italic 13px/1.3 var(--serif);color:var(--pink-soft);padding:6px 8px}
+.verdict-c{margin:26px 0 8px;padding:18px 0 0;border-top:1px solid #8d7652}
+.verdict-c .vh4{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 11px/1.3 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--blood);margin-bottom:8px}
+.verdict-c .tag{font-size:12px;padding:6px 10px 5px}
+.verdict-c p{margin:0;font-size:17px}
+</style></head>
+<body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
+<div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
+<div class="scrim" id="scrim"></div>
+<nav class="spine" id="spine" aria-label="Capítulos">
+ <div class="spine-head"><a href="#registro">
+  <svg class="eye" viewBox="0 0 46 26" aria-hidden="true"><path d="M1 13C9 3 37 3 45 13 37 23 9 23 1 13Z" fill="none" stroke="#b0904f"/><path d="M23 4c-3 3-3 15 0 18 3-3 3-15 0-18Z" fill="#8e1b12"/><path d="M23 6v14" stroke="#0d0a08"/></svg>
+  <span class="t">Arquivo de Mordor</span><span class="s">Registros do exército das sombras</span></a></div>
+ <ol>
+  <li><a href="#registro"><span class="n">—</span><span class="l">Registro</span></a></li>
+  <li><a href="#recrutamento"><span class="n">I</span><span class="l">Recrutamento</span></a></li>
+  <li><a href="#classes"><span class="n">II</span><span class="l">Bestiário das classes</span></a></li>
+  <li><a href="#tracos"><span class="n">III</span><span class="l">Traços e fraquezas</span></a></li>
+  <li><a href="#exercito"><span class="n">IV</span><span class="l">Composição do exército</span></a></li>
+  <li><a href="#hierarquia"><span class="n">V</span><span class="l">Hierarquia</span></a></li>
+  <li><a href="#lendarios"><span class="n">VI</span><span class="l">Orcs lendários</span></a></li>
+ </ol>
+ <div class="spine-foot">Compilado de relatos da comunidade de Sombras da Guerra. Guia de fã, não oficial.</div>
+</nav>
+
+<main id="conteudo">
+
+<!-- ================= REGISTRO ================= -->
+<section class="chapter" id="registro" data-title="Registro do Arquivo">
+ <div class="parch register">
+  <div class="head"><div><span class="sc" style="color:var(--blood)">Livro de registro · Barad-dûr</span><h2>Índice dos capítulos</h2></div><span style="font-style:italic;color:var(--pink-soft)">Seis capítulos, cada um com o seu método</span></div>
+  <table class="ledger">
+   <thead><tr><th>Nº</th><th>Capítulo</th><th>O que contém</th><th>Forma</th></tr></thead>
+   <tbody>
+    <tr data-go="recrutamento"><td class="rn">I</td><td class="ch"><a href="#recrutamento">Recrutamento</a></td><td class="ds">Do primeiro olhar à dominação: como ler, enfraquecer e decidir o destino de um capitão. Com a Tábua de Julgamento.</td><td class="fm">manual ilustrado</td></tr>
+    <tr data-go="classes"><td class="rn">II</td><td class="ch"><a href="#classes">Bestiário das classes</a></td><td class="ds">As dez classes avançadas, com natureza, conduta em campo, como abater e posto ideal.</td><td class="fm">bestiário</td></tr>
+    <tr data-go="tracos"><td class="rn">III</td><td class="ch"><a href="#tracos">Traços e fraquezas</a></td><td class="ds">Imunidades, fraquezas e remédios em tabelas de consulta, com prioridade e armadilhas.</td><td class="fm">tábuas de referência</td></tr>
+    <tr data-go="exercito"><td class="rn">IV</td><td class="ch"><a href="#exercito">Composição do exército</a></td><td class="ds">Inscreva seus orcs e monte a defesa da fortaleza e a força de ataque. O relatório aponta as brechas.</td><td class="fm">editor de formação</td></tr>
+    <tr data-go="hierarquia"><td class="rn">V</td><td class="ch"><a href="#hierarquia">Hierarquia</a></td><td class="ds">Do Senhor ao soldado: quem comanda quem, como se sobe, onde atacar e o que cada tribo muda.</td><td class="fm">quadro de comando</td></tr>
+    <tr data-go="lendarios"><td class="rn">VI</td><td class="ch"><a href="#lendarios">Orcs lendários</a></td><td class="ds">Dossiês de cicatrizes, personalidades raras e orcs de evento, com o Oráculo da Segunda Vida.</td><td class="fm">arquivo de dossiês</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="preface">
+  <div>
+   <h2 style="font-size:22px;color:#ecdcbc;margin-bottom:14px">Nota do arquivista</h2>
+   <p class="drop">Este arquivo reúne o que se sabe sobre os orcs de Sombras da Guerra: como recrutar, como julgar, como montar um exército que segure uma fortaleza. Nem tudo é certo. O jogo não publica as regras do Sistema Nemesis, e boa parte do que está aqui vem de jogadores que testaram, erraram e contaram.</p>
+   <p>Por isso cada registro traz um selo de confiança. Leia o selo antes de gastar horas atrás de uma cicatriz.</p>
+   <p class="note-red">As ferramentas deste arquivo guardam o que você marca neste navegador. Nada sai daqui.</p>
+  </div>
+  <div class="iron" style="padding:28px 24px 22px">
+   <h3 class="sc" style="color:var(--gold);margin-bottom:16px">Selos de confiança</h3>
+   <div class="seals">
+    <div><span class="tag t-ok">Confirmado</span><span>Descrito pelo jogo ou repetido por muitos jogadores.</span></div>
+    <div><span class="tag t-rel">Relato</span><span>Funcionou para alguns jogadores; pode falhar.</span></div>
+    <div><span class="tag t-unk">Sem método</span><span>Existe, mas ninguém sabe ao certo como provocar.</span></div>
+    <div><span class="tag t-leg">Lendário</span><span>Deixa o orc lendário. Em geral, uma vez por jogo.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= I. RECRUTAMENTO ================= -->
+<section class="chapter" id="recrutamento" data-title="I · Recrutamento">
+ <header class="chead"><span class="num">I</span><span class="sc kicker">Manual de campo</span><h1>Recrutamento</h1>
+  <p class="epi">Um orc não se compra; se quebra. Seis lâminas, da caçada ao destino do capitão.</p></header>
+ <div class="manuscript">
+  <div>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><path d="M14 80C40 40 120 40 146 80 120 120 40 120 14 80Z"/><circle cx="80" cy="80" r="22"/><circle cx="80" cy="80" r="8" fill="#8e1b12" stroke="none"/><path d="M80 20v14M80 126v14M30 34l9 9M130 34l-9 9" stroke="#8e1b12"/><path d="M38 132h84" stroke-dasharray="3 4"/></svg><figcaption>Fig. 1 · Olhar do espectro</figcaption></figure>
+    <div><span class="lam">Lâmina 1</span><h3>Encontre o capitão</h3>
+     <p>Capitães ainda não revelados aparecem como silhuetas na tela de Exército. Um soldado dominado mostra só as <b>forças</b> de um capitão. <b>Fraquezas</b> só vêm de capitães, de informações deixadas no chão ou dos <b>vermes</b>, orcs que carregam informação. Sobre Chefes de Guerra, só capitães e vermes sabem.</p>
+     <p>Antes de lutar, abra a ficha. Saber as fraquezas decide metade da batalha.</p></div>
+   </article>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><rect x="30" y="18" width="100" height="124"/><path d="M42 40h50M42 56h76M42 72h64M42 88h76M42 104h40" /><path d="M118 36l6 6 12-14" stroke="#8e1b12" stroke-width="2"/><text x="36" y="132" font-family="Cinzel" font-size="10" fill="#8e1b12" stroke="none">I · II · III · IV · V</text></svg><figcaption>Fig. 2 · Ordem de leitura</figcaption></figure>
+    <div><span class="lam">Lâmina 2</span><h3>Leia a ficha na ordem certa</h3>
+     <ol><li><b>Raridade.</b> Lendário, depois Épico, depois comum.</li><li><b>Nível.</b> Não dá para recrutar orc acima do seu nível.</li><li><b>Imunidades.</b> Quanto mais, melhor; os melhores têm umas 4.</li><li><b>Fraquezas.</b> Uma ou duas é normal. O perigo é a que se ativa toda hora.</li><li><b>Classe.</b> Escolha pela função que ele vai ter.</li></ol></div>
+   </article>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><rect x="20" y="70" width="120" height="16"/><rect x="21" y="71" width="26" height="14" fill="#8e1b12" stroke="none"/><path d="M60 62l10 32M90 60l-8 36M112 64l6 28" stroke="#8e1b12"/><path d="M20 112h120" stroke-dasharray="2 5"/><text x="80" y="132" font-family="Cinzel" font-size="10" text-anchor="middle" fill="#2b1d11" stroke="none">QUEBRADO</text></svg><figcaption>Fig. 3 · A vontade se parte</figcaption></figure>
+    <div><span class="lam">Lâmina 3</span><h3>Enfraqueça sem matar</h3>
+     <p>Explore as fraquezas da ficha: fogo, veneno, bestas, medo. Quando a vida dele estiver baixa ou ele ficar atordoado, aproxime-se para dominar.</p>
+     <ul><li>Cuidado com execuções e golpes que decapitam: o orc morre de vez.</li><li>Se ele fugir, volta depois, mais forte e lembrando de você.</li></ul></div>
+   </article>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><circle cx="80" cy="80" r="50"/><circle cx="80" cy="80" r="38" stroke-dasharray="4 4"/><path d="M80 42l9 28h29l-23 17 9 29-24-18-24 18 9-29-23-17h29z" stroke="#8e1b12"/></svg><figcaption>Fig. 4 · A marca de dominação</figcaption></figure>
+    <div><span class="lam">Lâmina 4</span><h3>Domine</h3>
+     <p>Segure o comando de dominar sobre o orc quebrado. Dois obstáculos impedem:</p>
+     <ul><li><b>Vontade de Ferro.</b> Você domina, mas não consegue recrutar. Cada humilhação tem uma chance de tirar o traço; jogadores contam que às vezes bastam duas, às vezes muitas, e o orc pode sair cheio de fraquezas. Já o traço <b>Inquebrável</b> impede até a dominação.</li><li><b>Nível.</b> Só dá para recrutar orc do seu nível ou abaixo. Acima disso, humilhe para baixar.</li></ul></div>
+   </article>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><path d="M80 140V82M80 82L34 36M80 82l46-46M80 82V24"/><circle cx="34" cy="32" r="7"/><circle cx="126" cy="32" r="7"/><circle cx="80" cy="20" r="7" fill="#8e1b12" stroke="none"/><circle cx="80" cy="140" r="5"/></svg><figcaption>Fig. 5 · Três caminhos</figcaption></figure>
+    <div><span class="lam">Lâmina 5</span><h3>Decida o destino</h3>
+     <p>Com o orc dominado, você escolhe:</p>
+     <div class="fate"><div><h4>Recrutar</h4><p>Vira seguidor: escolta, Chefe de Guerra, Senhor, Arenas. Se ele for guarda-costas de um Chefe, dá para deixá-lo como espião.</p></div><div><h4>Humilhar</h4><p>Queima a marca da mão: em geral baixa o nível e tira forças. Pode enlouquecer o orc.</p></div><div><h4>Matar</h4><p>Remove o capitão. Sem decapitar, ele ainda pode voltar com uma cicatriz (capítulo VI).</p></div></div></div>
+   </article>
+   <article class="parch plate">
+    <figure class="fig" style="margin:0"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#2b1d11" stroke-width="1.4"><path d="M24 130h112"/><rect x="34" y="104" width="20" height="26"/><rect x="62" y="80" width="20" height="50"/><rect x="90" y="54" width="20" height="76" /><rect x="118" y="28" width="14" height="102" fill="#8e1b12" stroke="none"/></svg><figcaption>Fig. 6 · A escada do nível</figcaption></figure>
+    <div><span class="lam">Lâmina 6</span><h3>Faça o orc crescer</h3>
+     <ul><li><b>Missões de seguidor:</b> mande-o matar um capitão inimigo. Vencendo, ele sobe de nível, mas nunca passa do seu.</li><li><b>Arenas de Luta:</b> depois de dominar a região, ele luta contra competidores inimigos e ganha experiência.</li><li><b>Ordens de Treinamento:</b> mudam atributos, como o tipo de dano da arma. Só aparecem as que ele pode receber.</li><li><b>Nível:</b> quanto mais alto, menos fraquezas e mais forças.</li></ul>
+     <p>Detalhes de cada remédio estão no capítulo III.</p></div>
+   </article>
+  </div>
+  <aside class="margin" aria-label="Notas de margem">
+   <p class="gloss"><b>Glosa</b>Antes de um cerco, interrogue vermes: só eles e os capitães sabem algo dos Chefes de Guerra.</p>
+   <p class="gloss"><b>Glosa</b>Um orc com bombas de fogo que é fraco a fogo se atordoa sozinho. Leia o elemento da arma junto com as fraquezas.</p>
+   <p class="gloss"><b>Glosa</b>Os Senhores das fortalezas quase sempre são lendários. Comece a caçada por eles.</p>
+   <p class="gloss"><b>Advertência</b>Humilhar duas vezes o mesmo orc é pedir que ele enlouqueça.</p>
+  </aside>
+ </div>
+
+ <section class="iron judge" aria-labelledby="jt">
+  <div>
+   <h2 id="jt">Tábua de Julgamento</h2>
+   <p class="lead">Abra a ficha do orc no jogo e marque o que aparece. A tábua diz se vale recrutar e o que fazer com as fraquezas.</p>
+   <fieldset class="fs"><legend>Raridade</legend><div class="opts" data-g="rar"></div></fieldset>
+   <fieldset class="fs"><legend>Níveis</legend><div class="lvls"><label>Seu nível<input type="number" id="lvMe" min="1" max="80" value="30"></label><label>Nível do orc<input type="number" id="lvOrc" min="1" max="80" value="28"></label></div></fieldset>
+   <fieldset class="fs"><legend>Imunidades e forças</legend><div class="opts" data-g="imu"></div></fieldset>
+   <fieldset class="fs"><legend>Fraquezas</legend><div class="opts" data-g="fra"></div></fieldset>
+   <fieldset class="fs"><legend>Elemento da arma dele</legend><div class="opts" data-g="ele"></div></fieldset>
+   <fieldset class="fs"><legend>Classe</legend><div class="opts" data-g="cls"></div></fieldset>
+   <fieldset class="fs"><legend>Função pretendida</legend><div class="opts" data-g="fun"></div></fieldset>
+  </div>
+  <div class="verdict" aria-live="polite">
+   <span class="sc" style="color:var(--gold)">Veredito</span>
+   <div class="score"><span id="sc">0</span><small> / 100</small></div>
+   <div class="meter"><i id="scb"></i></div>
+   <div class="vd" id="vd"></div>
+   <ul class="why" id="why"></ul>
+   <p class="fine">A pontuação é do arquivista, montada a partir das dicas da comunidade. O jogo não dá nota para os orcs.</p>
+  </div>
+ </section>
+</section>
+
+<!-- ================= II. BESTIÁRIO ================= -->
+<section class="chapter" id="classes" data-title="II · Bestiário das classes">
+ <header class="chead"><span class="num">II</span><span class="sc kicker">Bestiário</span><h1>Bestiário das classes</h1>
+  <p class="epi">Dez classes avançadas. Conhecer a classe é saber onde o orc morre e onde ele serve.</p></header>
+ <div class="parch book">
+  <div class="bidx"><h2>Index bestiarum</h2><p>Escolha uma classe, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
+  <article class="bentry" id="bentry" aria-live="polite"></article>
+ </div>
+ <p class="note-red" style="margin-top:28px">Classe avançada é diferente do tipo de ataque. Os tipos (guerreiro, arqueiro, selvagem, defensor, caçador, sapador, Olog-hai) dizem como o orc luta; a classe é um traço especial que capitães, Chefes e Senhores podem ter. Nomes em português traduzidos do inglês; no seu jogo podem aparecer diferentes.</p>
+</section>
+
+<!-- ================= III. TRAÇOS ================= -->
+<section class="chapter" id="tracos" data-title="III · Traços e fraquezas">
+ <header class="chead"><span class="num">III</span><span class="sc kicker">Tábuas de referência</span><h1>Traços e fraquezas</h1>
+  <p class="epi">Consulte antes de recrutar, promover ou mandar um orc defender uma muralha.</p></header>
+ <div class="tabs" role="tablist" id="ttabs">
+  <button role="tab" aria-selected="true" data-t="imu" id="tab-imu" aria-controls="tpanel">Imunidades</button>
+  <button role="tab" aria-selected="false" data-t="fra" id="tab-fra" aria-controls="tpanel">Fraquezas</button>
+  <button role="tab" aria-selected="false" data-t="rem" id="tab-rem" aria-controls="tpanel">Remédios</button>
+  <button role="tab" aria-selected="false" data-t="tipo" id="tab-tipo" aria-controls="tpanel">Tipos de ataque</button>
+  <button role="tab" aria-selected="false" data-t="fun" id="tab-fun" aria-controls="tpanel">Classe por função</button>
+ </div>
+ <div class="tablewrap" role="tabpanel" id="tpanel">
+  <div class="tbar"><label class="vh" for="tq">Filtrar a tábua</label><input type="search" id="tq" placeholder="Filtrar: fogo, bestas, Senhor…"><span class="cnt" id="tcnt"></span></div>
+  <div class="scroll"><table class="ref" id="tref"></table></div>
+  <div class="legendrow" id="tleg"></div>
+ </div>
+</section>
+
+<!-- ================= IV. EXÉRCITO ================= -->
+<section class="chapter" id="exercito" data-title="IV · Composição do exército">
+ <header class="chead"><span class="num">IV</span><span class="sc kicker">Editor de formação</span><h1>Composição do exército</h1>
+  <p class="epi">Inscreva seus capitães no rol e distribua-os pelos postos. O estrategista aponta as brechas da formação.</p></header>
+ <div class="war">
+  <aside class="iron roll" aria-labelledby="rolh">
+   <h2 id="rolh">Rol de tropas</h2>
+   <p class="sub" id="rolhint">Escolha um posto na formação e depois um orc daqui. No computador, também dá para arrastar.</p>
+   <ul class="roster" id="roster"></ul>
+   <details class="inscribe" id="insc"><summary>Inscrever novo orc</summary>
+    <form class="ins" id="insForm">
+     <label>Nome<input type="text" id="fNome" required maxlength="40" placeholder="Ex.: Grublik, o Cortador"></label>
+     <div class="row2"><label>Raça<select id="fRaca"><option value="uruk">Uruk</option><option value="olog">Olog</option></select></label><label>Nível<input type="number" id="fNivel" min="1" max="80" value="40"></label></div>
+     <div class="row2"><label>Raridade<select id="fRar"><option value="comum">Comum</option><option value="epico">Épico</option><option value="lend">Lendário</option></select></label><label>Tribo<select id="fTribo"></select></label></div>
+     <label>Classe<select id="fCls"></select></label>
+     <label>Imunidades<div class="opts" id="fImu"></div></label>
+     <label>Fraquezas<div class="opts" id="fFra"></div></label>
+     <button class="btn red" type="submit">Inscrever no rol</button>
+    </form>
+   </details>
+   <p class="hint"><button class="btn ghost" type="button" id="resetArmy">Restaurar exemplo</button></p>
+  </aside>
+  <div class="parch board">
+   <div class="board-head"><div><h2>Formação</h2><p>Vagas como no jogo: até 4 + 2 Chefes e 6 líderes de ataque. Algumas abrem só com o nível de Talion.</p></div><button class="btn" type="button" id="clearSlots">Esvaziar postos</button></div>
+   <div class="field">
+    <svg class="plan" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true"><path d="M20 400V120l60-40h440l60 40v280Z" fill="none" stroke="#7e6846" stroke-dasharray="6 6"/><path d="M240 80V40h120v40" fill="none" stroke="#7e6846"/></svg>
+    <div class="zones" id="zones"></div>
+   </div>
+   <div class="report" aria-live="polite">
+    <div><h3>Cobertura da defesa</h3><div class="cov" id="cov"></div></div>
+    <div><h3>Relatório do estrategista</h3><ul class="orders" id="orders"></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= V. HIERARQUIA ================= -->
+<section class="chapter" id="hierarquia" data-title="V · Hierarquia">
+ <header class="chead"><span class="num">V</span><span class="sc kicker">Quadro de comando</span><h1>Hierarquia</h1>
+  <p class="epi">Soldado, Capitão, Chefe de Guerra, Senhor. Toda região obedece a essa cadeia; quebre o elo certo e ela afrouxa.</p></header>
+ <div class="hier">
+  <div class="stone chart" id="chart">
+   <div class="tier"><span class="tierlabel">Comando</span><button class="node top" data-h="senhor">Senhor<small>da fortaleza</small></button></div>
+   <div class="tier"><span class="tierlabel">Chefia</span><button class="node" data-h="chefe">Chefe de Guerra<small>da região</small></button><button class="node" data-h="chefe">Chefe de Guerra<small>da região</small></button><button class="node" data-h="chefe">Chefe de Guerra<small>da região</small></button></div>
+   <div class="tier"><span class="tierlabel">Escolta</span><button class="node sm" data-h="guarda">Guarda-costas</button><button class="node sm" data-h="guarda">Guarda-costas</button><button class="node sm" data-h="guarda">Guarda-costas</button></div>
+   <div class="tier"><span class="tierlabel">Campo</span><button class="node" data-h="capitao">Capitães<small>o Sistema Nemesis</small></button></div>
+   <div class="tier"><span class="tierlabel">Tropa</span><button class="node sm" data-h="soldado">Soldados</button><button class="node sm" data-h="verme">Vermes</button></div>
+   <div class="sidebranch"><h3 class="sc">Exército de Talion</h3><div class="tier" style="margin:0"><button class="node ally" data-h="seguidor">Seguidores</button><button class="node ally" data-h="espiao">Espiões</button><button class="node ally" data-h="escolta">Escolta pessoal</button></div></div>
+  </div>
+  <article class="parch writ" id="writ" aria-live="polite"></article>
+ </div>
+ <section class="struggles"><h2>Lutas de poder</h2>
+  <p style="color:#b3a794;margin:-6px 0 18px">Entre os capitães há disputas que mudam a cadeia. Você pode assistir, interferir ou sabotar.</p>
+  <div class="strip">
+   <div><h4>Promoção</h4><p>Um capitão sobe de posto. Impeça para manter o inimigo fraco, ou ajude se ele for seu espião.</p></div>
+   <div><h4>Duelo</h4><p>Dois orcs lutam; o vencedor sobe. Se envolve um Chefe de Guerra, vira Motim.</p></div>
+   <div><h4>Traição</h4><p>Um guarda-costas se volta contra o Chefe de Guerra para tomar o posto. Precisa de dominação.</p></div>
+   <div><h4>Recrutamento</h4><p>Um capitão busca reforços para o grupo.</p></div>
+   <div><h4>Execução</h4><p>Um capitão castiga outro orc. Salvar o condenado muda a cadeia.</p></div>
+   <div><h4>Banquete</h4><p>Um capitão celebra cercado de aliados. Grog envenenado muda a festa.</p></div>
+   <div><h4>Prova de Provação</h4><p>Um orc é testado diante dos outros.</p></div>
+   <div><h4>Caçada de Feras</h4><p>Um capitão sai para caçar bestas.</p></div>
+   <div><h4>Emboscada</h4><p>Um orc ataca outro de surpresa.</p></div>
+  </div>
+ </section>
+ <div class="iron tribes" style="margin-top:40px"><h2>As tribos</h2><p style="color:#b3a794;margin:6px 0 0">Todo orc pertence a uma tribo. A tribo do Senhor muda o que você encontra na região. Escolha uma.</p><div class="opts" id="tribeOpts"></div><div class="counsel" id="counsel" aria-live="polite"></div></div>
+</section>
+
+<!-- ================= VII. LENDÁRIOS ================= -->
+<section class="chapter" id="lendarios" data-title="VI · Orcs lendários">
+ <header class="chead"><span class="num">VI</span><span class="sc kicker">Arquivo de dossiês</span><h1>Orcs lendários</h1>
+  <p class="epi">Os orcs que voltaram da morte, os que nasceram estranhos e os que só aparecem quando você provoca o mundo.</p></header>
+ <div class="archive">
+  <aside class="iron drawer">
+   <div class="progress"><span>Coleção</span><span id="ptxt"></span></div>
+   <div class="meter"><i id="pbar"></i></div>
+   <label class="vh" for="lq">Buscar no arquivo</label><input type="search" id="lq" placeholder="Buscar: fogo, Olog, veneno…" style="width:100%">
+   <div class="opts" id="lgrp"></div>
+   <label class="chk"><input type="checkbox" id="lhide"> Só os que faltam</label>
+   <ul class="files" id="files"></ul>
+  </aside>
+  <article class="parch dossier" id="dossier" aria-live="polite"></article>
+ </div>
+ <section class="struggles" style="margin-top:44px"><h2>Outros caminhos para um lendário</h2>
+  <p style="color:#b3a794;margin:-6px 0 18px">Além das cicatrizes lendárias acima, jogadores usam estes caminhos.</p>
+  <div class="strip">
+   <div><h4>Deixe ele te matar</h4><p>Um orc que te vence sobe de nível. Deixe o mesmo orc te matar várias vezes e ele pode virar Épico ou Lendário; depois domine.</p></div>
+   <div><h4>Ordem de Treinamento lendária</h4><p>Transforma um orc comum com bons traços em lendário. Vem nos baús de espólios de guerra e nos desafios da comunidade.</p></div>
+   <div><h4>Conquistas e vinganças online</h4><p>Desde a atualização de 2018 dá para recrutar orcs nas missões online, onde aparecem muitos lendários. Eles vão para a sua guarnição. Relatos: suba o nível dele ainda durante a vingança, matando os capitães em volta, porque fora dela ele não ganha traços novos; e não o mande ser guarda-costas de um Chefe de Guerra durante a missão, ou ele não chega à guarnição. Em dezembro de 2026 o online ainda funciona e não há data de fechamento anunciada, mas o estúdio já fechou: aproveite enquanto está no ar.</p></div>
+   <div><h4>Espólios de guerra</h4><p>Baús ganhos em conquistas online e missões de vingança trazem Ordens de Treinamento, às vezes lendárias.</p></div>
+   <div><h4>Arenas online</h4><p>Dão baús de Ordens de Treinamento, mas o orc que você manda pode morrer, e a maioria das ordens não é épica.</p></div>
+  </div>
+ </section>
+ <section class="iron oracle" aria-labelledby="oh">
+  <div><h2 id="oh">Oráculo da Segunda Vida</h2><p class="lead">Diga como o orc vai morrer. O oráculo diz com que cicatriz ele pode voltar, levando em conta o que você já marcou.</p>
+   <fieldset class="fs"><legend>Raça</legend><div class="opts" data-g="raca"></div></fieldset>
+   <fieldset class="fs"><legend>Como ele morre</legend><div class="opts" data-g="morte"></div></fieldset>
+   <fieldset class="fs"><legend>Já houve rivalidade?</legend><div class="opts" data-g="riv"></div></fieldset>
+   <p class="fine">Regra de ouro: não decapite, crie rivalidade antes e não deixe o tempo correr enquanto ele está morto.</p>
+  </div>
+  <div class="prophecy" id="simout" aria-live="polite"></div>
+ </section>
+</section>
+</main>
+<footer class="foot">Guia de fã, não oficial. Middle-earth: Shadow of War é marca da Warner Bros. Games e da Middle-earth Enterprises; este arquivo não tem ligação com elas. Conteúdo compilado de relatos de jogadores.</footer>
+<script>{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const conf={1:["t-ok","Confirmado"],2:["t-rel","Relato"],3:["t-unk","Sem método"]};
+const roman=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X"][n]||n;
+
+/* ======================= DADOS ======================= */
+const G=[
+{id:"lend",t:"Cicatrizes lendárias",d:"Quem volta com uma destas vira Lendário automaticamente. Segundo jogadores, cada uma só aparece uma vez por jogo.",i:[
+["chama","Chama da Guerra","Flame of War",1,"leg","Mate o orc com fogo (bomba, braseiro, flecha de fogo). O primeiro orc morto por fogo que engana a morte vira a Chama da Guerra."],
+["maquina","A Máquina","The Machine",1,"leg","Corte o orc ao meio. O jeito mais fácil é a execução brutal (2 barras de combo). A mesma execução às vezes gera o Traz-Tempestade em vez dele."],
+["semvergonha","O Sem-Vergonha","The Unashamed",2,"leg","Humilhe o orc (dominar, humilhar) e deixe ele se recuperar. Jogadores relatam que, depois de humilhado, ele subiu de novo e voltou lendário com esse título."],
+["costura","A Costura","The Stitch",1,"leg","Só Olog. Decapite um capitão Olog: ele ainda tem uma chance baixa de voltar, todo costurado."],
+["fera","A Fera","The Beast",2,"leg","Só Olog. Tenha várias interações com ele (deixe te matar 2 ou 3 vezes), faça ameaça de morte e mate com uma besta (caragor ou graug). Fica todo peludo, com pouca roupa."]
+]},
+{id:"esp",t:"Cicatrizes especiais",d:"Não deixam o orc lendário, mas mudam o visual, a personalidade e as falas.",i:[
+["praga","Portador da Praga","Plague-Bringer",1,"","Mate com veneno (arma envenenada, barril de grog envenenado). O primeiro morto por veneno que volta vira o Portador da Praga, com ou sem capuz."],
+["inflamado","O Inflamado","The Inflamed",2,"","Segunda morte por fogo que engana a morte, depois que a Chama da Guerra já apareceu. Uma terceira morte por fogo não gera nada."],
+["ruina","A Ruína","The Blight",2,"","Segunda morte por veneno que engana a morte (ou a primeira, se o Portador da Praga ainda não saiu)."],
+["tempestade","Traz-Tempestade","Stormbringer",2,"","Mesma execução da Máquina (cortar ao meio). Entre os dois, é sorte qual aparece."],
+["garra","A Garra","The Claw",2,"","Arranque o braço do orc. Ele volta com o braço substituído por uma garra."],
+["cranio","Crânio de Ferro / Mandíbula de Navalha","Iron Skull / Razor-Jaw",2,"","Execução que acerta a cabeça sem decapitar. Ele volta com placas de metal na cabeça ou na mandíbula."],
+["semrosto","Sem Rosto / Cabeça de Saco","The Faceless / Bag-Head",2,"","Deixe um seguidor seu morrer numa missão de resgate. Se ele enganar a morte, volta com o rosto coberto e quase sempre te trai."],
+["vingador","O Vingador","The Avenger",2,"","Mate o irmão de sangue de um orc e deixe esse orc te matar depois."],
+["indolor","O Indolor","The Painless",2,"","Humilhe um orc que gosta de dor (traço de buscar dor) até ele enlouquecer."],
+["espectro","O Espectro / Tocado pelo Espectro","The Specter / Wraith-Touched",3,"","Método incerto. Um jogador acredita que envolve orcs purificados."],
+["indestrutivel","O Indestrutível","The Unkillable",3,"","Aparece em orcs que já voltaram várias vezes, mesmo depois de perder cabeça, braços e cintura."],
+["imortal","Cara Cortada / O Imortal","Slashface / The Immortal",3,"","Nenhum método confirmado."],
+["sobrevivente","O Sobrevivente","The Survivor",3,"","Considerado comum; sem método específico conhecido."],
+["escudo","Escudo Quebrado","Broken Shield",3,"","Nenhum método confirmado."],
+["esquecido","O Esquecido / O Sem Nome","The Forsaken / The Nameless",3,"","Nenhum método confirmado."],
+["infestado","O Infestado","The Infested",3,"","Orc cheio de moscas. Sem método confirmado; um jogador diz que pode ter duas chances por jogo."]
+]},
+{id:"evento",t:"Orcs de eventos",d:"Aparecem quando você faz uma ação específica no mundo.",i:[
+["envenenador","O Envenenador","The Poisoner",2,"","Envenene um barril de grog. Às vezes um orc aparece te emboscando por causa disso."],
+["aranhas","Invocador de aranhas","Spider summoner",2,"","Relato: aparece quando você atrai aranhas atirando num braseiro."],
+["flogg","Flogg, o Açougueiro","Flogg the Butcher",2,"","Relato: apareceu depois de o jogador atirar numa isca de caragor."],
+["irmaos","Os dois irmãos","The brothers",2,"","Emboscam você depois que você termina as missões do Brûz."],
+["mordor","Orcs do primeiro jogo","Imported Shadow of Mordor orcs",2,"","Dois orcs vindos de Shadow of Mordor aparecem no jogo."]
+]},
+{id:"perso",t:"Personalidades raras",d:"Saem aleatoriamente, então o jeito é recrutar quando aparecerem. Alguns jogadores dizem que a voz do orc influencia em que cicatriz ele pode virar.",i:[
+["cantor","O Cantor","The Singer",1,"","Canta durante a luta e quando volta dos mortos. Raro, mas não único."],
+["poeta","O Poeta","The Poet",1,"","Fala rimando."],
+["torre","A Torre","The Tower",1,"","Orc enorme de voz grave e calma. Já apareceu várias vezes num mesmo jogo."],
+["grog","O Fazedor de Grog","The Grog-Maker",2,"","Visual único; aparece aleatoriamente."],
+["glutao","O Glutão","The Gluttonous",2,"","Visual único; aparece aleatoriamente."],
+["moscas","Cabeça de ninho de moscas","Flies' nest head",2,"","Tem um ninho de moscas na cabeça."],
+["ghul","Amante de Ghûls","Ghûl lover",2,"","Obcecado por ghûls."],
+["risada","O que só ri","The Laugher",2,"","Passa o tempo todo rindo."],
+["gemeos","Os Gêmeos","The Twins",2,"","Raro; um jogador encontrou só um par em várias horas."],
+["aranha","…da Aranha","…of the Spider",2,"","Título ligado a aranhas."],
+["mao","…da Mão","…of the Hand",2,"","Fazem referência a Orthanc e insinuam que espionam para Saruman."],
+["escolhido","O Escolhido","The Chosen",2,"","Olog religioso."],
+["peludo","Olog peludo","The Hairy",2,"","Parecido com A Fera, mas nasce assim. Mesmo o normal é raro."]
+]},
+{id:"necro",t:"Necromante e mortos-vivos",d:"O que acontece quando a morte deixa de ser o fim: orcs que levantam os mortos e orcs que você mesmo levanta.",i:[
+["necromante","Necromante","Necromancer",2,"leg","Precisa ter as veias amaldiçoadas no corpo e uma arma amaldiçoada. Ter um Senhor da tribo Mística numa região aumenta a chance de aparecer capitão com potencial de Necromante. Um jogador sugere treinar um orc fraco sem dar elemento à arma, para ele acabar escolhendo a amaldiçoada."],
+["mortovivo","Morto-vivo","Undead",1,"","Depois do Ato 3, Talion ganha o poder de levantar os mortos. O orc levantado volta com nível menor do que tinha, nunca mais sobe de nível e fica mais vulnerável a fogo; jogadores contam que passa a resistir a veneno. Derrotar o campeão das Arenas de Luta de Minas Morgul dá a melhoria Lealdade Imortal desse poder."]
+]}
+,
+{id:"hist",t:"Personagens da história",d:"Orcs com papel fixo no roteiro.",i:[
+["bruz","Brûz, o Cortador","Brûz the Chopper",1,"","Primeiro seguidor recrutado na história. Faz missões próprias com você e, num ponto da história, trai Talion. É roteiro: não depende de quanto você investiu nele. Depois da traição você decide o destino dele."]
+]}
+];
+const T=[
+["Trevas","Dark","Assassinos com veneno e traição; capitães com armas envenenadas.","Estações de alquimia com tonéis de veneno que explodem; orcs traem mais."],
+["Feral","Feral","Vivem com as bestas; só o Mestre das Bestas Feral invoca ghûls.","Isca de drake e mais bestas de todo tipo na região."],
+["Máquina","Machine","Engenhocas e tortura mecânica; armas de fogo.","Forjas que explodem e queimam capitães; mais capitães com fogo."],
+["Saqueador","Marauder","Obcecados por dinheiro, os mais \"humanos\".","Baús de tesouro; mais orcs carregando Mirian e gemas."],
+["Mística","Mystic","Magia e artes sombrias; Mestre das Bestas invoca aranhas ou drakes.","Graugs raros e totens que aumentam amaldiçoados e retornos dos mortos."],
+["Belicista","Warmonger","Disciplinados, treinam sem parar.","Mais soldados defendendo e menos traições."],
+["Terror","Terror","Dor, tortura e medo.","Moral dos soldados cai; inimigos fogem mais."],
+["Matança (DLC)","Slaughter","Canibais obcecados por carne e sangue.","Moedores de carne que explodem com um tiro."],
+["Fora da Lei (DLC)","Outlaw","Rebeldes contra Talion e Sauron; estandartes que enfurecem orcs.","Pregadores de rua e soldados mais agressivos."]
+];
+const O={
+rar:[["comum","Comum"],["epico","Épico"],["lend","Lendário"]],
+imu:[["fogo","Fogo"],["veneno","Veneno"],["mald","Maldição"],["bestas","Bestas / medo"],["dist","À distância"],["furt","Furtividade"],["exec","Execuções"],["resist","Resistência"]],
+fra:[["fogo","Fraco a fogo"],["veneno","Fraco a veneno"],["mald","Fraco a maldição"],["bestas","Medo de bestas"],["exec","Vulnerável a execuções"],["furt","Vulnerável a furtividade"],["inof","Medo raro / inofensivo"]],
+ele:[["nada","Nenhum"],["fogo","Fogo"],["veneno","Veneno"],["mald","Maldição"]],
+cls:[["berserker","Berserker"],["tanque","Tanque"],["comandante","Comandante"],["matador","Matador"],["assassino","Assassino"],["destruidor","Destruidor"],["atirador","Atirador"],["trapaceiro","Trapaceiro"],["rastreador","Rastreador"],["bestas","Mestre das Bestas"],["outra","Sem classe avançada"]],
+fun:[["guarda","Guarda-costas"],["senhor","Senhor de fortaleza"],["chefe","Chefe de Guerra"],["cerco","Ataque a cerco"],["espiao","Espião"],["arena","Arenas de Luta"]],
+raca:[["uruk","Uruk"],["olog","Olog"]],
+morte:[["fogo","Fogo"],["veneno","Veneno"],["corte","Cortar ao meio"],["braco","Arrancar o braço"],["cabeca","Golpe na cabeça"],["decap","Decapitar"],["besta","Com uma besta"],["resgate","Seguidor morto em resgate"],["humilhar","Humilhar e deixar se recuperar"]],
+riv:[["sim","Sim, várias vezes"],["nao","Não, primeiro encontro"]]};
+const lab=(g,k)=>(O[g].find(o=>o[0]==k)||["",k])[1];
+const FIX={fogo:"Suba de nível (com mais nível vêm menos fraquezas) ou use uma Ordem de Treinamento, se houver uma para ele.",veneno:"Suba de nível ou use uma Ordem de Treinamento, se houver uma para ele.",mald:"Suba de nível ou use uma Ordem de Treinamento, se houver uma para ele.",bestas:"Costuma sumir subindo de nível em missões e Arenas de Luta.",exec:"Não coloque como Senhor; suba de nível antes.",furt:"Não coloque como Senhor nem Chefe de Guerra; suba de nível antes.",inof:"Pode ignorar: quase nunca acontece numa luta."};
+const FIT={guarda:["berserker","comandante","tanque","atirador"],senhor:["tanque","comandante"],chefe:["tanque","comandante","berserker","matador","bestas","destruidor"],cerco:["tanque","comandante","berserker","matador"],espiao:[],arena:["berserker","tanque","matador"]};
+
+/* ======================= ROTEADOR ======================= */
+const chapters=[...document.querySelectorAll(".chapter")];
+const links=[...document.querySelectorAll(".spine a[href^='#']")];
+const spine=$("spine"),scrim=$("scrim"),menuBtn=$("menuBtn");
+function setMenu(o){spine.classList.toggle("open",o);scrim.classList.toggle("on",o);menuBtn.setAttribute("aria-expanded",o)}
+menuBtn.onclick=()=>setMenu(!spine.classList.contains("open"));scrim.onclick=()=>setMenu(false);
+function route(){
+ const id=(location.hash||"#registro").slice(1);
+ const ch=chapters.find(c=>c.id==id)||chapters[0];
+ chapters.forEach(c=>c.classList.toggle("on",c==ch));
+ links.forEach(a=>a.getAttribute("href")=="#"+ch.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $("curTitle").textContent=ch.dataset.title;document.title=ch.dataset.title+" · Arquivo de Mordor";
+ setMenu(false);scrollTo({top:0,behavior:"auto"});
+}
+addEventListener("hashchange",route);
+document.querySelectorAll(".ledger tr[data-go]").forEach(tr=>tr.addEventListener("click",e=>{if(!e.target.closest("a"))location.hash=tr.dataset.go}));
+
+/* ======================= OPÇÕES (pílulas) ======================= */
+const S=store.get("arq-s",{rar:"epico",imu:["fogo","dist"],fra:["bestas"],ele:"fogo",cls:"berserker",fun:"guarda",raca:"uruk",morte:"fogo",riv:"sim"});
+function opts(){document.querySelectorAll(".opts[data-g]").forEach(d=>{const g=d.dataset.g;d.innerHTML=O[g].map(([k,n])=>{const on=Array.isArray(S[g])?S[g].includes(k):S[g]==k;return `<button type="button" class="pill" data-k="${k}" aria-pressed="${on}">${n}</button>`}).join("")})}
+document.addEventListener("click",e=>{const b=e.target.closest(".opts[data-g] .pill");if(!b)return;const g=b.parentElement.dataset.g,k=b.dataset.k;
+ if(Array.isArray(S[g]))S[g]=S[g].includes(k)?S[g].filter(x=>x!=k):[...S[g],k];else S[g]=k;store.set("arq-s",S);opts();judge();oracle()});
+
+/* ======================= I. TÁBUA DE JULGAMENTO ======================= */
+function judge(){
+ const me=+$("lvMe").value||1,orc=+$("lvOrc").value||1,w=[];let s=25;
+ s+={comum:0,epico:15,lend:30}[S.rar];
+ w.push(`<b>${lab("rar",S.rar)}</b>: ${S.rar=="lend"?"o topo; os melhores orcs são lendários.":S.rar=="epico"?"bom ponto de partida.":"fraco; serve mais como espião ou para treinar."}`);
+ s+=7*S.imu.length;
+ if(S.imu.length)w.push(`<b>${S.imu.length} ${S.imu.length>1?"imunidades":"imunidade"}</b>${S.imu.length>=4?": patamar dos melhores orcs.":"."}`);
+ S.fra.forEach(f=>{const self=S.ele==f&&!S.imu.includes(f);s-=f=="inof"?2:10+(self?15:0)+(S.fun=="senhor"?5:0);
+  w.push(`<b>${lab("fra",f)}</b>${self?" e usa o mesmo elemento: vai se atordoar sozinho.":"."} ${FIX[f]}`)});
+ const fit=FIT[S.fun];
+ if(!fit.length){s+=5;w.push(`<b>${lab("fun",S.fun)}</b>: qualquer classe serve; o que importa é vencer o guarda-costas que ele vai substituir.`)}
+ else if(fit.includes(S.cls)){s+=10;w.push(`<b>${lab("cls",S.cls)}</b> combina com ${lab("fun",S.fun).toLowerCase()}.`)}
+ else{s-=5;w.push(`<b>${lab("cls",S.cls)}</b> não é o ideal para ${lab("fun",S.fun).toLowerCase()}. Prefira: ${fit.map(c=>lab("cls",c)).join(", ")}.`)}
+ s=Math.max(0,Math.min(100,Math.round(s)));
+ let v=s>=70?"Recrute. É um orc de elite.":s>=45?"Recrute e trabalhe nele.":"Melhor passar.";
+ if(orc>me){v="Ainda não dá para recrutar.";w.unshift(`<b>Nível ${orc} contra o seu ${me}</b>: suba até o ${orc} ou humilhe para baixar o nível dele (pode trazer fraquezas novas).`)}
+ $("sc").textContent=s;$("scb").style.width=s+"%";$("vd").textContent=v;$("why").innerHTML=w.map(x=>`<li>${x}</li>`).join("");
+}
+["lvMe","lvOrc"].forEach(i=>$(i).addEventListener("input",judge));
+
+/* ======================= II. BESTIÁRIO ======================= */
+const B=[
+["assassino","Assassino","Assassin",1,"Embosca e mata depressa. Não deixa você usar a Última Chance, persegue você e chama reforços para a caçada, e arremessa facas de longe.","Aparece quando você está distraído; difícil de acertar.","Atordoe e não lhe dê as costas. Com a Última Chance fora de jogo, lute com a vida cheia.","Útil para caçar e emboscar. Guias desaconselham assassinos na defesa de fortaleza.",[4,2,2]],
+["bestas","Mestre das Bestas","Beastmaster",1,"Bestas selvagens não o atacam; só as bestas que você domina vão contra ele. Invoca caragors, ghûls, aranhas ou drakes, conforme a tribo.","Chega cercado de bichos. Quem tem medo de bestas foge da luta.","Domine as bestas dele ou mate-as primeiro, depois isole o mestre.","Chefe de Guerra defensor, ou guarda-costas que traz reforço animal.",[4,3,3]],
+["berserker","Berserker","Berserker",1,"Fica Enfurecido e cresce com o dano que recebe.","Avança sem parar, com golpes em sequência.","Esquive e contra-ataque nas pausas. Atordoar ajuda muito.","Guarda-costas e Arenas de Luta.",[5,3,2]],
+["comandante","Comandante","Commander",1,"Fortalece os aliados e os deixa usar ataques que não podem ser contra-atacados.","Nunca está sozinho; a luta cresce enquanto ele vive.","Afaste ou derrube os aliados antes de focar nele.","Senhor de fortaleza e líder de ataque.",[3,4,4]],
+["destruidor","Destruidor","Destroyer",1,"Usa bombas e minas, algumas com elemento (fogo, veneno, maldição).","Espalha armadilhas e explode tudo ao redor.","Olhe o chão e lute em movimento. Se ele for fraco ao próprio elemento, as bombas dele o atordoam.","Chefe de Guerra defensor. Evite se ele for fraco ao próprio elemento.",[4,2,3]],
+["atirador","Atirador","Marksman",1,"Especialista à distância, com mais alcance, precisão e dano.","Fica longe e castiga quem se aproxima devagar.","Feche a distância rápido ou use cobertura.","Apoio na defesa de muralhas.",[3,2,3]],
+["matador","Matador","Slayer",1,"Lutador muito habilidoso, que encara o inimigo de frente e vence na técnica.","Troca golpes de igual para igual e pune erros.","Contra-ataques certeiros e fraquezas da ficha.","Guarda-costas, Arenas de Luta e linha de frente.",[4,3,3]],
+["tanque","Tanque","Tank",1,"Muito blindado; ganha um segundo fôlego pouco antes de morrer.","Aguenta muito e se recupera quando parecia derrotado.","Guarde recursos para a segunda fase da luta.","Senhor de fortaleza, guarda-costas e Arenas de Luta. Um Olog Tanque ainda atordoa inimigos.",[3,5,4]],
+["rastreador","Rastreador","Tracker",1,"Caça Talion e o encontra em quase qualquer esconderijo. Às vezes chama reforços.","Furtividade quase não funciona contra ele.","Prefira o combate aberto a se esconder.","Perseguidor perigoso como inimigo; pouco citado como defensor.",[4,2,2]],
+["trapaceiro","Trapaceiro","Trickster",1,"Ataca de surpresa e é difícil de prever.","Parece estar num lugar e está em outro.","Paciência: espere ele se expor e ataque.","Variedade na defesa; complica a vida do atacante.",[3,2,2]]];
+const RATE={"assassino": ["sit", "Situacional", "Jogadores dizem que rende mais contra outros jogadores (online) e nas Arenas de Luta do que como seguidor no dia a dia."], "bestas": ["fraco", "Fraco", "Numa discussão de tier list foi chamado de quase inútil. Quem gosta cita as montarias de graça depois da luta e o Graug que ele invoca, que perde força em níveis altos."], "berserker": ["topo", "Topo", "Combinação citada: Berserker da tribo das Trevas, porque os Golpes Sombrios casam com o jeito agressivo dele. A escolha mais repetida: muito dano rápido enquanto está enfurecido, ótimo guarda-costas. Cuidado com traços de fúria que disparam na hora errada e com a exaustão, que o deixa atordoado e bem mais fraco."], "comandante": ["forte", "Forte", "Combinação citada: Comandante Saqueador, que dispara a Chuva de Virotes protegido pelo bando. Divide opiniões: para alguns é o melhor guarda-costas, porque chega com um bando inteiro (e o traço Bando Fanático enfurece esse bando); para outros é só razoável, bom mesmo na defesa."], "destruidor": ["fraco", "Fraco", "Jogadores dizem que fora das Arenas de Luta não rende muito. As minas que atordoam ajudam contra Defensores."], "atirador": ["forte", "Forte", "Ótimo em luta aberta e nas conquistas. Citado como guarda-costas com os traços de tiro certo e Força épica."], "matador": ["sem", "Sem consenso", "Pouco discutido nas comunidades. O contra-ataque épico dele é citado entre os mais chatos de enfrentar."], "tanque": ["forte", "Forte", "Guias recomendam pela resistência e cura. Um Olog Tanque é o mais valorizado, porque também atordoa inimigos."], "rastreador": ["sem", "Sem consenso", "Quase não aparece nas recomendações da comunidade."], "trapaceiro": ["sit", "Situacional", "Um guia o coloca entre os melhores guarda-costas quando tem bom dano e o traço épico de iscas. Como inimigo, é chato por fugir soltando bombas."]};
+const RCLS={topo:"t-leg",forte:"t-ok",sit:"t-rel",fraco:"t-unk",sem:"t-unk"};
+let bi=0;
+function bdraw(){
+ $("bidx").innerHTML=B.map((b,i)=>`<li><button type="button" data-b="${i}" aria-current="${i==bi}"><span class="r">${roman(i+1)}</span><span class="nm">${b[1]} <i>· ${RATE[b[0]][1]}</i></span></button></li>`).join("");
+ const b=B[bi],c=conf[b[3]],g=(n,v)=>`<div class="gauge"><span>${n}</span><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=v?"f":""}"></i>`).join("")}</div></div>`;
+ $("bentry").innerHTML=`<div class="folio"><span>Fólio ${roman(bi+1)} de ${roman(B.length)}</span><span class="tag ${c[0]}">${c[1]}</span></div>
+ <figure class="imgslot" data-img-subject="classe:${b[0]}" hidden></figure>
+ <h2>${b[1]}</h2><div class="lat">${b[2]}${b[0]=="olog"?" · raça":""}</div><p class="nat">${b[4]}</p>
+ <div class="bcols"><div><h4>Em campo</h4><p>${b[5]}</p></div><div><h4>Como abater</h4><p>${b[6]}</p></div><div><h4>Posto ideal</h4><p>${b[7]}</p></div><div><h4>No seu exército</h4><p>${Object.entries(FIT).filter(([,v])=>v.includes(b[0])).map(([k])=>lab("fun",k)).join(", ")||"Função livre; pese as imunidades."}</p></div></div>
+ <div class="verdict-c"><div class="vh4"><span>Valor como seguidor, segundo a comunidade</span><span class="tag ${RCLS[RATE[b[0]][0]]}">${RATE[b[0]][1]}</span></div><p>${RATE[b[0]][2]}</p></div>
+ <p class="est">Jogadores lembram que, com bons traços, qualquer classe pode vencer qualquer outra. Imunidades, nível e traços épicos pesam tanto quanto a classe.</p>
+ <div class="bnav"><button class="btn" type="button" data-bs="-1">← ${B[(bi+B.length-1)%B.length][1]}</button><button class="btn" type="button" data-bs="1">${B[(bi+1)%B.length][1]} →</button></div>`;
+ Img.scan($("bentry"));
+}
+$("bidx").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){bi=+b.dataset.b;bdraw()}});
+$("bentry").addEventListener("click",e=>{const b=e.target.closest("[data-bs]");if(b){bi=(bi+ +b.dataset.bs+B.length)%B.length;bdraw();$("bentry").querySelector("h2").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}});
+addEventListener("keydown",e=>{if(!$("classes").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key=="ArrowRight"){bi=(bi+1)%B.length;bdraw()}if(e.key=="ArrowLeft"){bi=(bi+B.length-1)%B.length;bdraw()}});
+
+/* ======================= III. TÁBUAS ======================= */
+const TB={
+imu:{h:["Imunidade","O que faz","Por que importa","Prioridade"],k:[0,1,2,3],p:3,leg:"Prioridade: quanto um exército sente falta dessa imunidade. Atenção: um capitão atordoado perde todas as imunidades na hora, inclusive a execuções, furtividade e flechas.",r:[
+["Fogo","Não queima nem se atordoa com fogo.","Fogo é o elemento mais comum. Fortalezas da tribo Máquina estão cheias dele.",3],
+["Bestas e medo","Não foge de caragor, ghûl, aranha ou drake.","Bestas estão por todo Mordor e lotam as fortalezas da tribo Feral.",3],
+["Furtividade","Difícil de matar de surpresa.","Essencial para Senhor e Chefe de Guerra, alvos de emboscadas.",3],
+["Execuções","Resiste a finalizações.","Um Senhor que não cai com uma execução segura a fortaleza.",3],
+["Veneno","Não é afetado por veneno.","Tribo das Trevas, armas envenenadas e grog envenenado.",2],
+["Maldição","Resiste a ataques amaldiçoados.","Armas e magia amaldiçoadas aparecem muito com a tribo Mística.",2],
+["Ataques à distância","Flechas não o derrubam de longe.","Arqueiros inimigos deixam de decidir a luta.",2],
+["Resistência","Traços como Desafiar a Morte e Determinação Épica fazem o orc levantar quando parecia derrotado.","Guarda-costas que não cai na primeira.",2]]},
+fra:{h:["Fraqueza","O que acontece","Quando pesa","Gravidade","Remédio"],k:[0,1,2,3,4],p:3,leg:"Linha marcada em vermelho: armadilha clássica.",r:[
+["Fraco ao próprio elemento","Orc com bombas ou arma de fogo que é fraco a fogo se atordoa sozinho.","Sempre. Você vai salvar esse orc a luta inteira.",3,"Ordem de Treinamento contra o elemento, ou troque o orc.","trap"],
+["Medo de bestas","Foge quando aparece caragor, ghûl ou aranha.","Em campo aberto e nas fortalezas Ferais.",3,FIX.bestas],
+["Vulnerável a execuções","Morre com uma finalização.","Em cercos e vinganças online.",3,FIX.exec],
+["Vulnerável a furtividade","Morre com um ataque furtivo.","Num Senhor ou Chefe de Guerra é fatal.",3,FIX.furt],
+["Fraco a fogo","Queima e fica atordoado.","Contra a tribo Máquina e em qualquer cerco.",2,FIX.fogo],
+["Fraco a veneno","Fica atordoado e perde vida com veneno.","Contra a tribo das Trevas.",2,FIX.veneno],
+["Fraco a maldição","Sofre mais com ataques amaldiçoados.","Contra a tribo Mística.",2,FIX.mald],
+["Medo raro","Medo de algo que quase nunca aparece numa luta.","Quase nunca.",1,FIX.inof]]},
+rem:{h:["Remédio","Como funciona","Risco","Ritmo"],k:[0,1,2,3],p:null,leg:"Do mais seguro ao mais arriscado.",r:[
+["Subir de nível","Missões de seguidor, Arenas de Luta e emboscadas. Nível baixo vem com mais fraquezas; nível alto, com mais forças.","Nenhum.","Devagar"],
+["Arenas de Luta","Depois de dominar a região, mande o orc lutar contra competidores inimigos: vencendo, ganha experiência. Dois seguidores seus também podem lutar até a morte.","Na luta até a morte, um dos dois morre.","Rápido"],
+["Ordens de Treinamento","Exército › Comandar › Ordens de Treinamento. Melhoram o orc e mudam atributos, como o tipo de dano da arma. Só aparecem as que ele pode receber; uma ordem épica troca o traço épico que ele já tem.","Não existe ordem para todo traço.","Imediato"],
+["Enganar a morte","Quando o orc volta dos mortos, os traços mudam. Um jogador estima que melhora em uns 60% das vezes.","Pode piorar.","Sorte"],
+["Ameaça de morte e deixar ele te matar","Relato: depois de tirar a Vontade de Ferro, um jogador fez a ameaça e se deixou matar; o orc perdeu a fraqueza a fogo e ganhou arma de fogo.","Às vezes não muda nada.","Sorte"],
+["Humilhar","Queima a marca da mão no orc. Em geral baixa o nível e tira forças; às vezes ele fica mais forte. Usado para baixar o nível e recrutar, e cada humilhação tem chance de tirar a Vontade de Ferro.","Alto: com várias humilhações o orc pode ganhar fraquezas e enlouquecer.","Imediato"]]},
+tipo:{h:["Tipo","Como luta","Destaque","Como vencer"],k:[0,1,2,3],p:null,leg:"Tipos de ataque dos soldados e capitães, um sistema separado das classes avançadas. Notas de arena são relatos de jogadores.",r:[
+["Guerreiro","Combate corpo a corpo básico.","A base da tropa.","Combate comum: contra-ataque e golpes."],
+["Arqueiro","Sentinela de torres e pontos altos; é o primeiro a dar o alarme.","Um jogador acha arqueiros e caçadores básicos fracos sem muito investimento.","Elimine primeiro, de perto ou com furtividade."],
+["Selvagem","Ataca sem parar; só pode ser atingido de frente com combo alto ou por outros lados. No primeiro jogo se chamava Berserker.","Na arena, vence Arqueiros e Guerreiros (relato).","Atordoe: isso interrompe o contra-ataque dele."],
+["Defensor","Escudo pesado; aparece como reforço e em grande número nas fortalezas.","No cerco, captura pontos mais rápido. Na arena, vence Selvagens, Guerreiros e Arqueiros (relato).","Minas que atordoam, bombas, ou o giro do Berserker, que ignora o bloqueio do escudo."],
+["Caçador","Lanças; melhor no corpo a corpo que o Arqueiro.","Dano muito alto em bestas; bom contra ataques de caragor. Citado como bom nas conquistas online.","Pressão no corpo a corpo."],
+["Sapador","Homem-bomba.","Abre caminho explodindo.","Mate antes que ele chegue perto."],
+["Olog-hai","Troll enorme, com muita vida; agarra o inimigo.","Na arena, um Olog agarrou o mesmo Selvagem 5 ou 6 vezes seguidas (relato).","Furtividade; ataques rápidos, como os de Caçadores e Selvagens enfurecidos, atordoam."]]},
+fun:{h:["Função","Classes indicadas","Por quê"],k:[0,1,2],p:null,leg:"Indicações de guias e jogadores. Combine com as imunidades e com o editor do capítulo IV.",r:[
+["Guarda-costas","Berserker, Comandante, Tanque; Atirador e Trapaceiro também são citados","Berserker é a escolha mais repetida pela comunidade; o Comandante chega com um bando; Tanque aguenta."],
+["Senhor de fortaleza","Tanque, Comandante","É o orc que mais precisa estar sem fraquezas e com o máximo de imunidades."],
+["Chefe de Guerra defensor","Classes resistentes: Tanque, Comandante, Berserker","Guias desaconselham Assassinos na defesa. Cada Chefe ainda carrega uma melhoria de defesa."],
+["Líder de ataque","Seus orcs mais fortes","O nível da força de ataque contra o da fortaleza pesa mais que a classe. Cada líder carrega uma melhoria de cerco."],
+["Espião","Qualquer orc forte o bastante","Precisa vencer o guarda-costas do Chefe de Guerra para tomar o lugar dele."],
+["Arenas de Luta","Berserker, Tanque, Matador","A luta é automática; dano e resistência pesam mais."]]}};
+let tab="imu",tq="",tsort=null;
+function tdraw(){
+ const t=TB[tab];let rows=t.r.filter(r=>!tq||r.join(" ").toLowerCase().includes(tq));
+ if(tsort!=null){rows=[...rows].sort((a,b)=>tsort.d*((typeof a[tsort.c]=="number")?(a[tsort.c]-b[tsort.c]):String(a[tsort.c]).localeCompare(b[tsort.c],"pt")))}
+ const pr=n=>`<span class="prio" aria-label="${n} de 3">${[1,2,3].map(i=>`<i class="${i<=n?"f":""}"></i>`).join("")}</span>`;
+ $("tref").innerHTML=`<thead><tr>${t.h.map((h,i)=>`<th scope="col"><button type="button" data-c="${i}">${h}${tsort&&tsort.c==i?(tsort.d>0?" ▲":" ▼"):""}</button></th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="${r[5]=="trap"?"trap":""}">${t.k.map(i=>typeof r[i]=="number"?`<td class="p">${pr(r[i])}</td>`:`<td>${esc(r[i])}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${t.h.length}">Nada com esse filtro.</td></tr>`}</tbody>`;
+ $("tcnt").textContent=`${rows.length} de ${t.r.length} registros`;$("tleg").textContent=t.leg+" Clique no cabeçalho para ordenar.";
+}
+$("ttabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;tsort=null;document.querySelectorAll("#ttabs [data-t]").forEach(x=>x.setAttribute("aria-selected",x==b));tdraw()});
+$("ttabs").addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const bs=[...document.querySelectorAll("#ttabs [data-t]")],i=bs.findIndex(b=>b.dataset.t==tab),n=bs[(i+(e.key=="ArrowRight"?1:bs.length-1))%bs.length];n.focus();n.click()});
+$("tq").addEventListener("input",e=>{tq=e.target.value.trim().toLowerCase();tdraw()});
+$("tref").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=+b.dataset.c;tsort=tsort&&tsort.c==c?{c,d:-tsort.d}:{c,d:typeof TB[tab].r[0][c]=="number"?-1:1};tdraw()});
+
+/* ======================= IV. FORMAÇÃO ======================= */
+const ZONES=[["trono","Sala do trono","Senhor",1,"senhor","full"],["linha1","Primeira linha","Chefes de Guerra",4,"chefe","full"],["linha2","Segunda linha","Chefes de Guerra",2,"chefe","full"],["cerco","Força de ataque","Líderes de ataque",6,"cerco","full"]];
+const SAMPLE=[
+{id:"o1",n:"Ugrak, a Torre",raca:"olog",nv:62,rar:"lend",tribo:"Belicista",cls:"tanque",imu:["fogo","exec","furt","resist"],fra:["inof"]},
+{id:"o2",n:"Mozgûl Quebra-Escudo",raca:"uruk",nv:55,rar:"lend",tribo:"Máquina",cls:"comandante",imu:["fogo","dist","bestas"],fra:["veneno"]},
+{id:"o3",n:"Drûk Mão-de-Brasa",raca:"uruk",nv:48,rar:"epico",tribo:"Máquina",cls:"destruidor",imu:["dist"],fra:["fogo"]},
+{id:"o4",n:"Skarn, o Fumacento",raca:"uruk",nv:51,rar:"epico",tribo:"Trevas",cls:"trapaceiro",imu:["veneno","furt"],fra:["bestas"]},
+{id:"o5",n:"Ghâsh Mordedor",raca:"uruk",nv:57,rar:"lend",tribo:"Feral",cls:"berserker",imu:["bestas","mald","resist"],fra:["exec"]},
+{id:"o6",n:"Lurz Sem-Medo",raca:"uruk",nv:44,rar:"epico",tribo:"Terror",cls:"matador",imu:["bestas"],fra:["bestas","mald"]},
+{id:"o7",n:"Brakka das Flechas",raca:"uruk",nv:50,rar:"epico",tribo:"Saqueador",cls:"atirador",imu:["fogo","veneno"],fra:["furt"]}];
+let A=store.get("arq-army2",null)||{orcs:SAMPLE,slots:{trono:["o1"],linha1:["o2","o3",null,null],linha2:[null,null],cerco:["o5","o6",null,null,null,null]}};
+let sel=null;
+const fo=id=>A.orcs.find(o=>o.id==id);
+const placed=()=>Object.values(A.slots).flat().filter(Boolean);
+function asave(){store.set("arq-army2",A)}
+function initForm(){
+ $("fTribo").innerHTML=T.map(t=>`<option>${esc(t[0].replace(" (DLC)",""))}</option>`).join("");
+ $("fCls").innerHTML=O.cls.filter(c=>c[0]!="outra").map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+ $("fImu").innerHTML=O.imu.map(([k,n])=>`<button type="button" class="pill" data-k="${k}" aria-pressed="false">${n}</button>`).join("");
+ $("fFra").innerHTML=O.fra.map(([k,n])=>`<button type="button" class="pill" data-k="${k}" aria-pressed="false">${n.replace("Fraco a ","").replace("Vulnerável a ","")}</button>`).join("");
+ ["fImu","fFra"].forEach(i=>$(i).addEventListener("click",e=>{const b=e.target.closest(".pill");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true")}));
+ $("insForm").addEventListener("submit",e=>{e.preventDefault();const pk=i=>[...$(i).querySelectorAll("[aria-pressed=true]")].map(b=>b.dataset.k);
+  A.orcs.push({id:"o"+Date.now(),n:$("fNome").value.trim()||"Sem nome",raca:$("fRaca").value,nv:Math.max(1,Math.min(80,+$("fNivel").value||1)),rar:$("fRar").value,tribo:$("fTribo").value,cls:$("fCls").value,imu:pk("fImu"),fra:pk("fFra")});
+  $("insForm").reset();document.querySelectorAll("#fImu .pill,#fFra .pill").forEach(b=>b.setAttribute("aria-pressed","false"));asave();adraw()});
+}
+const short=o=>`${o.raca=="olog"?"Olog":"Uruk"} · nv ${o.nv} · ${lab("cls",o.cls)}`;
+function adraw(){
+ const used=placed();
+ $("roster").innerHTML=A.orcs.map(o=>`<li class="${sel?"pick":""}" data-o="${o.id}" draggable="true" ${sel&&used.includes(o.id)?'aria-disabled="true"':""} ${sel?'role="button" tabindex="0"':""}><div><div class="n">${esc(o.n)}${o.rar=="lend"?' <span class="tag t-leg" style="font-size:9px">Lend.</span>':""}</div><div class="m">${short(o)} · ${esc(o.tribo)}</div><div class="m">Imune: ${o.imu.map(k=>lab("imu",k)).join(", ")||"nada"} · Fraco: ${o.fra.map(k=>lab("fra",k)).join(", ")||"nada"}</div></div><button class="x" type="button" data-del="${o.id}" aria-label="Riscar ${esc(o.n)} do rol">×</button></li>`).join("")||'<li><span class="m">Rol vazio. Inscreva um orc abaixo.</span></li>';
+ $("rolhint").textContent=sel?"Agora escolha o orc para esse posto.":"Escolha um posto na formação e depois um orc daqui. No computador, também dá para arrastar.";
+ $("zones").innerHTML=ZONES.map(([z,t,sub,n,role,w])=>`<div class="zone ${w=="half"?"half":""}"><h3>${t}<span>${sub}</span></h3><div class="slots">${A.slots[z].map((id,i)=>{const o=fo(id),fit=o&&FIT[role].includes(o.cls);
+  return `<button type="button" class="slot ${o?"":"empty"} ${sel&&sel[0]==z&&sel[1]==i?"sel":""}" data-z="${z}" data-i="${i}"><span class="lbl">${sub.replace("Chefes","Chefe").replace("Líderes","Líder").replace(/s$/,"")} ${n>1?roman(i+1):""}</span>${o?`<span class="who">${esc(o.n)}</span><span class="meta">${short(o)}</span><span class="meta ${fit?"ok":"bad"}">${fit?"✓ classe adequada":"✗ classe fora do ideal"}</span>`:`<span class="who">Posto vago</span>`}</button>`}).join("")}</div></div>`).join("");
+ report();
+}
+function report(){
+ const def=[...A.slots.trono,...A.slots.linha1,...A.slots.linha2].map(fo).filter(Boolean),all=placed().map(fo).filter(Boolean),o=[];
+ $("cov").innerHTML=O.imu.map(([k,n])=>{const c=def.filter(x=>x.imu.includes(k)).length,p=def.length?c/def.length*100:0;return `<div><span>${n}</span><span class="bar"><i style="width:${p}%"></i></span><span>${c}/${def.length}</span></div>`}).join("");
+ const sen=fo(A.slots.trono[0]);
+ if(!sen)o.push("<b>Trono vazio.</b> Sem Senhor, a fortaleza não tem quem a segure no duelo final.");
+ else{const bad=sen.fra.filter(f=>f!="inof");if(bad.length)o.push(`<b>O Senhor ${esc(sen.n)}</b> tem ${bad.map(f=>lab("fra",f).toLowerCase()).join(" e ")}. É o orc que mais precisa estar limpo.`);else o.push(`<b>O Senhor ${esc(sen.n)}</b> não tem fraquezas que pesem. Bom alicerce.`);
+  const t=T.find(x=>x[0].startsWith(sen.tribo));if(t)o.push(`<b>Tribo ${esc(sen.tribo)} no trono:</b> ${esc(t[3])}`)}
+ all.forEach(x=>{const el=x.cls=="destruidor"||x.tribo=="Máquina"?"fogo":null;if(el&&x.fra.includes(el))o.push(`<b>${esc(x.n)}</b> é fraco a fogo e lida com fogo: vai se atordoar sozinho.`)});
+ O.fra.forEach(([k,n])=>{if(k=="inof")return;const c=def.filter(x=>x.fra.includes(k)).length;if(c>=2)o.push(`<b>${c} defensores</b> com ${n.toLowerCase()}: um atacante preparado para isso derruba metade da defesa.`)});
+ O.imu.filter(([k])=>["fogo","bestas","furt"].includes(k)).forEach(([k,n])=>{if(def.length>=2&&!def.some(x=>x.imu.includes(k)))o.push(`Ninguém na defesa é imune a <b>${n.toLowerCase()}</b>.`)});
+ const ch=[...A.slots.linha1,...A.slots.linha2].map(fo).filter(Boolean);if(ch.length>=2&&new Set(ch.map(x=>x.cls)).size==1)o.push("Todos os Chefes de Guerra têm a mesma classe. Varie para confundir o atacante.");
+ const vag=Object.values(A.slots).flat().filter(x=>!x).length;if(vag)o.push(`${vag} ${vag>1?"postos vagos":"posto vago"}.`);
+ const cer=A.slots.cerco.map(fo).filter(Boolean);if(cer.length)o.push(`<b>Força de ataque:</b> ${cer.length} de 6 líderes. Cada líder carrega uma melhoria de cerco; para capturar pontos mais rápido, use a Hoste de Defensores ou Sobrepujar.`);if(def.some(x=>x.cls=="assassino"))o.push("Há Assassino na defesa. Guias desaconselham: prefira classes resistentes.");
+ $("orders").innerHTML=o.map(x=>`<li>${x}</li>`).join("");
+}
+function assign(z,i,id){if(!id)return;Object.keys(A.slots).forEach(k=>A.slots[k]=A.slots[k].map(x=>x==id?null:x));A.slots[z][i]=id;sel=null;asave();adraw()}
+$("zones").addEventListener("click",e=>{const s=e.target.closest(".slot");if(!s)return;const z=s.dataset.z,i=+s.dataset.i;
+ if(sel&&sel[0]==z&&sel[1]==i){if(A.slots[z][i]){A.slots[z][i]=null;asave()}sel=null}else sel=[z,i];adraw();if(sel&&innerWidth<1060)$("roster").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})});
+const pickOrc=li=>{if(!sel||li.getAttribute("aria-disabled")=="true")return;const [z,i]=sel;assign(z,i,li.dataset.o);document.querySelector(`.slot[data-z="${z}"][data-i="${i}"]`)?.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})};
+$("roster").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){const id=d.dataset.del;A.orcs=A.orcs.filter(o=>o.id!=id);Object.keys(A.slots).forEach(k=>A.slots[k]=A.slots[k].map(x=>x==id?null:x));asave();adraw();return}const li=e.target.closest("li[data-o]");if(li)pickOrc(li)});
+$("roster").addEventListener("keydown",e=>{const li=e.target.closest("li[data-o]");if(li&&(e.key=="Enter"||e.key==" ")){e.preventDefault();pickOrc(li)}});
+$("roster").addEventListener("dragstart",e=>{const li=e.target.closest("li[data-o]");if(li)e.dataTransfer.setData("text/plain",li.dataset.o)});
+$("zones").addEventListener("dragover",e=>{const s=e.target.closest(".slot");if(s){e.preventDefault();s.classList.add("over")}});
+$("zones").addEventListener("dragleave",e=>{const s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+$("zones").addEventListener("drop",e=>{const s=e.target.closest(".slot");if(!s)return;e.preventDefault();assign(s.dataset.z,+s.dataset.i,e.dataTransfer.getData("text/plain"))});
+$("clearSlots").onclick=()=>{Object.keys(A.slots).forEach(k=>A.slots[k]=A.slots[k].map(()=>null));sel=null;asave();adraw()};
+$("resetArmy").onclick=()=>{A={orcs:JSON.parse(JSON.stringify(SAMPLE)),slots:{trono:["o1"],linha1:["o2","o3",null,null],linha2:[null,null],cerco:["o5","o6",null,null,null,null]}};sel=null;asave();adraw()};
+
+/* ======================= V. HIERARQUIA ======================= */
+const H={
+senhor:["Comando","Senhor da fortaleza","Governa a fortaleza e, por ela, a região inteira. Está acima dos Chefes de Guerra e pode ter guarda-costas. A tribo dele dá nome e estilo à fortaleza.","Na sua fortaleza, você nomeia o Senhor: domina o Senhor derrotado ou coloca um seguidor. O Senhor e os Chefes de Guerra podem ser trocados a qualquer momento.","Só no fim do cerco: depois de tomar todos os pontos de vitória, Talion entra sozinho na sala do trono contra o Senhor e os seguidores dele."],
+chefe:["Chefia","Chefe de Guerra","Fica logo abaixo do Senhor e costuma guardar uma parte das defesas. Cada Chefe de Guerra inimigo leva uma melhoria de defesa para o cerco.","Capitães sobem quando há vaga ou vencendo lutas de poder. Na sua fortaleza, até 4 Chefes na primeira linha e 2 na segunda; as vagas abrem com o nível de Talion.","Informação sobre ele só vem de capitães ou vermes. Atraia-o com uma missão; matar ou dominar antes do cerco tira a melhoria dele. Com a vaga livre, mande um capitão seu Infiltrar: ele vira Chefe de Guerra espião."],
+guarda:["Escolta","Guarda-costas","Capitães que provaram força e protegem um Chefe de Guerra; o Senhor também pode ter. Aparecem junto do Chefe quando ele enfrenta Talion, mas também podem ser achados sozinhos.","Escolhidos entre capitães fortes. Um seguidor seu pode tomar a vaga vencendo o guarda-costas atual numa missão de Infiltração.","Domine um guarda-costas e escolha torná-lo espião. Se todos os guarda-costas de um Chefe forem espiões, aparece a missão Traição: eles se voltam contra ele."],
+capitao:["Campo","Capitão","O coração do Sistema Nemesis: nome, traços, memória dos encontros com você. Os títulos sobem de novo para Veterano, Elite e Lendário.","Um soldado vira capitão matando Talion, derrotando um capitão ou ocupando uma vaga. Depois sobe com missões e lutas de poder.","Leia a ficha antes. É aqui que você recruta a maior parte do exército."],
+soldado:["Tropa","Soldados","Tropa comum, com tipos de ataque como guerreiro, arqueiro, selvagem, defensor, caçador, sapador e Olog-hai.","Um soldado que mata Talion pode virar capitão.","Dominado, um soldado revela as forças de um capitão, mas não as fraquezas."],
+verme:["Tropa","Vermes","Orcs que carregam informação sobre capitães e Chefes de Guerra.","—","Interrogue: fraquezas só vêm de capitães, de informações deixadas no chão ou de vermes."],
+seguidor:["Exército de Talion","Seguidores","Orcs que você dominou e recrutou. Ocupam postos na fortaleza, lutam ao seu lado e fazem missões.","Missões de seguidor e Arenas de Luta. Um seguidor não passa do seu nível.","Proteja os melhores: um seguidor que morre numa missão de resgate pode voltar como Sem Rosto e te trair."],
+espiao:["Exército de Talion","Espiões","Seguidores infiltrados no exército inimigo: guarda-costas ou até Chefes de Guerra.","Dominando um guarda-costas e escolhendo espião, vencendo o guarda-costas numa Infiltração, ou mandando Infiltrar uma vaga de Chefe de Guerra.","Comece um cerco com todos os Chefes de Guerra como espiões: há até uma conquista para isso."],
+escolta:["Exército de Talion","Escolta pessoal","Seguidores que você chama para lutar ao seu lado no mapa.","Escolhidos entre os seguidores.","Berserker, Tanque e Matador são os mais citados."]};
+let hk="senhor";
+function hdraw(){const h=H[hk];document.querySelectorAll("#chart .node").forEach(n=>n.setAttribute("aria-pressed",n.dataset.h==hk));
+ $("writ").innerHTML=`<span class="k">${h[0]}</span><h2>${h[1]}</h2><dl><dt>Papel</dt><dd>${h[2]}</dd><dt>Como se chega lá</dt><dd>${h[3]}</dd><dt>Onde atacar</dt><dd>${h[4]}</dd></dl>`}
+$("chart").addEventListener("click",e=>{const n=e.target.closest("[data-h]");if(n){hk=n.dataset.h;hdraw();if(innerWidth<980)$("writ").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}});
+
+const TC={"Trevas":"Leve orcs imunes a veneno e espere traições: espiões valem ouro aqui.","Feral":"Leve imunidade a bestas e medo; orc com medo de bestas foge.","Máquina":"Imunidade a fogo é obrigatória. Cuidado com orcs fracos a fogo.","Saqueador":"Mais Mirian e gemas na região. Defesa sem elemento típico: leve dano bruto.","Mística":"Leve imunidade a maldição. Totens aumentam os retornos dos mortos.","Belicista":"Mais soldados e menos traições. Leve Comandantes e Defensores.","Terror":"A moral cai e os inimigos fogem mais. Imunidade a medo ajuda.","Matança (DLC)":"Moedores de carne explodem com um tiro: use a seu favor e mantenha distância.","Fora da Lei (DLC)":"Soldados mais agressivos: guarda-costas resistentes ao seu lado."};
+const TG={"Trevas":["Golpes Sombrios","Três golpes impossíveis de bloquear com duas lâminas curvas; dano alto. Um guia diz que é usado mais contra Talion do que contra outros orcs."],
+"Feral":["Garras Ferais","Avança, derruba o inimigo e o rasga com garras presas ao pulso."],
+"Máquina":["Gancho da Máquina","Lança um gancho com corrente, puxa o inimigo e causa dano alto."],
+"Saqueador":["Chuva de Virotes","Dispara duas bestas ao mesmo tempo: pouco dano, mas atordoa muito."],
+"Mística":["Lâmina Mística","Teleporta para perto do inimigo e golpeia com uma lâmina de Morgul."],
+"Terror":["Correntes do Terror","Gira correntes que atingem tudo em volta e derrubam. Boa contra grupos de orcs, mas acerta aliados também."],
+"Belicista":["Choque Belicista","Prende a arma do inimigo com as manoplas; quem não se soltar rápido toma dano extra."],
+"Matança (DLC)":["Cutelos da Matança","Arremessa cutelos em sequência que causam sangramento. Jogadores dizem que costuma ferir aliados."],
+"Fora da Lei (DLC)":["Boleadeiras","Arremessa boleadeiras com correntes que prendem o alvo e o deixam vulnerável."]};
+let tk=T[2][0];
+function tribes(){
+ $("tribeOpts").innerHTML=T.map(t=>`<button type="button" class="pill" data-t="${esc(t[0])}" aria-pressed="${t[0]==tk}">${esc(t[0])}</button>`).join("");
+ const t=T.find(x=>x[0]==tk);
+ $("counsel").innerHTML=`<h3>${esc(t[0])}</h3><div class="en">${esc(t[1])}</div><dl><dt>Quem são</dt><dd>${esc(t[2])}</dd>${TG[t[0]]?`<dt>Golpe de tribo: ${esc(TG[t[0]][0])}</dt><dd>${esc(TG[t[0]][1])} Ologs não têm esse golpe.</dd>`:""}<dt>Com um Senhor dela na região</dt><dd>${esc(t[3])}</dd><dt>Conselho do arquivista</dt><dd>${esc(TC[t[0]]||"")}</dd></dl><p class="fine">Fonte: guia de um jogador na Steam, que admite não ter testado tudo. O conselho é dedução do arquivista. Nomes dos golpes traduzidos do inglês.</p>`;
+}
+$("tribeOpts").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tk=b.dataset.t;tribes()}});
+
+/* ======================= VII. ARQUIVO ======================= */
+const all=G.flatMap(g=>g.i.map(x=>({g:g.id,gt:g.t,id:x[0],pt:x[1],en:x[2],cf:x[3],r:x[4],how:x[5]})));
+all.forEach((x,i)=>x.reg=String(i+1).padStart(3,"0"));
+let got=store.get("forja-orcs-v1",{}),lg="tudo",lq="",lh=false,cur=all[0].id;
+const SIM={chama:"fogo",inflamado:"fogo",praga:"veneno",ruina:"veneno",maquina:"corte",tempestade:"corte",garra:"braco",cranio:"cabeca",costura:"decap",fera:"besta",semrosto:"resgate",semvergonha:"humilhar",indolor:"humilhar"};
+function ldraw(){
+ $("lgrp").innerHTML=[["tudo","Tudo"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<button type="button" class="pill" data-lg="${k}" aria-pressed="${k==lg}">${esc(n)}</button>`).join("");
+ const vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
+ let h="",last="";vis.forEach(x=>{if(x.g!=last){h+=`<li class="grph">${esc(x.gt)}</li>`;last=x.g}h+=`<li><button type="button" data-id="${x.id}" aria-current="${x.id==cur}"><span class="reg">Reg. ${x.reg}</span><span class="nm">${esc(x.pt)}</span><span class="dot ${got[x.id]?"got":""} ${x.r?"leg":""}" aria-label="${got[x.id]?"já consegui":"falta"}"></span></button></li>`});
+ $("files").innerHTML=h||'<li class="grph">Nada encontrado.</li>';
+ const n=all.filter(x=>got[x.id]).length;$("ptxt").textContent=`${n} de ${all.length}`;$("pbar").style.width=n/all.length*100+"%";
+ ddraw();
+}
+function ddraw(){
+ const x=all.find(y=>y.id==cur),c=conf[x.cf],i=all.indexOf(x);
+ $("dossier").innerHTML=`<div class="clip"><span>Registro nº ${x.reg} · ${esc(x.gt)}</span><span class="tag ${c[0]}">${c[1]}</span></div>
+ ${x.r?'<div class="stamp">Lendário</div>':""}
+ <figure class="imgslot" data-img-subject="orc:${x.id}" hidden></figure>
+ <h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div>
+ <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
+ <div class="acts"><label class="got"><input type="checkbox" id="gotchk" ${got[x.id]?"checked":""}> Já consegui</label>${SIM[x.id]?`<button class="btn" type="button" id="toOracle">Consultar o oráculo</button>`:""}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" data-dn="-1" aria-label="Registro anterior">←</button><button class="btn" type="button" data-dn="1" aria-label="Próximo registro">→</button></span></div>`;
+ Img.scan($("dossier"));
+}
+$("files").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;cur=b.dataset.id;ldraw();if(innerWidth<980)$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})});
+$("lgrp").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b){lg=b.dataset.lg;const f=all.find(x=>lg=="tudo"||x.g==lg);if(f)cur=f.id;ldraw()}});
+$("lq").addEventListener("input",e=>{lq=e.target.value.trim().toLowerCase();ldraw()});
+$("lhide").addEventListener("change",e=>{lh=e.target.checked;ldraw()});
+$("dossier").addEventListener("change",e=>{if(e.target.id!="gotchk")return;if(e.target.checked)got[cur]=1;else delete got[cur];store.set("forja-orcs-v1",got);ldraw();oracle()});
+$("dossier").addEventListener("click",e=>{const d=e.target.closest("[data-dn]");if(d){const i=all.findIndex(x=>x.id==cur);cur=all[(i+ +d.dataset.dn+all.length)%all.length].id;ldraw();return}
+ if(e.target.closest("#toOracle")){S.morte=SIM[cur];if(cur=="costura"||cur=="fera")S.raca="olog";store.set("arq-s",S);opts();oracle();const o=document.querySelector(".oracle");o.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});o.classList.add("flash");setTimeout(()=>o.classList.remove("flash"),1700)}});
+const nm=id=>(all.find(x=>x.id==id)||{}).pt;
+function rc(id,t){const x=all.find(y=>y.id==id),lgnd=x&&x.r&&got[id]?" Você já marcou esta; segundo jogadores, cicatriz lendária só aparece uma vez por jogo.":"";
+ return `<div class="rc"><h4>${esc(nm(id))}</h4><p>${t}${lgnd}</p><button class="btn ghost" type="button" data-open="${id}">Abrir dossiê</button></div>`}
+const none=t=>`<div class="rc"><h4>Nada conhecido</h4><p>${t}</p></div>`;
+function oracle(){
+ const ol=S.raca=="olog",r=[];
+ if(S.riv=="nao")r.push(none("Sem rivalidade, a chance de ele voltar é baixa. Deixe ele te matar umas 2 vezes antes."));
+ switch(S.morte){
+ case"fogo":r.push(!got.chama?rc("chama","Primeira morte por fogo que engana a morte: volta lendário."):!got.inflamado?rc("inflamado","Como a Chama da Guerra já saiu, a segunda morte por fogo traz esta."):none("Chama da Guerra e Inflamado já saíram: uma terceira morte por fogo não gera nada."));break;
+ case"veneno":r.push(!got.praga?rc("praga","Primeira morte por veneno que engana a morte."):!got.ruina?rc("ruina","Como o Portador da Praga já saiu, a segunda morte por veneno traz esta."):none("Os dois tipos de veneno já saíram: uma terceira morte não gera nada."));break;
+ case"corte":r.push(rc("maquina","Use a execução brutal (2 barras de combo). Pode sair esta…"),rc("tempestade","…ou esta. Entre as duas, é sorte."));break;
+ case"braco":r.push(rc("garra","Ele volta com o braço substituído."));break;
+ case"cabeca":r.push(rc("cranio","Acerte a cabeça na execução, sem decapitar."));break;
+ case"decap":r.push(ol?rc("costura","Só Olog volta decapitado, e com chance baixa."):none("Uruk decapitado não volta. Use isso quando quiser se livrar dele de vez."));break;
+ case"besta":r.push(ol?rc("fera","Faça ameaça de morte antes e mate com caragor ou graug."):none("Não há cicatriz conhecida para Uruk morto por besta. Troque para Olog para ver A Fera."));break;
+ case"resgate":r.push(rc("semrosto","Funciona com um seguidor seu. Ele quase sempre volta para te trair."));break;
+ case"humilhar":r.push(rc("semvergonha","Relato: depois de humilhado, ele subiu de novo e voltou lendário."),rc("indolor","Se ele gosta de dor, pode enlouquecer e virar este."));break}
+ $("simout").innerHTML=`<span class="sc" style="color:var(--gold)">Profecia</span>`+r.join("");
+}
+$("simout").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;cur=b.dataset.open;lg="tudo";lq="";lh=false;$("lq").value="";$("lhide").checked=false;ldraw();$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})});
+
+/* ======================= IMAGENS (independente do layout) ======================= */
+/* Cada lugar que pode ter imagem é um <figure class="imgslot" data-img-subject="tipo:id" hidden>.
+   O registro de imagens (servidor) publica um manifesto JSON; sem manifesto, os espaços ficam ocultos. */
+const Img={m:null,
+ async load(){if(window.ARQ_IMAGE_MANIFEST){this.m=window.ARQ_IMAGE_MANIFEST;return}
+  const u=document.documentElement.dataset.imageManifest;if(!u)return;try{const r=await fetch(u);if(r.ok)this.m=await r.json()}catch(e){}},
+ scan(root){if(!this.m)return;root.querySelectorAll(".imgslot[data-img-subject]").forEach(f=>{const it=this.m.images&&this.m.images[f.dataset.imgSubject];if(!it)return;
+  const srcset=(it.variants||[]).map(v=>`${esc(v.url)} ${v.width}w`).join(", ");
+  f.innerHTML=`<picture>${(it.sources||[]).map(s=>`<source type="${esc(s.type)}" srcset="${esc(s.srcset)}">`).join("")}<img src="${esc(it.src)}" ${srcset?`srcset="${srcset}" sizes="(max-width:960px) 100vw, 640px"`:""} alt="${esc(it.alt||"")}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></picture><figcaption>${it.attribution_html||esc(it.attribution||"")}</figcaption>`;f.hidden=false})}};
+
+/* ======================= INÍCIO ======================= */
+opts();judge();bdraw();tdraw();initForm();adraw();hdraw();tribes();ldraw();oracle();route();
+Img.load().then(()=>Img.scan(document));
+}
+</script></body></html>
