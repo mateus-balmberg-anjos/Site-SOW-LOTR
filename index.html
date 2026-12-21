@@ -490,7 +490,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <thead><tr><th>Nº</th><th>Capítulo</th><th>O que contém</th><th>Forma</th></tr></thead>
    <tbody>
     <tr data-go="recrutamento"><td class="rn">I</td><td class="ch"><a href="#recrutamento">Recrutamento</a></td><td class="ds">Do primeiro olhar à dominação: como ler, enfraquecer e decidir o destino de um capitão. Com a Tábua de Julgamento.</td><td class="fm">manual ilustrado</td></tr>
-    <tr data-go="classes"><td class="rn">II</td><td class="ch"><a href="#classes">Bestiário das classes</a></td><td class="ds">As dez classes avançadas, com natureza, conduta em campo, como abater e posto ideal.</td><td class="fm">bestiário</td></tr>
+    <tr data-go="classes"><td class="rn">II</td><td class="ch"><a href="#classes">Bestiário das classes</a></td><td class="ds">As dez classes avançadas e os sete tipos básicos, com natureza, conduta em campo, como abater, posto ideal e os raros à parte.</td><td class="fm">bestiário</td></tr>
     <tr data-go="tracos"><td class="rn">III</td><td class="ch"><a href="#tracos">Traços e fraquezas</a></td><td class="ds">Imunidades, fraquezas e remédios em tabelas de consulta, com prioridade e armadilhas.</td><td class="fm">tábuas de referência</td></tr>
     <tr data-go="exercito"><td class="rn">IV</td><td class="ch"><a href="#exercito">Forja de orc</a></td><td class="ds">Diga como seu orc está e o que quer dele: imunidades, fim das fraquezas, lendário. O arquivo monta o plano passo a passo.</td><td class="fm">planejador</td></tr>
     <tr data-go="hierarquia"><td class="rn">V</td><td class="ch"><a href="#hierarquia">Hierarquia</a></td><td class="ds">Do Senhor ao soldado: quem comanda quem, como se sobe, onde atacar e o que cada tribo muda.</td><td class="fm">quadro de comando</td></tr>
@@ -593,9 +593,9 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 <!-- ================= II. BESTIÁRIO ================= -->
 <section class="chapter" id="classes" data-title="II · Bestiário das classes">
  <header class="chead"><span class="num">II</span><span class="sc kicker">Bestiário</span><h1>Bestiário das classes</h1>
-  <p class="epi">Dez classes avançadas. Conhecer a classe é saber onde o orc morre e onde ele serve.</p></header>
+  <p class="epi">Dez classes avançadas e sete tipos básicos. Conhecer o ofício é saber onde o orc morre e onde ele serve.</p></header>
  <div class="parch book">
-  <div class="bidx"><h2>Index bestiarum</h2><p>Escolha uma classe, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
+  <div class="bidx"><h2>Index bestiarum</h2><div class="mode" id="bmode" role="group" aria-label="Seção do bestiário" style="margin:10px 0 14px"><button type="button" data-bm="adv" aria-pressed="true">Classes avançadas</button><button type="button" data-bm="bas" aria-pressed="false">Tipos básicos</button></div><p>Escolha uma entrada, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
   <article class="bentry" id="bentry" aria-live="polite"></article>
  </div>
  <section class="rares" aria-labelledby="rh"><div class="rares-head"><span class="sc" style="color:var(--gold)">Apêndice do bestiário</span><h2 id="rh">Os raros e especiais</h2><p>Não são classes: são títulos e traços que qualquer orc pode ganhar. Estão ordenados pelo quanto você consegue moldar. Toque num nome para abrir o dossiê completo no capítulo VI.</p></div><div class="rares-cols" id="rares"></div></section>
@@ -706,6 +706,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <li><b>Não deixe o tempo passar.</b> Enquanto ele aparece morto na tela de Exército, ainda pode voltar. Se outro capitão ocupar a vaga, acabou. <span class="tag t-rel">Relato</span></li>
    <li><b>Ajuste a dificuldade.</b> Jogadores dizem que em dificuldades menores os orcs enganam a morte mais vezes, e que perto do nível 80 a chance quase some. <span class="tag t-rel">Relato</span></li>
   </ol>
+  <p><b>Prefixos de nível:</b> além do título, o nome do orc pode ganhar um prefixo de patente. Na ordem: nenhum (novo), Veterano, Elite e Lendário. O prefixo mostra o quanto ele já subiu; o título mostra a história dele.</p>
   <p class="est">Jogadores dizem que A Máquina, A Costura, O Imorredouro e O Imortal têm uma chance de base de uns 50% de enganar a morte. Cicatrizes lendárias, como A Máquina e a Chama da Guerra, aparecem uma vez por jogo, segundo relatos.</p>
  </section>
  <section class="struggles" style="margin-top:44px"><h2>Outros caminhos para um lendário</h2>
@@ -896,22 +897,35 @@ const B=[
 ["trapaceiro","Trapaceiro","Trickster",1,"Ataca de surpresa e é difícil de prever.","Parece estar num lugar e está em outro.","Paciência: espere ele se expor e ataque.","Variedade na defesa; complica a vida do atacante.",[3,2,2]]];
 const RATE={"assassino": ["sit", "Situacional", "Jogadores dizem que rende mais contra outros jogadores (online) e nas Arenas de Luta do que como seguidor no dia a dia."], "bestas": ["fraco", "Fraco", "Numa discussão de tier list foi chamado de quase inútil. Quem gosta cita as montarias de graça depois da luta e o Graug que ele invoca, que perde força em níveis altos."], "berserker": ["topo", "Topo", "Combinação citada: Berserker da tribo das Trevas, porque os Golpes Sombrios casam com o jeito agressivo dele. A escolha mais repetida: muito dano rápido enquanto está enfurecido, ótimo guarda-costas. Cuidado com traços de fúria que disparam na hora errada e com a exaustão, que o deixa atordoado e bem mais fraco."], "comandante": ["forte", "Forte", "Combinação citada: Comandante Saqueador, que dispara a Chuva de Virotes protegido pelo bando. Divide opiniões: para alguns é o melhor guarda-costas, porque chega com um bando inteiro (e o traço Bando Fanático enfurece esse bando); para outros é só razoável, bom mesmo na defesa."], "destruidor": ["fraco", "Fraco", "Jogadores dizem que fora das Arenas de Luta não rende muito. As minas que atordoam ajudam contra Defensores."], "atirador": ["forte", "Forte", "Ótimo em luta aberta e nas conquistas. Citado como guarda-costas com os traços de tiro certo e Força épica."], "matador": ["sem", "Sem consenso", "Pouco discutido nas comunidades. O contra-ataque épico dele é citado entre os mais chatos de enfrentar."], "tanque": ["forte", "Forte", "Guias recomendam pela resistência e cura. Um Olog Tanque é o mais valorizado, porque também atordoa inimigos."], "rastreador": ["sem", "Sem consenso", "Quase não aparece nas recomendações da comunidade."], "trapaceiro": ["sit", "Situacional", "Um guia o coloca entre os melhores guarda-costas quando tem bom dano e o traço épico de iscas. Como inimigo, é chato por fugir soltando bombas."]};
 const RCLS={topo:"t-leg",forte:"t-ok",sit:"t-rel",fraco:"t-unk",sem:"t-unk"};
-let bi=0;
-function bdraw(){
- $("bidx").innerHTML=B.map((b,i)=>`<li><button type="button" data-b="${i}" aria-current="${i==bi}"><span class="r">${roman(i+1)}</span><span class="nm">${b[1]} <i>· ${RATE[b[0]][1]}</i></span></button></li>`).join("");
- const b=B[bi],c=conf[b[3]],g=(n,v)=>`<div class="gauge"><span>${n}</span><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=v?"f":""}"></i>`).join("")}</div></div>`;
- $("bentry").innerHTML=`<div class="folio"><span>Fólio ${roman(bi+1)} de ${roman(B.length)}</span><span class="tag ${c[0]}">${c[1]}</span></div>
- <figure class="imgslot" data-img-subject="classe:${b[0]}" hidden></figure>
- <h2>${b[1]}</h2><div class="lat">${b[2]}${b[0]=="olog"?" · raça":""}</div><p class="nat">${b[4]}</p>
- <div class="bcols"><div><h4>Em campo</h4><p>${b[5]}</p></div><div><h4>Como abater</h4><p>${b[6]}</p></div><div><h4>Posto ideal</h4><p>${b[7]}</p></div><div><h4>No seu exército</h4><p>${Object.entries(FIT).filter(([,v])=>v.includes(b[0])).map(([k])=>lab("fun",k)).join(", ")||"Função livre; pese as imunidades."}</p></div></div>
- <div class="verdict-c"><div class="vh4"><span>Valor como seguidor, segundo a comunidade</span><span class="tag ${RCLS[RATE[b[0]][0]]}">${RATE[b[0]][1]}</span></div><p>${RATE[b[0]][2]}</p></div>
- <p class="est">Jogadores lembram que, com bons traços, qualquer classe pode vencer qualquer outra. Imunidades, nível e traços épicos pesam tanto quanto a classe.</p>
- <div class="bnav"><button class="btn" type="button" data-bs="-1">← ${B[(bi+B.length-1)%B.length][1]}</button><button class="btn" type="button" data-bs="1">${B[(bi+1)%B.length][1]} →</button></div>`;
+const BB=[
+["guerreiro","Guerreiro","Warrior / Front Line",1,"O tipo básico de combate corpo a corpo: a base da tropa.","Avança em grupo, golpes simples.","Combate comum: contra-ataque e golpes.","Volume de tropa; vale pela classe avançada e pelos traços que tiver."],
+["arqueiro","Arqueiro","Archer",1,"Sentinela de postos e acampamentos, guarda torres e pontos altos.","É o primeiro a dar o alarme quando te vê.","Elimine primeiro, de perto ou com furtividade.","Apoio à distância; combina com a classe Atirador."],
+["selvagem","Selvagem","Savage",1,"Ataca sem parar e só pode ser atingido de frente com combo alto, ou por outros lados. No primeiro jogo se chamava Berserker.","Pressão constante e contra-ataque quando você bate de frente.","Atordoe: isso interrompe o contra-ataque dele.","Linha de frente e Arenas de Luta."],
+["defensor","Defensor","Defender",1,"Escudo pesado; aparece como reforço e em grande número em postos e fortalezas.","Segura a linha e bloqueia golpes de frente.","Minas que atordoam, bombas, o giro do Berserker (que ignora o escudo) ou ataque por trás.","No cerco, captura pontos mais rápido. Forte nas Arenas."],
+["cacador","Caçador","Hunter",1,"Lanças; melhor no corpo a corpo que o Arqueiro.","Causa muito mais dano em bestas e corta rápido um ataque de caragors.","Pressão no corpo a corpo.","Contra fortalezas Ferais e cheias de bestas; citado como bom nas conquistas online."],
+["sapador","Sapador","Sapper",2,"Homem-bomba.","Corre até o alvo e explode.","Mate antes que ele chegue perto.","Abrir caminho; a tribo Máquina e melhorias de cerco trazem sapadores."],
+["olog","Olog-hai","Olog-hai",1,"Troll enorme, com muita vida; também é raça, não só tipo.","Golpes pesados; agarra o inimigo.","Furtividade; ataques rápidos de Caçadores e Selvagens enfurecidos o atordoam.","Guarda-costas e Senhor. Só Olog pode voltar decapitado (A Costura) ou virar A Fera."]];
+const RATEB={guerreiro:["sem","Base","Vale pelo que vier junto: classe avançada, traços e imunidades."],arqueiro:["fraco","Fraco","Um jogador acha arqueiros e caçadores básicos quase inúteis sem muito investimento; as outras classes os superam."],selvagem:["forte","Forte","Na arena, jogadores contam que vence Arqueiros e Guerreiros. Agressivo e rápido."],defensor:["topo","Topo","Na arena, jogadores dizem que vence Selvagens, Guerreiros e Arqueiros, e no cerco captura pontos mais rápido."],cacador:["sit","Situacional","Fraco no geral segundo um jogador, mas outro o cita como bom nas conquistas online; brilha contra bestas."],sapador:["sit","Situacional","Útil como tropa de cerco; pouco citado como capitão."],olog:["forte","Forte","Olog é citado como bom nas conquistas, sobretudo com defensores imunes a gelo e a execuções. Olog Tanque é dos mais valorizados."]};
+let bi=0,bm="adv";
+const BL=()=>bm=="adv"?B:BB;
+function bdraw(){const L=BL(),R=bm=="adv"?RATE:RATEB;bi=Math.min(bi,L.length-1);
+ document.querySelectorAll("#bmode [data-bm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bm==bm));
+ $("bidx").innerHTML=L.map((b,i)=>`<li><button type="button" data-b="${i}" aria-current="${i==bi}"><span class="r">${roman(i+1)}</span><span class="nm">${b[1]} <i>· ${R[b[0]][1]}</i></span></button></li>`).join("");
+ const b=L[bi],c=conf[b[3]];
+ const army=bm=="adv"?(Object.entries(FIT).filter(([,v])=>v.includes(b[0])).map(([k])=>lab("fun",k)).join(", ")||"Função livre; pese as imunidades."):"Um capitão tem um tipo básico e pode ter também uma classe avançada. O tipo diz como ele luta; a classe acrescenta um traço especial.";
+ $("bentry").innerHTML=`<div class="folio"><span>${bm=="adv"?"Classes avançadas":"Tipos básicos"} · Fólio ${roman(bi+1)} de ${roman(L.length)}</span><span class="tag ${c[0]}">${c[1]}</span></div>
+ <figure class="imgslot" data-img-subject="${bm=="adv"?"classe":"tipo"}:${b[0]}" hidden></figure>
+ <h2>${b[1]}</h2><div class="lat">${b[2]}${bm=="bas"?" · tipo básico":""}</div><p class="nat">${b[4]}</p>
+ <div class="bcols"><div><h4>Em campo</h4><p>${b[5]}</p></div><div><h4>Como abater</h4><p>${b[6]}</p></div><div><h4>Posto ideal</h4><p>${b[7]}</p></div><div><h4>${bm=="adv"?"No seu exército":"Tipo e classe"}</h4><p>${army}</p></div></div>
+ <div class="verdict-c"><div class="vh4"><span>Valor como seguidor, segundo a comunidade</span><span class="tag ${RCLS[R[b[0]][0]]}">${R[b[0]][1]}</span></div><p>${R[b[0]][2]}</p></div>
+ <p class="est">Jogadores lembram que, com bons traços, qualquer orc pode vencer qualquer outro. Imunidades, nível e traços épicos pesam tanto quanto a classe.</p>
+ <div class="bnav"><button class="btn" type="button" data-bs="-1">← ${L[(bi+L.length-1)%L.length][1]}</button><button class="btn" type="button" data-bs="1">${L[(bi+1)%L.length][1]} →</button></div>`;
  Img.scan($("bentry"));
 }
 $("bidx").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){bi=+b.dataset.b;bdraw()}});
-$("bentry").addEventListener("click",e=>{const b=e.target.closest("[data-bs]");if(b){bi=(bi+ +b.dataset.bs+B.length)%B.length;bdraw();$("bentry").querySelector("h2").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}});
-addEventListener("keydown",e=>{if(!$("classes").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key=="ArrowRight"){bi=(bi+1)%B.length;bdraw()}if(e.key=="ArrowLeft"){bi=(bi+B.length-1)%B.length;bdraw()}});
+$("bmode").addEventListener("click",e=>{const b=e.target.closest("[data-bm]");if(b&&b.dataset.bm!=bm){bm=b.dataset.bm;bi=0;bdraw()}});
+$("bentry").addEventListener("click",e=>{const b=e.target.closest("[data-bs]");if(b){const n=BL().length;bi=(bi+ +b.dataset.bs+n)%n;bdraw();$("bentry").querySelector("h2").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}});
+addEventListener("keydown",e=>{if(!$("classes").classList.contains("on")||e.target.closest("input,select,textarea"))return;const n=BL().length;if(e.key=="ArrowRight"){bi=(bi+1)%n;bdraw()}if(e.key=="ArrowLeft"){bi=(bi+n-1)%n;bdraw()}});
 
 /* ======================= III. TÁBUAS ======================= */
 const TB={
@@ -1096,6 +1110,39 @@ espectro:4,indestrutivel:4,imortal:4,sobrevivente:4,escudo:4,esquecido:4,infesta
 mordor:0,intocaveis:0,flint:0};
 const DIFW={1:"Você controla o gatilho e ele é comum no jogo.",2:"Você controla o gatilho, mas depende de uma execução específica, de uma escolha ou de sorte no retorno.",3:"Exige várias condições juntas, raça específica ou tem método incerto.",4:"Aparece ao acaso: não dá para moldar, só recrutar quando surgir.",0:"Não pode ser criado nem recrutado hoje."};
 const dk=id=>DIF[id]??3;
+const MEAN={chama:"Em inglês, Flame of War, \"chama da guerra\". Ele volta com queimaduras pelo corpo, como se ainda estivesse em brasa.",
+maquina:"The Machine, \"a máquina\". Cortado ao meio, ele volta com o tronco remendado por placas de metal: metade orc, metade engenhoca.",
+semvergonha:"The Unashamed, \"o sem-vergonha\": o orc que foi humilhado e voltou sem nenhuma vergonha disso, mais forte.",
+costura:"The Stitch, \"a costura\". Decapitado, o Olog volta com a cabeça costurada de volta ao corpo.",
+fera:"The Beast, \"a fera\". O Olog volta peludo e com pouca roupa, como um bicho, depois de morto por uma besta.",
+praga:"Plague-Bringer, \"portador da praga\": o orc que morreu envenenado e voltou trazendo o veneno consigo, às vezes de capuz.",
+inflamado:"The Inflamed, \"o inflamado\": a segunda vítima do fogo, depois que a Chama da Guerra já existe.",
+ruina:"The Blight, \"a ruína\" ou \"a praga das plantas\": algo que apodrece tudo por onde passa.",
+tempestade:"Stormbringer, \"o que traz a tempestade\". Sai da mesma morte que A Máquina.",
+garra:"The Claw, \"a garra\": o braço arrancado é trocado por uma garra de metal.",
+cranio:"Iron Skull e Razor-Jaw, \"crânio de ferro\" e \"mandíbula de navalha\": placas de metal na cabeça ou na mandíbula, onde o golpe acertou.",
+semrosto:"The Faceless e Bag-Head, \"o sem rosto\" e \"cabeça de saco\": o rosto coberto de quem você deixou morrer, e que volta para cobrar.",
+vingador:"The Avenger, \"o vingador\": volta para vingar o irmão de sangue que você matou.",
+indolor:"The Painless, \"o indolor\": um orc que gostava de dor e, de tanto ser humilhado, deixou de senti-la.",
+espectro:"The Specter e Wraith-Touched, \"o espectro\" e \"tocado pelo espectro\": marcado pelo poder dos espectros.",
+indestrutivel:"The Unkillable, \"o que não pode ser morto\": o orc que já voltou muitas vezes, sem cabeça, braço ou cintura inteiros.",
+imortal:"Slashface e The Immortal, \"cara cortada\" e \"o imortal\".",
+sobrevivente:"The Survivor, \"o sobrevivente\".",escudo:"Broken Shield, \"escudo quebrado\".",
+esquecido:"The Forsaken e The Nameless, \"o abandonado\" e \"o sem nome\".",infestado:"The Infested, \"o infestado\": coberto de moscas.",
+enxame:"Swarmhead, \"cabeça de enxame\": morto por um enxame de moscas, volta com elas ao redor da cabeça.",
+portadordor:"Painbringer, \"o que traz a dor\": o aliado que você deixou sangrar e que volta para devolver o sofrimento.",
+amantedor:"Pain Lover, \"amante da dor\": metal enfiado sob a pele, por gosto.",
+imorredouro:"The Undying, \"o que não morre\".",
+mao:"\"…of the Hand\", \"da Mão\": a Mão Branca de Saruman. Esses orcs citam Orthanc e insinuam que espionam para ele dentro do exército de Sauron.",
+torre:"The Tower, \"a torre\": um orc enorme, de voz grave e calma.",cantor:"The Singer, \"o cantor\": canta durante a luta.",poeta:"The Poet, \"o poeta\": fala rimando.",
+escolhido:"The Chosen, \"o escolhido\": um Olog religioso, que se acha escolhido.",
+dasaranhas:"\"…of Spiders\", \"das aranhas\".",dasbestas:"\"…of Beasts\", Caragor Tamer e Caragor Thief: \"das bestas\", \"domador de caragor\" e \"ladrão de caragor\".",
+necromante:"Necromancer, \"necromante\": quem levanta os mortos.",
+akoth:"Slayer of the Dead, \"matador dos mortos\": caçador de mortos-vivos, com visual meio Nazgûl.",
+arkaius:"The Architect, \"o arquiteto\": o Olog artista que constrói monumentos.",golm:"The Digger, \"o escavador\": vive em túneis.",
+ogg:"Bow of Morgoth, \"arco de Morgoth\": Morgoth foi o senhor sombrio antes de Sauron; o título diz que esse arqueiro serve às trevas há eras.",
+arbaruk:"The Thrall, \"o escravo\": servo de Laracna, com uma aranha na cabeça.",krimp:"The Enchanted, \"o encantado\": usa tiara e lâmina élficas.",
+maku:"The Fixer, \"o faz-tudo\" ou \"o resolvedor\": o orc que resolve problemas para quem pagar."};
 const SIM={chama:"fogo",inflamado:"fogo",praga:"veneno",ruina:"veneno",maquina:"corte",tempestade:"corte",garra:"braco",cranio:"cabeca",costura:"decap",fera:"besta",semrosto:"resgate",semvergonha:"humilhar",indolor:"humilhar"};
 function ldraw(){
  $("lgrp").innerHTML=[["tudo","Tudo"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<button type="button" class="pill" data-lg="${k}" aria-pressed="${k==lg}">${esc(n)}</button>`).join("");
@@ -1112,7 +1159,7 @@ function ddraw(){
  ${x.r?'<div class="stamp">Lendário</div>':""}
  <figure class="imgslot" data-img-subject="orc:${x.id}" hidden></figure>
  <h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div>
- <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd><dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
+ <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd>${MEAN[x.id]?`<dt>O que o título significa</dt><dd>${esc(MEAN[x.id])}</dd>`:""}<dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
  <div class="acts"><label class="got"><input type="checkbox" id="gotchk" ${got[x.id]?"checked":""}> Já consegui</label>${SIM[x.id]?`<button class="btn" type="button" id="toOracle">Consultar o oráculo</button>`:""}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" data-dn="-1" aria-label="Registro anterior">←</button><button class="btn" type="button" data-dn="1" aria-label="Próximo registro">→</button></span></div>`;
  Img.scan($("dossier"));
 }
