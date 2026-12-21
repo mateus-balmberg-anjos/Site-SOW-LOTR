@@ -376,10 +376,11 @@ details.inscribe summary{cursor:pointer;min-height:44px;display:flex;align-items
 .dossier{padding:40px 44px 36px;min-height:520px}
 @media(max-width:700px){.dossier{padding:28px 22px}}
 .dossier .clip{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:italic 15px/1.3 var(--serif);color:var(--pink-soft);border-bottom:1px solid #8d7652;padding-bottom:12px}
-.dossier h2{font-size:clamp(30px,4vw,44px);line-height:1.02;color:var(--pink);margin:44px 0 4px}
+.dossier h2{font-size:clamp(30px,4vw,44px);line-height:1.02;color:var(--pink);margin:0 0 4px}
+.dtitle{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-top:28px;flex-wrap:wrap}
 .dossier .en{font-style:italic;color:var(--pink-soft);font-size:19px}
-.stamp{position:absolute;top:72px;right:44px;transform:rotate(-8deg);border:3px double var(--blood);color:var(--blood);padding:8px 14px;font:700 14px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;opacity:.8;mix-blend-mode:multiply}
-@media(max-width:700px){.stamp{position:static;display:inline-block;margin-top:14px}}
+.stamp{flex:none;transform:rotate(-8deg);margin-top:8px;border:3px double var(--blood);color:var(--blood);padding:8px 14px;font:700 14px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;opacity:.8;mix-blend-mode:multiply}
+
 .dfields{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;margin-top:28px;border-top:1px solid #8d7652}
 .dfields dt,.dfields dd{padding:14px 0;border-bottom:1px dotted #8d7652;margin:0}
 .dfields dt{font:600 11px/1.4 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft);padding-top:17px}
@@ -438,28 +439,44 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .stb{font-size:16.5px}
 .stb ul{margin:8px 0;padding-left:20px}.stb li{margin-bottom:5px}
 .risk{margin:8px 0 0;font:italic 14.5px/1.3 var(--serif);color:var(--blood)}
-.recipe{padding:34px 40px 26px}
-@media(max-width:700px){.recipe{padding:24px 20px}}
-.recipe h2{font-size:clamp(24px,3vw,34px);color:var(--pink);margin:8px 0 14px}
-.recipe>p{max-width:52em;font-size:17.5px}
-.recipe-steps{margin:16px 0;padding-left:22px;max-width:56em}
-.recipe-steps li{margin-bottom:12px;font-size:17px}
-.recipe-steps .tag{font-size:9.5px;vertical-align:2px}
-.rares{margin-top:40px}
-.rares-head h2{font-size:clamp(22px,3vw,30px);color:#ecdcbc;margin:6px 0 8px}
-.rares-head p{color:#b3a794;max-width:48em;margin:0 0 18px}
-.rares-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #3d332a}
+.rares{margin-top:40px;padding:34px 38px 30px}
+@media(max-width:700px){.rares{padding:24px 18px}}
+.rares-head h2{font-size:clamp(24px,3vw,34px);color:var(--pink);margin:6px 0 8px}
+.rares-head p{color:var(--pink-soft);font-style:italic;max-width:48em;margin:0 0 20px}
+.rares-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--pink)}
 @media(max-width:1000px){.rares-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rares-cols{grid-template-columns:1fr}}
-.rcol{padding:18px;border-right:1px solid #3d332a;background:rgba(0,0,0,.2)}
-.rcol:last-child{border-right:0}
-.rcol h3 .tag{font-size:12px;padding:6px 10px 5px}
-.rcol p{font-size:14.5px;font-style:italic;color:#a89c89;margin:10px 0 8px}
-.rcol ul{list-style:none;margin:0;padding:0}
-.rcol li button{all:unset;cursor:pointer;display:block;padding:7px 0;border-bottom:1px dotted #3d332a;color:#ddd0ba;font-size:16px;width:100%}
-.rcol li button:hover{color:#fff1da}
-.rcol li button:focus-visible{outline:2px solid var(--gold)}
-.rcol li i{color:var(--blood-l);font-size:13px}
+.rcol{padding-top:16px}
+.rcol h3 .tag{font-size:11.5px;padding:6px 10px 5px}
+.rcol p{font-size:14.5px;font-style:italic;color:var(--pink-soft);margin:10px 0 10px;min-height:4.5em}
+.rcol ul{list-style:none;margin:0 0 20px;padding:0}
+.rcol li button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:baseline;width:100%;padding:7px 0;border-bottom:1px dotted #8d7652;color:var(--pink);font-size:16px;min-height:28px}
+.rcol li button:hover .nm{color:var(--blood)}
+.rcol li button:focus-visible{outline:2px solid var(--blood)}
+.rcol .rn{font:600 10.5px/1 var(--caps);color:var(--pink-soft)}
+.rcol .lg{color:var(--blood);font-size:11px}
+.codex{margin-top:44px;padding:40px 44px 34px}
+@media(max-width:700px){.codex{padding:26px 20px}}
+.codex-head h2{font-size:clamp(26px,3.4vw,40px);color:var(--pink);margin:8px 0 14px}
+.codex-head p{max-width:56em;font-size:18px;margin:0 0 6px}
+.codex-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;margin-top:22px;border-top:2px solid var(--pink);padding-top:22px}
+@media(max-width:960px){.codex-cols{grid-template-columns:1fr}}
+.codex-sub{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blood);margin-bottom:12px}
+.codex-side{border-left:1px solid #8d7652;padding-left:28px}
+@media(max-width:960px){.codex-side{border-left:0;padding-left:0;border-top:1px dotted #8d7652;padding-top:18px}}
+.codex-note{font-style:italic;color:var(--pink-soft);margin:0 0 10px;font-size:15.5px}
+.ms-steps{list-style:none;margin:0 0 16px;padding:0}
+.ms-steps li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:12px 0;border-bottom:1px dotted #8d7652;font-size:17px}
+.msn{font:600 20px/1.1 var(--caps);color:var(--blood)}
+.ms-steps .tag,.codex .tag{font-size:9.5px;vertical-align:2px}
+.codex-cols p{font-size:16.5px}
+.ms-paths{margin:0}
+.ms-paths dt{font:600 15px/1.3 var(--caps);color:var(--pink);letter-spacing:.03em;margin-top:14px}
+.ms-paths dd{margin:4px 0 0;font-size:16px;padding-bottom:12px;border-bottom:1px dotted #8d7652}
+.ledger.origin tr{cursor:default}
+.ledger.origin .ch{width:22%}
+.ledger .fm2{color:#4a3826;font-size:16px;width:32%}
+@media(max-width:700px){.ledger.origin .fm2{grid-column:2}}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -598,7 +615,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
   <div class="bidx"><h2>Index bestiarum</h2><div class="mode" id="bmode" role="group" aria-label="Seção do bestiário" style="margin:10px 0 14px"><button type="button" data-bm="bas" aria-pressed="true">Tipos básicos</button><button type="button" data-bm="adv" aria-pressed="false">Classes avançadas</button></div><p>Escolha uma entrada, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
   <article class="bentry" id="bentry" aria-live="polite"></article>
  </div>
- <section class="rares" aria-labelledby="rh"><div class="rares-head"><span class="sc" style="color:var(--gold)">Apêndice do bestiário</span><h2 id="rh">Os raros e especiais</h2><p>Não são classes: são títulos e traços que qualquer orc pode ganhar. Estão ordenados pelo quanto você consegue moldar. Toque num nome para abrir o dossiê completo no capítulo VI.</p></div><div class="rares-cols" id="rares"></div></section>
+ <section class="parch rares" aria-labelledby="rh"><div class="rares-head"><span class="sc" style="color:var(--blood)">Apêndice do bestiário</span><h2 id="rh">Os raros e especiais</h2><p>Não são classes: são títulos e traços que qualquer orc pode ganhar. Estão ordenados pelo quanto você consegue moldar. Toque num nome para abrir o dossiê completo no capítulo VI.</p></div><div class="rares-cols" id="rares"></div></section>
 <p class="note-red" style="margin-top:28px">Classe avançada é diferente do tipo de ataque. Os tipos (guerreiro, arqueiro, selvagem, defensor, caçador, sapador, Olog-hai) dizem como o orc luta; a classe é um traço especial que capitães, Chefes e Senhores podem ter. Nomes em português traduzidos do inglês; no seu jogo podem aparecer diferentes.</p>
 </section>
 
@@ -688,7 +705,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <div class="progress"><span>Coleção</span><span id="ptxt"></span></div>
    <div class="meter"><i id="pbar"></i></div>
    <label class="vh" for="lq">Buscar no arquivo</label><input type="search" id="lq" placeholder="Buscar: fogo, Olog, veneno…" style="width:100%">
-   <div class="opts" id="lgrp"></div>
+   <label class="vh" for="lgrp">Categoria</label><select id="lgrp" style="width:100%;margin:10px 0 4px"></select>
    <label class="vh" for="lori">Origem</label><select id="lori" style="width:100%;margin-bottom:4px"><option value="todos">Todas as origens</option><option value="base">Jogo base</option><option value="hist">História</option><option value="galad">DLC A Lâmina de Galadriel</option><option value="fora">Fora de alcance</option></select>
    <label class="chk"><input type="checkbox" id="lhide"> Só os que faltam</label>
    <label class="chk"><input type="checkbox" id="lsort"> Mais fáceis de criar primeiro</label>
@@ -696,44 +713,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
   </aside>
   <article class="parch dossier" id="dossier" aria-live="polite"></article>
  </div>
- <section class="iron" style="margin-top:44px;padding:26px 24px">
-  <h2 style="font-size:20px;color:#ecdcbc;margin-bottom:6px">Jogo base ou DLC?</h2>
-  <p style="color:#b3a794;margin:0 0 16px;max-width:52em">Ter uma DLC não libera tudo: cada uma traz só o próprio conteúdo. As cicatrizes, personalidades e orcs de evento são do jogo base e saem jogando, com ou sem DLC.</p>
-  <div class="scroll"><table class="ref"><thead><tr><th scope="col">Origem</th><th scope="col">O que traz de orcs</th><th scope="col">Como conseguir</th></tr></thead><tbody>
-   <tr><td>Jogo base</td><td>Todas as cicatrizes (lendárias e especiais), personalidades raras, orcs de evento, Necromante, mortos-vivos, as 10 classes avançadas, as 7 tribos originais.</td><td>Jogando a campanha e o fim de jogo. Nada a comprar.</td></tr>
-   <tr><td>História do jogo base</td><td>Brûz, os dois irmãos e outros personagens fixos.</td><td>Seguindo as missões da história.</td></tr>
-   <tr><td>DLC Tribo da Matança</td><td>Orcs da tribo Matança, com os Cutelos, uma fortaleza nova da tribo e um conjunto lendário.</td><td>Com a DLC, eles passam a aparecer no mapa como qualquer tribo.</td></tr>
-   <tr><td>DLC Tribo Fora da Lei</td><td>Orcs da tribo Fora da Lei, com as Boleadeiras, uma fortaleza nova da tribo e um conjunto lendário.</td><td>Com a DLC, eles passam a aparecer no mapa.</td></tr>
-   <tr><td>DLC A Lâmina de Galadriel</td><td>Os oito lendários únicos (Akoth, Ar-Kaius ou Golm, Ogg, Ar-Baruk, Krimp, Tinder, Mâku) e a história de Eltariel.</td><td>Terminar a história de Eltariel e as Lâminas Caídas. Relatos de que nem sempre chegam ao exército.</td></tr>
-   <tr><td>DLC A Desolação de Mordor</td><td>Campanha com Baranor e mercenários humanos, não orcs; acrescenta uma região de deserto à campanha principal.</td><td>Na campanha de Talion, a região nova traz uma fortaleza para tomar.</td></tr>
-   <tr><td>Online</td><td>Orcs de outros jogadores, inclusive lendários.</td><td>Vinganças e conquistas online. Um jogador sugere que assim dá para ter orcs de tribos de DLC mesmo sem a DLC (relato).</td></tr>
-  </tbody></table></div>
- </section>
- <section class="parch recipe" style="margin-top:44px">
-  <span class="sc" style="color:var(--blood)">Receita geral</span>
-  <h2>Como nasce um orc especial</h2>
-  <p>Quase todo orc com título especial é um orc comum que <b>enganou a morte</b>. O jeito como ele morreu decide o que ele vira. Ele volta com o <b>mesmo nome</b> e um <b>título novo</b> no lugar do antigo, mais as marcas no corpo: um jogador conta que o orc Pâsh voltou rebatizado "a Chama da Guerra", com queimaduras pelo corpo.</p>
-  <ol class="recipe-steps">
-   <li><b>Crie história com ele.</b> Cada interação aumenta a chance de ele voltar. Números de um jogador: fugir de você, +5 a 15%; matar você, +10 a 20%; conversar, +5 a 10%; trair você, +20 a 30%. Os ganhos diminuem depois do quinto retorno. <span class="tag t-rel">Relato</span></li>
-   <li><b>Escolha a morte certa.</b> Fogo, veneno, cortar ao meio, arrancar o braço, enxame, deixar um aliado sangrar: cada uma puxa um título diferente. A lista está nos dossiês acima. <span class="tag t-ok">Confirmado</span></li>
-   <li><b>Não decapite.</b> Cabeça cortada é morte definitiva (exceto o Olog, que pode virar A Costura). Se a finalização do combate insiste em decapitar, termine com flecha ou outro método. <span class="tag t-ok">Confirmado</span></li>
-   <li><b>Não deixe o tempo passar.</b> Enquanto ele aparece morto na tela de Exército, ainda pode voltar. Se outro capitão ocupar a vaga, acabou. <span class="tag t-rel">Relato</span></li>
-   <li><b>Ajuste a dificuldade.</b> Jogadores dizem que em dificuldades menores os orcs enganam a morte mais vezes, e que perto do nível 80 a chance quase some. <span class="tag t-rel">Relato</span></li>
-  </ol>
-  <p><b>Prefixos de nível:</b> além do título, o nome do orc pode ganhar um prefixo de patente. Na ordem: nenhum (novo), Veterano, Elite e Lendário. O prefixo mostra o quanto ele já subiu; o título mostra a história dele.</p>
-  <p class="est">Jogadores dizem que A Máquina, A Costura, O Imorredouro e O Imortal têm uma chance de base de uns 50% de enganar a morte. Cicatrizes lendárias, como A Máquina e a Chama da Guerra, aparecem uma vez por jogo, segundo relatos.</p>
- </section>
- <section class="struggles" style="margin-top:44px"><h2>Outros caminhos para um lendário</h2>
-  <p style="color:#b3a794;margin:-6px 0 18px">Além das cicatrizes lendárias acima, jogadores usam estes caminhos.</p>
-  <div class="strip">
-   <div><h4>Deixe ele te matar</h4><p>Um orc que te vence sobe de nível. Deixe o mesmo orc te matar várias vezes e ele pode virar Épico ou Lendário; depois domine.</p></div>
-   <div><h4>Ordem de Treinamento lendária</h4><p>Transforma um orc comum com bons traços em lendário. Vem nos baús de espólios de guerra e nos desafios da comunidade.</p></div>
-   <div><h4>Conquistas e vinganças online</h4><p>Desde a atualização de 2018 dá para recrutar orcs nas missões online, onde aparecem muitos lendários. Eles vão para a sua guarnição. Relatos: suba o nível dele ainda durante a vingança, matando os capitães em volta, porque fora dela ele não ganha traços novos; e não o mande ser guarda-costas de um Chefe de Guerra durante a missão, ou ele não chega à guarnição. Em dezembro de 2026 o online ainda funciona e não há data de fechamento anunciada, mas o estúdio já fechou: aproveite enquanto está no ar.</p></div>
-   <div><h4>Espólios de guerra</h4><p>Baús ganhos em conquistas online e missões de vingança trazem Ordens de Treinamento, às vezes lendárias.</p></div>
-   <div><h4>Arenas online</h4><p>Dão baús de Ordens de Treinamento, mas o orc que você manda pode morrer, e a maioria das ordens não é épica.</p></div>
-  </div>
- </section>
- <section class="iron oracle" aria-labelledby="oh">
+ <section class="iron oracle" aria-labelledby="oh" style="margin-top:28px">
   <div><h2 id="oh">Oráculo da Segunda Vida</h2><p class="lead">Diga como o orc vai morrer. O oráculo diz com que cicatriz ele pode voltar, levando em conta o que você já marcou.</p>
    <fieldset class="fs"><legend>Raça</legend><div class="opts" data-g="raca"></div></fieldset>
    <fieldset class="fs"><legend>Como ele morre</legend><div class="opts" data-g="morte"></div></fieldset>
@@ -741,6 +721,28 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <p class="fine">Regra de ouro: não decapite, crie rivalidade antes e não deixe o tempo correr enquanto ele está morto.</p>
   </div>
   <div class="prophecy" id="simout" aria-live="polite"></div>
+ </section>
+ <section class="parch codex" aria-labelledby="codexh">
+  <div class="codex-head"><span class="sc" style="color:var(--blood)">Tratado</span><h2 id="codexh">Como nasce um orc especial</h2><p class="drop">Quase todo orc com título especial é um orc comum que <b>enganou a morte</b>. O jeito como ele morreu decide o que ele vira. Ele volta com o <b>mesmo nome</b> e um <b>título novo</b> no lugar do antigo, mais as marcas no corpo: um jogador conta que o orc Pâsh voltou rebatizado "a Chama da Guerra", com queimaduras pelo corpo.</p></div>
+  <div class="codex-cols">
+   <div><h3 class="codex-sub">A receita</h3><ol class="ms-steps"><li><span class="msn">I</span><div><b>Crie história com ele.</b> Cada interação aumenta a chance de ele voltar. Números de um jogador: fugir de você, +5 a 15%; matar você, +10 a 20%; conversar, +5 a 10%; trair você, +20 a 30%. Os ganhos diminuem depois do quinto retorno. <span class="tag t-rel">Relato</span></div></li><li><span class="msn">II</span><div><b>Escolha a morte certa.</b> Fogo, veneno, cortar ao meio, arrancar o braço, enxame, deixar um aliado sangrar: cada uma puxa um título diferente. A lista está nos dossiês acima. <span class="tag t-ok">Confirmado</span></div></li><li><span class="msn">III</span><div><b>Não decapite.</b> Cabeça cortada é morte definitiva (exceto o Olog, que pode virar A Costura). Se a finalização do combate insiste em decapitar, termine com flecha ou outro método. <span class="tag t-ok">Confirmado</span></div></li><li><span class="msn">IV</span><div><b>Não deixe o tempo passar.</b> Enquanto ele aparece morto na tela de Exército, ainda pode voltar. Se outro capitão ocupar a vaga, acabou. <span class="tag t-rel">Relato</span></div></li><li><span class="msn">V</span><div><b>Ajuste a dificuldade.</b> Jogadores dizem que em dificuldades menores os orcs enganam a morte mais vezes, e que perto do nível 80 a chance quase some. <span class="tag t-rel">Relato</span></div></li></ol>
+  <p><b>Prefixos de nível:</b> além do título, o nome do orc pode ganhar um prefixo de patente. Na ordem: nenhum (novo), Veterano, Elite e Lendário. O prefixo mostra o quanto ele já subiu; o título mostra a história dele.</p>
+  <p class="est">Jogadores dizem que A Máquina, A Costura, O Imorredouro e O Imortal têm uma chance de base de uns 50% de enganar a morte. Cicatrizes lendárias, como A Máquina e a Chama da Guerra, aparecem uma vez por jogo, segundo relatos.</p>
+</div>
+   <div class="codex-side"><h3 class="codex-sub">Outros caminhos para um lendário</h3><p class="codex-note">Além das cicatrizes lendárias, jogadores usam estes caminhos.</p><dl class="ms-paths"><dt>Deixe ele te matar</dt><dd>Um orc que te vence sobe de nível. Deixe o mesmo orc te matar várias vezes e ele pode virar Épico ou Lendário; depois domine.</dd><dt>Ordem de Treinamento lendária</dt><dd>Transforma um orc comum com bons traços em lendário. Vem nos baús de espólios de guerra e nos desafios da comunidade.</dd><dt>Conquistas e vinganças online</dt><dd>Desde a atualização de 2018 dá para recrutar orcs nas missões online, onde aparecem muitos lendários. Eles vão para a sua guarnição. Relatos: suba o nível dele ainda durante a vingança, matando os capitães em volta, porque fora dela ele não ganha traços novos; e não o mande ser guarda-costas de um Chefe de Guerra durante a missão, ou ele não chega à guarnição. Em dezembro de 2026 o online ainda funciona e não há data de fechamento anunciada, mas o estúdio já fechou: aproveite enquanto está no ar.</dd><dt>Espólios de guerra</dt><dd>Baús ganhos em conquistas online e missões de vingança trazem Ordens de Treinamento, às vezes lendárias.</dd><dt>Arenas online</dt><dd>Dão baús de Ordens de Treinamento, mas o orc que você manda pode morrer, e a maioria das ordens não é épica.</dd></dl></div>
+  </div>
+ </section>
+ <section class="parch register" style="margin-top:44px" aria-labelledby="origh">
+  <div class="head"><div><span class="sc" style="color:var(--blood)">Livro de procedência</span><h2 id="origh">Jogo base ou DLC?</h2></div><span style="font-style:italic;color:var(--pink-soft);max-width:30em">Ter uma DLC não libera tudo: cada uma traz só o próprio conteúdo.</span></div>
+  <table class="ledger origin"><thead><tr><th>Origem</th><th>O que traz de orcs</th><th>Como conseguir</th></tr></thead><tbody>
+   <tr><td class="ch">Jogo base</td><td class="ds">Todas as cicatrizes (lendárias e especiais), personalidades raras, orcs de evento, Necromante, mortos-vivos, as 10 classes avançadas, as 7 tribos originais.</td><td class="fm2">Jogando a campanha e o fim de jogo. Nada a comprar.</td></tr>
+   <tr><td class="ch">História do jogo base</td><td class="ds">Brûz, os dois irmãos e outros personagens fixos.</td><td class="fm2">Seguindo as missões da história.</td></tr>
+   <tr><td class="ch">DLC Tribo da Matança</td><td class="ds">Orcs da tribo Matança, com os Cutelos, uma fortaleza nova da tribo e um conjunto lendário.</td><td class="fm2">Com a DLC, eles passam a aparecer no mapa como qualquer tribo.</td></tr>
+   <tr><td class="ch">DLC Tribo Fora da Lei</td><td class="ds">Orcs da tribo Fora da Lei, com as Boleadeiras, uma fortaleza nova da tribo e um conjunto lendário.</td><td class="fm2">Com a DLC, eles passam a aparecer no mapa.</td></tr>
+   <tr><td class="ch">DLC A Lâmina de Galadriel</td><td class="ds">Os oito lendários únicos (Akoth, Ar-Kaius ou Golm, Ogg, Ar-Baruk, Krimp, Tinder, Mâku) e a história de Eltariel.</td><td class="fm2">Terminar a história de Eltariel e as Lâminas Caídas. Relatos de que nem sempre chegam ao exército.</td></tr>
+   <tr><td class="ch">DLC A Desolação de Mordor</td><td class="ds">Campanha com Baranor e mercenários humanos, não orcs; acrescenta uma região de deserto à campanha principal.</td><td class="fm2">Na campanha de Talion, a região nova traz uma fortaleza para tomar.</td></tr>
+   <tr><td class="ch">Online</td><td class="ds">Orcs de outros jogadores, inclusive lendários.</td><td class="fm2">Vinganças e conquistas online. Um jogador sugere que assim dá para ter orcs de tribos de DLC mesmo sem a DLC (relato).</td></tr>
+  </tbody></table>
  </section>
 </section>
 </main>
@@ -1162,7 +1164,7 @@ arbaruk:"The Thrall, \"o escravo\": servo de Laracna, com uma aranha na cabeça.
 maku:"The Fixer, \"o faz-tudo\" ou \"o resolvedor\": o orc que resolve problemas para quem pagar."};
 const SIM={chama:"fogo",inflamado:"fogo",praga:"veneno",ruina:"veneno",maquina:"corte",tempestade:"corte",garra:"braco",cranio:"cabeca",costura:"decap",fera:"besta",semrosto:"resgate",semvergonha:"humilhar",indolor:"humilhar"};
 function ldraw(){
- $("lgrp").innerHTML=[["tudo","Tudo"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<button type="button" class="pill" data-lg="${k}" aria-pressed="${k==lg}">${esc(n)}</button>`).join("");
+ $("lgrp").innerHTML=[["tudo","Todas as categorias"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<option value="${k}" ${k==lg?"selected":""}>${esc(n)}</option>`).join("");
  let vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(lo=="todos"||ori(x)==lo)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
  if(ls){const ord=d=>d==0?9:d;vis=[...vis].sort((a,b)=>ord(dk(a.id))-ord(dk(b.id)))}
  let h="",last="";vis.forEach(x=>{const key=ls?"d"+dk(x.id):x.g;if(key!=last){h+=`<li class="grph">${esc(ls?DIFL[dk(x.id)][0]:x.gt)}</li>`;last=key}h+=`<li><button type="button" data-id="${x.id}" aria-current="${x.id==cur}"><span class="reg">Reg. ${x.reg}</span><span class="nm">${esc(x.pt)}</span><span class="dot ${got[x.id]?"got":""} ${x.r?"leg":""}" aria-label="${got[x.id]?"já consegui":"falta"}"></span></button></li>`});
@@ -1173,15 +1175,15 @@ function ldraw(){
 function ddraw(){
  const x=all.find(y=>y.id==cur),c=conf[x.cf],i=all.indexOf(x);
  $("dossier").innerHTML=`<div class="clip"><span>Registro nº ${x.reg} · ${esc(x.gt)}</span><span class="tag ${c[0]}">${c[1]}</span></div>
- ${x.r?'<div class="stamp">Lendário</div>':""}
+ 
  <figure class="imgslot" data-img-subject="orc:${x.id}" hidden></figure>
- <h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div>
+ <div class="dtitle"><div><h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div></div>${x.r?'<div class="stamp">Lendário</div>':""}</div>
  <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd>${MEAN[x.id]?`<dt>O que o título significa</dt><dd>${esc(MEAN[x.id])}</dd>`:""}<dt>Origem</dt><dd><b>${ORI[ori(x)][0]}.</b> ${ORI[ori(x)][1]}</dd><dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
  <div class="acts"><label class="got"><input type="checkbox" id="gotchk" ${got[x.id]?"checked":""}> Já consegui</label>${SIM[x.id]?`<button class="btn" type="button" id="toOracle">Consultar o oráculo</button>`:""}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" data-dn="-1" aria-label="Registro anterior">←</button><button class="btn" type="button" data-dn="1" aria-label="Próximo registro">→</button></span></div>`;
  Img.scan($("dossier"));
 }
 $("files").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;cur=b.dataset.id;ldraw();if(innerWidth<980)$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})});
-$("lgrp").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b){lg=b.dataset.lg;const f=all.find(x=>lg=="tudo"||x.g==lg);if(f)cur=f.id;ldraw()}});
+$("lgrp").addEventListener("change",e=>{lg=e.target.value;const f=all.find(x=>(lg=="tudo"||x.g==lg)&&(lo=="todos"||ori(x)==lo));if(f)cur=f.id;ldraw()});
 $("lq").addEventListener("input",e=>{lq=e.target.value.trim().toLowerCase();ldraw()});
 $("lhide").addEventListener("change",e=>{lh=e.target.checked;ldraw()});
 $("lsort").addEventListener("change",e=>{ls=e.target.checked;ldraw()});
@@ -1208,7 +1210,7 @@ function oracle(){
  case"humilhar":r.push(rc("semvergonha","Relato: depois de humilhado, ele subiu de novo e voltou lendário."),rc("indolor","Se ele gosta de dor, pode enlouquecer e virar este."));break}
  $("simout").innerHTML=`<span class="sc" style="color:var(--gold)">Profecia</span>`+r.join("");
 }
-function rares(){$("rares").innerHTML=[1,2,3,4].map(d=>`<div class="rcol"><h3><span class="tag ${DIFL[d][1]}">${DIFL[d][0]}</span></h3><p>${DIFW[d]}</p><ul>${all.filter(x=>dk(x.id)==d).map(x=>`<li><button type="button" data-rare="${x.id}">${esc(x.pt)}${x.r?' <i>· lendário</i>':""}</button></li>`).join("")}</ul></div>`).join("")}
+function rares(){$("rares").innerHTML=[1,2,3,4].map(d=>`<div class="rcol"><h3><span class="tag ${DIFL[d][1]}">${DIFL[d][0]}</span></h3><p>${DIFW[d]}</p><ul>${all.filter(x=>dk(x.id)==d).map(x=>`<li><button type="button" data-rare="${x.id}"><span class="rn">${x.reg}</span><span class="nm">${esc(x.pt)}</span>${x.r?'<span class="lg" title="Lendário">◆</span>':""}</button></li>`).join("")}</ul></div>`).join("")}
 $("rares").addEventListener("click",e=>{const b=e.target.closest("[data-rare]");if(!b)return;cur=b.dataset.rare;lg="tudo";lq="";lh=false;$("lq").value="";$("lhide").checked=false;ldraw();location.hash="lendarios";setTimeout(()=>$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"}),60)});
 $("simout").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;cur=b.dataset.open;lg="tudo";lq="";lh=false;$("lq").value="";$("lhide").checked=false;ldraw();$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})});
 
