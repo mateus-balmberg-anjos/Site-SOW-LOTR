@@ -477,6 +477,10 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .ledger.origin .ch{width:22%}
 .ledger .fm2{color:#4a3826;font-size:16px;width:32%}
 @media(max-width:700px){.ledger.origin .fm2{grid-column:2}}
+.ochip{display:inline-flex;align-items:flex-start;position:relative;margin-right:6px}
+.ox{width:18px;height:18px;margin:-6px 0 0 -6px;padding:0;border:1px solid #6d6359;border-radius:50%;background:#1a1512;color:#b8a990;font:400 13px/1 var(--serif);cursor:pointer;display:grid;place-items:center;position:relative;z-index:1}
+.ox:hover{border-color:var(--blood-l);color:#fff1da;background:var(--blood)}
+.ox::after{content:"";position:absolute;inset:-13px}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -1014,7 +1018,7 @@ function fform(){const o=fcur();
  $("gNome").value=o.nome;$("gRaca").value=o.raca;$("gNv").value=o.nv;$("gMe").value=o.me;$("gRar").value=o.rar;$("gTipo").value=o.tipo;$("gCls").value=o.cls;$("gSit").value=o.sit;$("gFun").value=o.fun;
  $("gIron").checked=o.iron;$("gZero").checked=o.zero;$("gLend").checked=o.lend;
  pills("gFra",GF,o.fra,1);pills("gImu",GI,o.imu,1);pills("gEle",GE,o.ele,0);pills("gWant",GI,o.want,1);
- $("forgeList").innerHTML=F.orcs.map(x=>`<button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button>`).join("");
+ $("forgeList").innerHTML=F.orcs.map(x=>`<span class="ochip"><button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button><button type="button" class="ox" data-ox="${x.id}" aria-label="Apagar ${esc(x.nome||"orc sem nome")}" title="Apagar">×</button></span>`).join("");
  fplan()}
 function finit(){
  $("gTipo").innerHTML=GT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
@@ -1028,9 +1032,10 @@ function finit(){
   if(key=="ele")o.ele=k;else o[key]=o[key].includes(k)?o[key].filter(x=>x!=k):[...o[key],k];
   if(key=="imu")o.fra=o.fra.filter(f=>!o.imu.includes(f));if(key=="fra")o.imu=o.imu.filter(i=>!o.fra.includes(i));
   fsave();fform()});
- $("forgeList").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){F.cur=b.dataset.o;fsave();fform()}});
+ const fdel=id=>{if(F.orcs.length<=1){const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs=[o];F.cur=o.id}else{F.orcs=F.orcs.filter(x=>x.id!=id);if(!F.orcs.some(x=>x.id==F.cur))F.cur=F.orcs[0].id}fsave();fform()};
+$("forgeList").addEventListener("click",e=>{const x=e.target.closest("[data-ox]");if(x){fdel(x.dataset.ox);return}const b=e.target.closest("[data-o]");if(b){F.cur=b.dataset.o;fsave();fform()}});
  $("forgeNew").onclick=()=>{const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs.push(o);F.cur=o.id;fsave();fform();$("gNome").focus()};
- $("forgeDel").onclick=()=>{if(F.orcs.length<=1){Object.assign(fcur(),newOrc(),{id:fcur().id});}else{F.orcs=F.orcs.filter(x=>x.id!=F.cur);F.cur=F.orcs[0].id}fsave();fform()};
+ $("forgeDel").onclick=()=>fdel(F.cur);
 }
 const S_={c:["t-ok","Confirmado"],r:["t-rel","Relato"],x:["t-unk","Sem método"]};
 function fplan(){const o=fcur(),st=[],nome=esc(o.nome||"seu orc");
