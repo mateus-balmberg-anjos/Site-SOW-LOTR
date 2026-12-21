@@ -689,12 +689,26 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <div class="meter"><i id="pbar"></i></div>
    <label class="vh" for="lq">Buscar no arquivo</label><input type="search" id="lq" placeholder="Buscar: fogo, Olog, veneno…" style="width:100%">
    <div class="opts" id="lgrp"></div>
+   <label class="vh" for="lori">Origem</label><select id="lori" style="width:100%;margin-bottom:4px"><option value="todos">Todas as origens</option><option value="base">Jogo base</option><option value="hist">História</option><option value="galad">DLC A Lâmina de Galadriel</option><option value="fora">Fora de alcance</option></select>
    <label class="chk"><input type="checkbox" id="lhide"> Só os que faltam</label>
    <label class="chk"><input type="checkbox" id="lsort"> Mais fáceis de criar primeiro</label>
    <ul class="files" id="files"></ul>
   </aside>
   <article class="parch dossier" id="dossier" aria-live="polite"></article>
  </div>
+ <section class="iron" style="margin-top:44px;padding:26px 24px">
+  <h2 style="font-size:20px;color:#ecdcbc;margin-bottom:6px">Jogo base ou DLC?</h2>
+  <p style="color:#b3a794;margin:0 0 16px;max-width:52em">Ter uma DLC não libera tudo: cada uma traz só o próprio conteúdo. As cicatrizes, personalidades e orcs de evento são do jogo base e saem jogando, com ou sem DLC.</p>
+  <div class="scroll"><table class="ref"><thead><tr><th scope="col">Origem</th><th scope="col">O que traz de orcs</th><th scope="col">Como conseguir</th></tr></thead><tbody>
+   <tr><td>Jogo base</td><td>Todas as cicatrizes (lendárias e especiais), personalidades raras, orcs de evento, Necromante, mortos-vivos, as 10 classes avançadas, as 7 tribos originais.</td><td>Jogando a campanha e o fim de jogo. Nada a comprar.</td></tr>
+   <tr><td>História do jogo base</td><td>Brûz, os dois irmãos e outros personagens fixos.</td><td>Seguindo as missões da história.</td></tr>
+   <tr><td>DLC Tribo da Matança</td><td>Orcs da tribo Matança, com os Cutelos, uma fortaleza nova da tribo e um conjunto lendário.</td><td>Com a DLC, eles passam a aparecer no mapa como qualquer tribo.</td></tr>
+   <tr><td>DLC Tribo Fora da Lei</td><td>Orcs da tribo Fora da Lei, com as Boleadeiras, uma fortaleza nova da tribo e um conjunto lendário.</td><td>Com a DLC, eles passam a aparecer no mapa.</td></tr>
+   <tr><td>DLC A Lâmina de Galadriel</td><td>Os oito lendários únicos (Akoth, Ar-Kaius ou Golm, Ogg, Ar-Baruk, Krimp, Tinder, Mâku) e a história de Eltariel.</td><td>Terminar a história de Eltariel e as Lâminas Caídas. Relatos de que nem sempre chegam ao exército.</td></tr>
+   <tr><td>DLC A Desolação de Mordor</td><td>Campanha com Baranor e mercenários humanos, não orcs; acrescenta uma região de deserto à campanha principal.</td><td>Na campanha de Talion, a região nova traz uma fortaleza para tomar.</td></tr>
+   <tr><td>Online</td><td>Orcs de outros jogadores, inclusive lendários.</td><td>Vinganças e conquistas online. Um jogador sugere que assim dá para ter orcs de tribos de DLC mesmo sem a DLC (relato).</td></tr>
+  </tbody></table></div>
+ </section>
  <section class="parch recipe" style="margin-top:44px">
   <span class="sc" style="color:var(--blood)">Receita geral</span>
   <h2>Como nasce um orc especial</h2>
@@ -1110,6 +1124,9 @@ espectro:4,indestrutivel:4,imortal:4,sobrevivente:4,escudo:4,esquecido:4,infesta
 mordor:0,intocaveis:0,flint:0};
 const DIFW={1:"Você controla o gatilho e ele é comum no jogo.",2:"Você controla o gatilho, mas depende de uma execução específica, de uma escolha ou de sorte no retorno.",3:"Exige várias condições juntas, raça específica ou tem método incerto.",4:"Aparece ao acaso: não dá para moldar, só recrutar quando surgir.",0:"Não pode ser criado nem recrutado hoje."};
 const dk=id=>DIF[id]??3;
+const ORI={base:["Jogo base","Vem no jogo sem DLC, durante a campanha ou no fim de jogo."],hist:["História","Personagem fixo do roteiro do jogo base."],galad:["DLC A Lâmina de Galadriel","Só com a DLC: aparece na história de Eltariel e, segundo o anúncio, pode entrar no seu exército na campanha principal."],fora:["Fora de alcance","Não dá para conseguir hoje."]};
+const ori=x=>x.g=="dlc"?"galad":x.g=="hist"?(x.id=="intocaveis"?"fora":"hist"):x.id=="mordor"||x.id=="flint"?"fora":"base";
+let lo="todos";
 const MEAN={chama:"Em inglês, Flame of War, \"chama da guerra\". Ele volta com queimaduras pelo corpo, como se ainda estivesse em brasa.",
 maquina:"The Machine, \"a máquina\". Cortado ao meio, ele volta com o tronco remendado por placas de metal: metade orc, metade engenhoca.",
 semvergonha:"The Unashamed, \"o sem-vergonha\": o orc que foi humilhado e voltou sem nenhuma vergonha disso, mais forte.",
@@ -1146,7 +1163,7 @@ maku:"The Fixer, \"o faz-tudo\" ou \"o resolvedor\": o orc que resolve problemas
 const SIM={chama:"fogo",inflamado:"fogo",praga:"veneno",ruina:"veneno",maquina:"corte",tempestade:"corte",garra:"braco",cranio:"cabeca",costura:"decap",fera:"besta",semrosto:"resgate",semvergonha:"humilhar",indolor:"humilhar"};
 function ldraw(){
  $("lgrp").innerHTML=[["tudo","Tudo"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<button type="button" class="pill" data-lg="${k}" aria-pressed="${k==lg}">${esc(n)}</button>`).join("");
- let vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
+ let vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(lo=="todos"||ori(x)==lo)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
  if(ls){const ord=d=>d==0?9:d;vis=[...vis].sort((a,b)=>ord(dk(a.id))-ord(dk(b.id)))}
  let h="",last="";vis.forEach(x=>{const key=ls?"d"+dk(x.id):x.g;if(key!=last){h+=`<li class="grph">${esc(ls?DIFL[dk(x.id)][0]:x.gt)}</li>`;last=key}h+=`<li><button type="button" data-id="${x.id}" aria-current="${x.id==cur}"><span class="reg">Reg. ${x.reg}</span><span class="nm">${esc(x.pt)}</span><span class="dot ${got[x.id]?"got":""} ${x.r?"leg":""}" aria-label="${got[x.id]?"já consegui":"falta"}"></span></button></li>`});
  $("files").innerHTML=h||'<li class="grph">Nada encontrado.</li>';
@@ -1159,7 +1176,7 @@ function ddraw(){
  ${x.r?'<div class="stamp">Lendário</div>':""}
  <figure class="imgslot" data-img-subject="orc:${x.id}" hidden></figure>
  <h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div>
- <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd>${MEAN[x.id]?`<dt>O que o título significa</dt><dd>${esc(MEAN[x.id])}</dd>`:""}<dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
+ <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd>${MEAN[x.id]?`<dt>O que o título significa</dt><dd>${esc(MEAN[x.id])}</dd>`:""}<dt>Origem</dt><dd><b>${ORI[ori(x)][0]}.</b> ${ORI[ori(x)][1]}</dd><dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
  <div class="acts"><label class="got"><input type="checkbox" id="gotchk" ${got[x.id]?"checked":""}> Já consegui</label>${SIM[x.id]?`<button class="btn" type="button" id="toOracle">Consultar o oráculo</button>`:""}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" data-dn="-1" aria-label="Registro anterior">←</button><button class="btn" type="button" data-dn="1" aria-label="Próximo registro">→</button></span></div>`;
  Img.scan($("dossier"));
 }
@@ -1168,6 +1185,7 @@ $("lgrp").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(
 $("lq").addEventListener("input",e=>{lq=e.target.value.trim().toLowerCase();ldraw()});
 $("lhide").addEventListener("change",e=>{lh=e.target.checked;ldraw()});
 $("lsort").addEventListener("change",e=>{ls=e.target.checked;ldraw()});
+$("lori").addEventListener("change",e=>{lo=e.target.value;const f=all.find(x=>(lg=="tudo"||x.g==lg)&&(lo=="todos"||ori(x)==lo));if(f)cur=f.id;ldraw()});
 $("dossier").addEventListener("change",e=>{if(e.target.id!="gotchk")return;if(e.target.checked)got[cur]=1;else delete got[cur];store.set("forja-orcs-v1",got);ldraw();oracle()});
 $("dossier").addEventListener("click",e=>{const d=e.target.closest("[data-dn]");if(d){const i=all.findIndex(x=>x.id==cur);cur=all[(i+ +d.dataset.dn+all.length)%all.length].id;ldraw();return}
  if(e.target.closest("#toOracle")){S.morte=SIM[cur];if(cur=="costura"||cur=="fera")S.raca="olog";store.set("arq-s",S);opts();oracle();const o=document.querySelector(".oracle");o.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});o.classList.add("flash");setTimeout(()=>o.classList.remove("flash"),1700)}});
