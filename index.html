@@ -445,6 +445,21 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .recipe-steps{margin:16px 0;padding-left:22px;max-width:56em}
 .recipe-steps li{margin-bottom:12px;font-size:17px}
 .recipe-steps .tag{font-size:9.5px;vertical-align:2px}
+.rares{margin-top:40px}
+.rares-head h2{font-size:clamp(22px,3vw,30px);color:#ecdcbc;margin:6px 0 8px}
+.rares-head p{color:#b3a794;max-width:48em;margin:0 0 18px}
+.rares-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #3d332a}
+@media(max-width:1000px){.rares-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rares-cols{grid-template-columns:1fr}}
+.rcol{padding:18px;border-right:1px solid #3d332a;background:rgba(0,0,0,.2)}
+.rcol:last-child{border-right:0}
+.rcol h3 .tag{font-size:12px;padding:6px 10px 5px}
+.rcol p{font-size:14.5px;font-style:italic;color:#a89c89;margin:10px 0 8px}
+.rcol ul{list-style:none;margin:0;padding:0}
+.rcol li button{all:unset;cursor:pointer;display:block;padding:7px 0;border-bottom:1px dotted #3d332a;color:#ddd0ba;font-size:16px;width:100%}
+.rcol li button:hover{color:#fff1da}
+.rcol li button:focus-visible{outline:2px solid var(--gold)}
+.rcol li i{color:var(--blood-l);font-size:13px}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -583,7 +598,8 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
   <div class="bidx"><h2>Index bestiarum</h2><p>Escolha uma classe, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
   <article class="bentry" id="bentry" aria-live="polite"></article>
  </div>
- <p class="note-red" style="margin-top:28px">Classe avançada é diferente do tipo de ataque. Os tipos (guerreiro, arqueiro, selvagem, defensor, caçador, sapador, Olog-hai) dizem como o orc luta; a classe é um traço especial que capitães, Chefes e Senhores podem ter. Nomes em português traduzidos do inglês; no seu jogo podem aparecer diferentes.</p>
+ <section class="rares" aria-labelledby="rh"><div class="rares-head"><span class="sc" style="color:var(--gold)">Apêndice do bestiário</span><h2 id="rh">Os raros e especiais</h2><p>Não são classes: são títulos e traços que qualquer orc pode ganhar. Estão ordenados pelo quanto você consegue moldar. Toque num nome para abrir o dossiê completo no capítulo VI.</p></div><div class="rares-cols" id="rares"></div></section>
+<p class="note-red" style="margin-top:28px">Classe avançada é diferente do tipo de ataque. Os tipos (guerreiro, arqueiro, selvagem, defensor, caçador, sapador, Olog-hai) dizem como o orc luta; a classe é um traço especial que capitães, Chefes e Senhores podem ter. Nomes em português traduzidos do inglês; no seu jogo podem aparecer diferentes.</p>
 </section>
 
 <!-- ================= III. TRAÇOS ================= -->
@@ -674,6 +690,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <label class="vh" for="lq">Buscar no arquivo</label><input type="search" id="lq" placeholder="Buscar: fogo, Olog, veneno…" style="width:100%">
    <div class="opts" id="lgrp"></div>
    <label class="chk"><input type="checkbox" id="lhide"> Só os que faltam</label>
+   <label class="chk"><input type="checkbox" id="lsort"> Mais fáceis de criar primeiro</label>
    <ul class="files" id="files"></ul>
   </aside>
   <article class="parch dossier" id="dossier" aria-live="polite"></article>
@@ -757,7 +774,7 @@ const G=[
 ["aranhas","Invocador de aranhas","Spider summoner",2,"","Relato: aparece quando você atrai aranhas atirando num braseiro."],
 ["flogg","Flogg, o Açougueiro","Flogg the Butcher",2,"","Relato: apareceu depois de o jogador atirar numa isca de caragor."],
 ["irmaos","Os dois irmãos","The brothers",2,"","Emboscam você depois que você termina as missões do Brûz."],
-["mordor","Orcs do primeiro jogo","Imported Shadow of Mordor orcs",2,"","Dois orcs vindos de Shadow of Mordor aparecem no jogo."],
+["mordor","Orcs do primeiro jogo","Imported Shadow of Mordor orcs",2,"","Orcs trazidos de Shadow of Mordor pela Forja Nemesis. A Forja saiu do ar em janeiro de 2021, quando os servidores do primeiro jogo fecharam: hoje não dá mais para importar."],
 ["dasaranhas","…das Aranhas","…of Spiders",2,"","Relato: aparece quando você invoca aranhas na luta."],
 ["dasbestas","…das Bestas / Domador e Ladrão de Caragor","…of Beasts / Caragor Tamer / Caragor Thief",2,"","Relato: aparecem quando você invoca graug ou caragor."]
 ]},
@@ -1069,12 +1086,22 @@ $("tribeOpts").addEventListener("click",e=>{const b=e.target.closest("[data-t]")
 /* ======================= VII. ARQUIVO ======================= */
 const all=G.flatMap(g=>g.i.map(x=>({g:g.id,gt:g.t,id:x[0],pt:x[1],en:x[2],cf:x[3],r:x[4],how:x[5]})));
 all.forEach((x,i)=>x.reg=String(i+1).padStart(3,"0"));
-let got=store.get("forja-orcs-v1",{}),lg="tudo",lq="",lh=false,cur=all[0].id;
+let got=store.get("forja-orcs-v1",{}),lg="tudo",lq="",lh=false,ls=false,cur=all[0].id;
+const DIFL={1:["Fácil","t-ok"],2:["Médio","t-rel"],3:["Difícil","t-leg"],4:["Sorte","t-unk"],0:["Não se cria","t-unk"]};
+const DIF={chama:1,praga:1,envenenador:1,dasaranhas:1,dasbestas:1,mortovivo:1,irmaos:1,bruz:1,semrosto:1,
+maquina:2,tempestade:2,garra:2,cranio:2,inflamado:2,semvergonha:2,vingador:2,enxame:2,portadordor:2,aranhas:2,flogg:2,
+akoth:2,arkaius:2,golm:2,ogg:2,arbaruk:2,krimp:2,tinder:2,maku:2,
+ruina:3,indolor:3,costura:3,fera:3,amantedor:3,imorredouro:3,necromante:3,
+espectro:4,indestrutivel:4,imortal:4,sobrevivente:4,escudo:4,esquecido:4,infestado:4,cantor:4,poeta:4,torre:4,grog:4,glutao:4,moscas:4,ghul:4,risada:4,gemeos:4,aranha:4,mao:4,escolhido:4,peludo:4,
+mordor:0,intocaveis:0,flint:0};
+const DIFW={1:"Você controla o gatilho e ele é comum no jogo.",2:"Você controla o gatilho, mas depende de uma execução específica, de uma escolha ou de sorte no retorno.",3:"Exige várias condições juntas, raça específica ou tem método incerto.",4:"Aparece ao acaso: não dá para moldar, só recrutar quando surgir.",0:"Não pode ser criado nem recrutado hoje."};
+const dk=id=>DIF[id]??3;
 const SIM={chama:"fogo",inflamado:"fogo",praga:"veneno",ruina:"veneno",maquina:"corte",tempestade:"corte",garra:"braco",cranio:"cabeca",costura:"decap",fera:"besta",semrosto:"resgate",semvergonha:"humilhar",indolor:"humilhar"};
 function ldraw(){
  $("lgrp").innerHTML=[["tudo","Tudo"],...G.map(g=>[g.id,g.t])].map(([k,n])=>`<button type="button" class="pill" data-lg="${k}" aria-pressed="${k==lg}">${esc(n)}</button>`).join("");
- const vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
- let h="",last="";vis.forEach(x=>{if(x.g!=last){h+=`<li class="grph">${esc(x.gt)}</li>`;last=x.g}h+=`<li><button type="button" data-id="${x.id}" aria-current="${x.id==cur}"><span class="reg">Reg. ${x.reg}</span><span class="nm">${esc(x.pt)}</span><span class="dot ${got[x.id]?"got":""} ${x.r?"leg":""}" aria-label="${got[x.id]?"já consegui":"falta"}"></span></button></li>`});
+ let vis=all.filter(x=>(lg=="tudo"||x.g==lg)&&(!lh||!got[x.id])&&(!lq||(x.pt+" "+x.en+" "+x.how+" "+x.gt).toLowerCase().includes(lq)));
+ if(ls){const ord=d=>d==0?9:d;vis=[...vis].sort((a,b)=>ord(dk(a.id))-ord(dk(b.id)))}
+ let h="",last="";vis.forEach(x=>{const key=ls?"d"+dk(x.id):x.g;if(key!=last){h+=`<li class="grph">${esc(ls?DIFL[dk(x.id)][0]:x.gt)}</li>`;last=key}h+=`<li><button type="button" data-id="${x.id}" aria-current="${x.id==cur}"><span class="reg">Reg. ${x.reg}</span><span class="nm">${esc(x.pt)}</span><span class="dot ${got[x.id]?"got":""} ${x.r?"leg":""}" aria-label="${got[x.id]?"já consegui":"falta"}"></span></button></li>`});
  $("files").innerHTML=h||'<li class="grph">Nada encontrado.</li>';
  const n=all.filter(x=>got[x.id]).length;$("ptxt").textContent=`${n} de ${all.length}`;$("pbar").style.width=n/all.length*100+"%";
  ddraw();
@@ -1085,7 +1112,7 @@ function ddraw(){
  ${x.r?'<div class="stamp">Lendário</div>':""}
  <figure class="imgslot" data-img-subject="orc:${x.id}" hidden></figure>
  <h2>${esc(x.pt)}</h2><div class="en">${esc(x.en)}</div>
- <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
+ <dl class="dfields"><dt>Como obter</dt><dd>${esc(x.how)}</dd><dt>Dificuldade</dt><dd><span class="tag ${DIFL[dk(x.id)][1]}">${DIFL[dk(x.id)][0]}</span> ${DIFW[dk(x.id)]}</dd><dt>Categoria</dt><dd>${esc(G.find(g=>g.id==x.g).d)}</dd>${x.r?`<dt>Raridade</dt><dd>Deixa o orc lendário. Segundo jogadores, aparece uma vez por jogo.</dd>`:""}<dt>Confiança</dt><dd>${c[1]}. ${x.cf==1?"Repetido por muitos jogadores ou mostrado pelo jogo.":x.cf==2?"Funcionou para alguns; pode falhar.":"Ninguém sabe ao certo como provocar."}</dd></dl>
  <div class="acts"><label class="got"><input type="checkbox" id="gotchk" ${got[x.id]?"checked":""}> Já consegui</label>${SIM[x.id]?`<button class="btn" type="button" id="toOracle">Consultar o oráculo</button>`:""}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" data-dn="-1" aria-label="Registro anterior">←</button><button class="btn" type="button" data-dn="1" aria-label="Próximo registro">→</button></span></div>`;
  Img.scan($("dossier"));
 }
@@ -1093,6 +1120,7 @@ $("files").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if
 $("lgrp").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b){lg=b.dataset.lg;const f=all.find(x=>lg=="tudo"||x.g==lg);if(f)cur=f.id;ldraw()}});
 $("lq").addEventListener("input",e=>{lq=e.target.value.trim().toLowerCase();ldraw()});
 $("lhide").addEventListener("change",e=>{lh=e.target.checked;ldraw()});
+$("lsort").addEventListener("change",e=>{ls=e.target.checked;ldraw()});
 $("dossier").addEventListener("change",e=>{if(e.target.id!="gotchk")return;if(e.target.checked)got[cur]=1;else delete got[cur];store.set("forja-orcs-v1",got);ldraw();oracle()});
 $("dossier").addEventListener("click",e=>{const d=e.target.closest("[data-dn]");if(d){const i=all.findIndex(x=>x.id==cur);cur=all[(i+ +d.dataset.dn+all.length)%all.length].id;ldraw();return}
  if(e.target.closest("#toOracle")){S.morte=SIM[cur];if(cur=="costura"||cur=="fera")S.raca="olog";store.set("arq-s",S);opts();oracle();const o=document.querySelector(".oracle");o.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});o.classList.add("flash");setTimeout(()=>o.classList.remove("flash"),1700)}});
@@ -1115,6 +1143,8 @@ function oracle(){
  case"humilhar":r.push(rc("semvergonha","Relato: depois de humilhado, ele subiu de novo e voltou lendário."),rc("indolor","Se ele gosta de dor, pode enlouquecer e virar este."));break}
  $("simout").innerHTML=`<span class="sc" style="color:var(--gold)">Profecia</span>`+r.join("");
 }
+function rares(){$("rares").innerHTML=[1,2,3,4].map(d=>`<div class="rcol"><h3><span class="tag ${DIFL[d][1]}">${DIFL[d][0]}</span></h3><p>${DIFW[d]}</p><ul>${all.filter(x=>dk(x.id)==d).map(x=>`<li><button type="button" data-rare="${x.id}">${esc(x.pt)}${x.r?' <i>· lendário</i>':""}</button></li>`).join("")}</ul></div>`).join("")}
+$("rares").addEventListener("click",e=>{const b=e.target.closest("[data-rare]");if(!b)return;cur=b.dataset.rare;lg="tudo";lq="";lh=false;$("lq").value="";$("lhide").checked=false;ldraw();location.hash="lendarios";setTimeout(()=>$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"}),60)});
 $("simout").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;cur=b.dataset.open;lg="tudo";lq="";lh=false;$("lq").value="";$("lhide").checked=false;ldraw();$("dossier").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})});
 
 /* ======================= IMAGENS (independente do layout) ======================= */
@@ -1128,7 +1158,7 @@ const Img={m:null,
   f.innerHTML=`<picture>${(it.sources||[]).map(s=>`<source type="${esc(s.type)}" srcset="${esc(s.srcset)}">`).join("")}<img src="${esc(it.src)}" ${srcset?`srcset="${srcset}" sizes="(max-width:960px) 100vw, 640px"`:""} alt="${esc(it.alt||"")}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></picture><figcaption>${it.attribution_html||esc(it.attribution||"")}</figcaption>`;f.hidden=false})}};
 
 /* ======================= INÍCIO ======================= */
-opts();judge();bdraw();tdraw();finit();fform();hdraw();tribes();ldraw();oracle();route();
+opts();judge();bdraw();tdraw();finit();fform();hdraw();tribes();ldraw();rares();oracle();route();
 Img.load().then(()=>Img.scan(document));
 }
 </script></body></html>
