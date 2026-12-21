@@ -490,7 +490,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <thead><tr><th>Nº</th><th>Capítulo</th><th>O que contém</th><th>Forma</th></tr></thead>
    <tbody>
     <tr data-go="recrutamento"><td class="rn">I</td><td class="ch"><a href="#recrutamento">Recrutamento</a></td><td class="ds">Do primeiro olhar à dominação: como ler, enfraquecer e decidir o destino de um capitão. Com a Tábua de Julgamento.</td><td class="fm">manual ilustrado</td></tr>
-    <tr data-go="classes"><td class="rn">II</td><td class="ch"><a href="#classes">Bestiário das classes</a></td><td class="ds">As dez classes avançadas e os sete tipos básicos, com natureza, conduta em campo, como abater, posto ideal e os raros à parte.</td><td class="fm">bestiário</td></tr>
+    <tr data-go="classes"><td class="rn">II</td><td class="ch"><a href="#classes">Bestiário das classes</a></td><td class="ds">Os sete tipos básicos e as dez classes avançadas, com natureza, conduta em campo, como abater, posto ideal e os raros à parte.</td><td class="fm">bestiário</td></tr>
     <tr data-go="tracos"><td class="rn">III</td><td class="ch"><a href="#tracos">Traços e fraquezas</a></td><td class="ds">Imunidades, fraquezas e remédios em tabelas de consulta, com prioridade e armadilhas.</td><td class="fm">tábuas de referência</td></tr>
     <tr data-go="exercito"><td class="rn">IV</td><td class="ch"><a href="#exercito">Forja de orc</a></td><td class="ds">Diga como seu orc está e o que quer dele: imunidades, fim das fraquezas, lendário. O arquivo monta o plano passo a passo.</td><td class="fm">planejador</td></tr>
     <tr data-go="hierarquia"><td class="rn">V</td><td class="ch"><a href="#hierarquia">Hierarquia</a></td><td class="ds">Do Senhor ao soldado: quem comanda quem, como se sobe, onde atacar e o que cada tribo muda.</td><td class="fm">quadro de comando</td></tr>
@@ -593,9 +593,9 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 <!-- ================= II. BESTIÁRIO ================= -->
 <section class="chapter" id="classes" data-title="II · Bestiário das classes">
  <header class="chead"><span class="num">II</span><span class="sc kicker">Bestiário</span><h1>Bestiário das classes</h1>
-  <p class="epi">Dez classes avançadas e sete tipos básicos. Conhecer o ofício é saber onde o orc morre e onde ele serve.</p></header>
+  <p class="epi">Sete tipos básicos e dez classes avançadas. Conhecer o ofício é saber onde o orc morre e onde ele serve.</p></header>
  <div class="parch book">
-  <div class="bidx"><h2>Index bestiarum</h2><div class="mode" id="bmode" role="group" aria-label="Seção do bestiário" style="margin:10px 0 14px"><button type="button" data-bm="adv" aria-pressed="true">Classes avançadas</button><button type="button" data-bm="bas" aria-pressed="false">Tipos básicos</button></div><p>Escolha uma entrada, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
+  <div class="bidx"><h2>Index bestiarum</h2><div class="mode" id="bmode" role="group" aria-label="Seção do bestiário" style="margin:10px 0 14px"><button type="button" data-bm="bas" aria-pressed="true">Tipos básicos</button><button type="button" data-bm="adv" aria-pressed="false">Classes avançadas</button></div><p>Escolha uma entrada, ou vire as páginas com as setas do teclado.</p><ol id="bidx"></ol></div>
   <article class="bentry" id="bentry" aria-live="polite"></article>
  </div>
  <section class="rares" aria-labelledby="rh"><div class="rares-head"><span class="sc" style="color:var(--gold)">Apêndice do bestiário</span><h2 id="rh">Os raros e especiais</h2><p>Não são classes: são títulos e traços que qualquer orc pode ganhar. Estão ordenados pelo quanto você consegue moldar. Toque num nome para abrir o dossiê completo no capítulo VI.</p></div><div class="rares-cols" id="rares"></div></section>
@@ -906,7 +906,7 @@ const BB=[
 ["sapador","Sapador","Sapper",2,"Homem-bomba.","Corre até o alvo e explode.","Mate antes que ele chegue perto.","Abrir caminho; a tribo Máquina e melhorias de cerco trazem sapadores."],
 ["olog","Olog-hai","Olog-hai",1,"Troll enorme, com muita vida; também é raça, não só tipo.","Golpes pesados; agarra o inimigo.","Furtividade; ataques rápidos de Caçadores e Selvagens enfurecidos o atordoam.","Guarda-costas e Senhor. Só Olog pode voltar decapitado (A Costura) ou virar A Fera."]];
 const RATEB={guerreiro:["sem","Base","Vale pelo que vier junto: classe avançada, traços e imunidades."],arqueiro:["fraco","Fraco","Um jogador acha arqueiros e caçadores básicos quase inúteis sem muito investimento; as outras classes os superam."],selvagem:["forte","Forte","Na arena, jogadores contam que vence Arqueiros e Guerreiros. Agressivo e rápido."],defensor:["topo","Topo","Na arena, jogadores dizem que vence Selvagens, Guerreiros e Arqueiros, e no cerco captura pontos mais rápido."],cacador:["sit","Situacional","Fraco no geral segundo um jogador, mas outro o cita como bom nas conquistas online; brilha contra bestas."],sapador:["sit","Situacional","Útil como tropa de cerco; pouco citado como capitão."],olog:["forte","Forte","Olog é citado como bom nas conquistas, sobretudo com defensores imunes a gelo e a execuções. Olog Tanque é dos mais valorizados."]};
-let bi=0,bm="adv";
+let bi=0,bm="bas";
 const BL=()=>bm=="adv"?B:BB;
 function bdraw(){const L=BL(),R=bm=="adv"?RATE:RATEB;bi=Math.min(bi,L.length-1);
  document.querySelectorAll("#bmode [data-bm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bm==bm));
