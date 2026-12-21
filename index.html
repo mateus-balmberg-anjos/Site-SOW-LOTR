@@ -482,6 +482,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .ox:hover{border-color:var(--blood-l);color:#fff1da;background:var(--blood)}
 .ox::after{content:"";position:absolute;inset:-13px}
 .ox svg{display:block;pointer-events:none}
+.forge-note{margin:0;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(176,144,79,.1);color:#e3cf9e;font:italic 15px/1.35 var(--serif)}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -650,6 +651,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
  <div class="forge">
   <form class="iron forge-form" id="forgeForm" onsubmit="return false" aria-label="Ficha do orc">
    <h2>Como ele está hoje</h2>
+   <p class="forge-note" id="forgeNote" role="status" hidden></p>
    <div class="row2"><label>Nome<input type="text" id="gNome" maxlength="40" placeholder="Ex.: Grublik"></label><label>Raça<select id="gRaca"><option value="uruk">Uruk</option><option value="olog">Olog</option></select></label></div>
    <div class="row3"><label>Nível dele<input type="number" id="gNv" min="1" max="85"></label><label>Seu nível<input type="number" id="gMe" min="1" max="85"></label><label>Raridade<select id="gRar"><option value="comum">Comum</option><option value="epico">Épico</option><option value="lend">Lendário</option></select></label></div>
    <div class="row2"><label>Tipo de ataque<select id="gTipo"></select></label><label>Classe avançada<select id="gCls"></select></label></div>
@@ -1014,10 +1016,21 @@ const newOrc=()=>({id:"g"+Date.now(),nome:"",raca:"uruk",nv:12,me:30,rar:"comum"
 let F=store.get("arq-forja",null);if(!F||!F.orcs||!F.orcs.length){const o=newOrc();o.nome="Exemplo";F={orcs:[o],cur:o.id}}
 const fcur=()=>F.orcs.find(o=>o.id==F.cur)||F.orcs[0];
 const fsave=()=>store.set("arq-forja",F);
+const BEAST=["m_caragor","m_ghul","m_aranha","m_graug"];
+function frules(o,changed){const msg=[];
+ if(o.raca=="olog"&&o.tipo!="olog"){o.tipo="olog";if(changed=="raca")msg.push("Olog é sempre do tipo Olog-hai: ajustei o tipo.")}
+ if(o.raca=="uruk"&&o.tipo=="olog"){if(changed=="tipo"){o.raca="olog";msg.push("Olog-hai só existe na raça Olog: ajustei a raça.")}else{o.tipo="guerreiro";msg.push("Uruk não pode ser do tipo Olog-hai: voltei o tipo para Guerreiro.")}}
+ if(o.imu.includes("bestas")&&o.fra.some(f=>BEAST.includes(f))){if(changed=="imu"){o.fra=o.fra.filter(f=>!BEAST.includes(f));msg.push("Imune a bestas e medo não combina com medo de bestas: tirei os medos.")}else{o.imu=o.imu.filter(i=>i!="bestas");msg.push("Medo de bestas não combina com imunidade a bestas e medo: tirei a imunidade.")}}
+ if(changed=="imu")o.fra=o.fra.filter(f=>!o.imu.includes(f));
+ if(changed=="fra")o.imu=o.imu.filter(i=>!o.fra.includes(i));
+ if(o.want.length)o.want=o.want.filter(w=>!o.imu.includes(w)||true);
+ const n=$("forgeNote");if(n){n.textContent=msg.join(" ");n.hidden=!msg.length}
+}
 function pills(el,L,sel,multi){$(el).innerHTML=L.map(([k,n])=>`<button type="button" class="pill" data-k="${k}" aria-pressed="${multi?sel.includes(k):sel==k}">${n}</button>`).join("")}
-function fform(){const o=fcur();
+function ftypeopts(){const o=fcur();[...$("gTipo").options].forEach(op=>{op.disabled=o.raca=="olog"?op.value!="olog":op.value=="olog"})}
+function fform(keepNote){const o=fcur();if(!keepNote){const n=$("forgeNote");if(n)n.hidden=true}
  $("gNome").value=o.nome;$("gRaca").value=o.raca;$("gNv").value=o.nv;$("gMe").value=o.me;$("gRar").value=o.rar;$("gTipo").value=o.tipo;$("gCls").value=o.cls;$("gSit").value=o.sit;$("gFun").value=o.fun;
- $("gIron").checked=o.iron;$("gZero").checked=o.zero;$("gLend").checked=o.lend;
+ ftypeopts();$("gIron").checked=o.iron;$("gZero").checked=o.zero;$("gLend").checked=o.lend;
  pills("gFra",GF,o.fra,1);pills("gImu",GI,o.imu,1);pills("gEle",GE,o.ele,0);pills("gWant",GI,o.want,1);
  $("forgeList").innerHTML=F.orcs.map(x=>`<span class="ochip"><button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button><button type="button" class="ox" data-ox="${x.id}" aria-label="Apagar ${esc(x.nome||"orc sem nome")}" title="Apagar"><svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>`).join("");
  fplan()}
@@ -1025,14 +1038,14 @@ function finit(){
  $("gTipo").innerHTML=GT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
  $("gCls").innerHTML=O.cls.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
  $("gFun").innerHTML=GFUN.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
- const up=()=>{const o=fcur();o.nome=$("gNome").value.trim();o.raca=$("gRaca").value;o.nv=Math.max(1,Math.min(85,+$("gNv").value||1));o.me=Math.max(1,Math.min(85,+$("gMe").value||1));o.rar=$("gRar").value;o.tipo=$("gTipo").value;o.cls=$("gCls").value;o.sit=$("gSit").value;o.fun=$("gFun").value;o.iron=$("gIron").checked;o.zero=$("gZero").checked;o.lend=$("gLend").checked;fsave();fplan();
+ const up=(e)=>{const o=fcur();const prev={raca:o.raca,tipo:o.tipo};o.nome=$("gNome").value.trim();o.raca=$("gRaca").value;o.nv=Math.max(1,Math.min(85,+$("gNv").value||1));o.me=Math.max(1,Math.min(85,+$("gMe").value||1));o.rar=$("gRar").value;o.tipo=$("gTipo").value;o.cls=$("gCls").value;o.sit=$("gSit").value;o.fun=$("gFun").value;o.iron=$("gIron").checked;o.zero=$("gZero").checked;o.lend=$("gLend").checked;
+  const ch=o.raca!=prev.raca?"raca":o.tipo!=prev.tipo?"tipo":"";if(ch){frules(o,ch);$("gRaca").value=o.raca;$("gTipo").value=o.tipo;ftypeopts()}fsave();fplan();
   $("forgeList").querySelector(`[data-o="${o.id}"]`)&&($("forgeList").querySelector(`[data-o="${o.id}"]`).textContent=`${o.nome||"Sem nome"} · nv ${o.nv}`)};
- $("forgeForm").addEventListener("input",e=>{if(e.target.matches("input,select"))up()});
- $("forgeForm").addEventListener("change",e=>{if(e.target.matches("input,select"))up()});
+ $("forgeForm").addEventListener("input",e=>{if(e.target.matches("input,select"))up(e)});
+ $("forgeForm").addEventListener("change",e=>{if(e.target.matches("input,select"))up(e)});
  $("forgeForm").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const g=b.parentElement.id,k=b.dataset.k,o=fcur(),key={gFra:"fra",gImu:"imu",gEle:"ele",gWant:"want"}[g];
   if(key=="ele")o.ele=k;else o[key]=o[key].includes(k)?o[key].filter(x=>x!=k):[...o[key],k];
-  if(key=="imu")o.fra=o.fra.filter(f=>!o.imu.includes(f));if(key=="fra")o.imu=o.imu.filter(i=>!o.fra.includes(i));
-  fsave();fform()});
+  frules(o,key);fsave();fform(true)});
  const fdel=id=>{if(F.orcs.length<=1){const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs=[o];F.cur=o.id}else{F.orcs=F.orcs.filter(x=>x.id!=id);if(!F.orcs.some(x=>x.id==F.cur))F.cur=F.orcs[0].id}fsave();fform()};
 $("forgeList").addEventListener("click",e=>{const x=e.target.closest("[data-ox]");if(x){fdel(x.dataset.ox);return}const b=e.target.closest("[data-o]");if(b){F.cur=b.dataset.o;fsave();fform()}});
  $("forgeNew").onclick=()=>{const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs.push(o);F.cur=o.id;fsave();fform();$("gNome").focus()};
