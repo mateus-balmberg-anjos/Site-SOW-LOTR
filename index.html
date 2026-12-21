@@ -481,6 +481,7 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .ox{width:18px;height:18px;margin:-6px 0 0 -6px;padding:0;border:1px solid #6d6359;border-radius:50%;background:#1a1512;color:#b8a990;font:400 13px/1 var(--serif);cursor:pointer;display:grid;place-items:center;position:relative;z-index:1}
 .ox:hover{border-color:var(--blood-l);color:#fff1da;background:var(--blood)}
 .ox::after{content:"";position:absolute;inset:-13px}
+.ox svg{display:block;pointer-events:none}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -1018,7 +1019,7 @@ function fform(){const o=fcur();
  $("gNome").value=o.nome;$("gRaca").value=o.raca;$("gNv").value=o.nv;$("gMe").value=o.me;$("gRar").value=o.rar;$("gTipo").value=o.tipo;$("gCls").value=o.cls;$("gSit").value=o.sit;$("gFun").value=o.fun;
  $("gIron").checked=o.iron;$("gZero").checked=o.zero;$("gLend").checked=o.lend;
  pills("gFra",GF,o.fra,1);pills("gImu",GI,o.imu,1);pills("gEle",GE,o.ele,0);pills("gWant",GI,o.want,1);
- $("forgeList").innerHTML=F.orcs.map(x=>`<span class="ochip"><button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button><button type="button" class="ox" data-ox="${x.id}" aria-label="Apagar ${esc(x.nome||"orc sem nome")}" title="Apagar">×</button></span>`).join("");
+ $("forgeList").innerHTML=F.orcs.map(x=>`<span class="ochip"><button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button><button type="button" class="ox" data-ox="${x.id}" aria-label="Apagar ${esc(x.nome||"orc sem nome")}" title="Apagar"><svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>`).join("");
  fplan()}
 function finit(){
  $("gTipo").innerHTML=GT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
