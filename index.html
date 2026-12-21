@@ -486,6 +486,17 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
 .plan-wait{font-size:18px;max-width:34em;color:var(--pink-soft)}
 .orders-sheet.stale>*:not(.stale-note){opacity:.45}
 .stale-note{margin:0 0 14px;padding:10px 14px;border:1px solid var(--blood);color:var(--blood);font-style:italic}
+.ladder{margin:10px 0;padding-left:22px}
+.ladder li{margin-bottom:8px}
+.ladder .how{display:block;font-size:15px;color:#5b4630}
+.m7777{margin-top:28px;border-top:2px solid var(--pink);padding-top:20px}
+.m7777>p{max-width:60em;font-size:16.5px}
+.m7-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:12px}
+@media(max-width:900px){.m7-grid{grid-template-columns:1fr}}
+.m7-grid h4{font-size:14px;letter-spacing:.1em;color:var(--blood);margin-bottom:8px}
+.m7-grid ul{margin:0;padding-left:18px}.m7-grid li{margin-bottom:7px;font-size:16px}
+.m7-grid p{font-size:15.5px;font-style:italic;color:var(--pink-soft)}
+.forge-form .fs .chk2{min-height:34px}
 </style></head>
 <body><a class="vh" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><button type="button" id="menuBtn" aria-controls="spine" aria-expanded="false">Índice</button><span class="cur" id="curTitle">Registro do Arquivo</span></div>
@@ -663,6 +674,13 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
    <fieldset class="fs"><legend>Imunidades que ele já tem</legend><div class="opts" id="gImu"></div></fieldset>
    <fieldset class="fs"><legend>Elemento da arma dele</legend><div class="opts" id="gEle"></div></fieldset>
    <label class="chk2"><input type="checkbox" id="gIron"> Tem Vontade de Ferro</label>
+   <label class="chk2"><input type="checkbox" id="g_mf"> Tem o bônus Matador de Feras</label>
+   <fieldset class="fs"><legend>Sinais de descarte</legend>
+    <label class="chk2"><input type="checkbox" id="g_enf"> Enfurecido por um elemento a que não é imune</label>
+    <label class="chk2"><input type="checkbox" id="g_flech"> Atordoado ou imobilizado por flechas</label>
+    <label class="chk2"><input type="checkbox" id="g_exa"> Exaustão</label>
+    <label class="chk2"><input type="checkbox" id="g_abal"> Mestre abalado</label>
+   </fieldset>
    <h2 style="margin-top:22px">O que você quer</h2>
    <fieldset class="fs"><legend>Imunidades desejadas</legend><div class="opts" id="gWant"></div></fieldset>
    <label class="chk2"><input type="checkbox" id="gZero"> Sem nenhuma fraqueza</label>
@@ -740,6 +758,15 @@ input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:2px 
   <p class="est">Jogadores dizem que A Máquina, A Costura, O Imorredouro e O Imortal têm uma chance de base de uns 50% de enganar a morte. Cicatrizes lendárias, como A Máquina e a Chama da Guerra, aparecem uma vez por jogo, segundo relatos.</p>
 </div>
    <div class="codex-side"><h3 class="codex-sub">Outros caminhos para um lendário</h3><p class="codex-note">Além das cicatrizes lendárias, jogadores usam estes caminhos.</p><dl class="ms-paths"><dt>Deixe ele te matar</dt><dd>Um orc que te vence sobe de nível. Deixe o mesmo orc te matar várias vezes e ele pode virar Épico ou Lendário; depois domine.</dd><dt>Ordem de Treinamento lendária</dt><dd>Transforma um orc comum com bons traços em lendário. Vem nos baús de espólios de guerra e nos desafios da comunidade.</dd><dt>Conquistas e vinganças online</dt><dd>Desde a atualização de 2018 dá para recrutar orcs nas missões online, onde aparecem muitos lendários. Eles vão para a sua guarnição. Relatos: suba o nível dele ainda durante a vingança, matando os capitães em volta, porque fora dela ele não ganha traços novos; e não o mande ser guarda-costas de um Chefe de Guerra durante a missão, ou ele não chega à guarnição. Em dezembro de 2026 o online ainda funciona e não há data de fechamento anunciada, mas o estúdio já fechou: aproveite enquanto está no ar.</dd><dt>Espólios de guerra</dt><dd>Baús ganhos em conquistas online e missões de vingança trazem Ordens de Treinamento, às vezes lendárias.</dd><dt>Arenas online</dt><dd>Dão baús de Ordens de Treinamento, mas o orc que você manda pode morrer, e a maioria das ordens não é épica.</dd></dl></div>
+  </div>
+  <div class="m7777">
+   <h3 class="codex-sub">O método 7777, segundo jogadores</h3>
+   <p>"7777" é o apelido do orc com 7 em cada grupo de atributos. Este é o método que jogadores passam adiante. Não dá para conferir tudo, e o designer do jogo disse que cada orc tem uma fraqueza embutida que nunca sai. Muitos 7777 que você enfrenta no online foram feitos com trapaça. <span class="tag t-rel">Relato</span></p>
+   <div class="m7-grid">
+    <div><h4>A escada de imunidades</h4><ol class="ladder"><li><b>Flechas</b> · entre os níveis 18 e 23</li><li><b>Execuções</b> · antes do 30</li><li><b>Fogo e bestas</b> · antes do 40, junto com o bônus Matador de Feras</li><li><b>Veneno</b></li><li><b>Gelo</b></li><li><b>Maldição</b> · por último</li></ol><p>Se o orc já veio imune a <b>furtividade</b>, pule a imunidade a bestas e busque só o Matador de Feras: na prática, ele fica com 8 imunidades.</p></div>
+    <div><h4>Orcs para descartar</h4><ul><li>Que vieram imunes a maldição.</li><li>Enfurecidos por um elemento a que não são imunes.</li><li>Atordoados ou imobilizados por flechas.</li><li>Com Exaustão: ficam atordoados quando a fúria acaba, e ninguém achou jeito de tirar.</li><li>Com Mestre abalado, se não forem Chefes de Guerra.</li></ul><p>Medo de moscas e de aranhas não é motivo: dá para transformar, por exemplo, em O Infestado.</p></div>
+    <div><h4>Dicas</h4><ul><li>Domine um posto avançado em cada região para fazer as humilhações.</li><li>Humilhe no máximo 2 vezes: a partir da terceira, o orc sempre corre o risco de perder imunidade, fúria ou bônus e ganhar fraqueza.</li><li>Com Talion no nível 65 ou mais, use orcs das Arenas de Luta.</li><li>Procure orcs com 6 ou 7 atributos de classe.</li><li>Paciência: leva muitas horas.</li></ul></div>
+   </div>
   </div>
  </section>
  <section class="parch register" style="margin-top:44px" aria-labelledby="origh">
@@ -1015,7 +1042,7 @@ const GT=[["guerreiro","Guerreiro"],["arqueiro","Arqueiro"],["selvagem","Selvage
 const GE=[["nada","Nenhum"],["fogo","Fogo"],["veneno","Veneno"],["mald","Maldição"],["gelo","Gelo"]];
 const GFUN=[["guarda","Guarda-costas"],["senhor","Senhor de fortaleza"],["chefe","Chefe de Guerra"],["arena","Arenas de Luta"],["espiao","Espião"]];
 const gl=(L,k)=>(L.find(x=>x[0]==k)||["",k])[1];
-const newOrc=()=>({id:"g"+Date.now()+Math.random().toString(36).slice(2,6),nome:"",raca:"uruk",nv:1,me:1,rar:"comum",tipo:"guerreiro",cls:"outra",sit:"seg",fra:[],imu:[],ele:"nada",iron:false,want:[],zero:false,lend:false,fun:"guarda"});
+const newOrc=()=>({id:"g"+Date.now()+Math.random().toString(36).slice(2,6),nome:"",raca:"uruk",nv:1,me:1,rar:"comum",tipo:"guerreiro",cls:"outra",sit:"seg",fra:[],imu:[],ele:"nada",iron:false,want:[],zero:false,lend:false,fun:"guarda",mf:false,enf:false,flech:false,exa:false,abal:false});
 let F=store.get("arq-forja",null);if(F&&F.orcs)F.orcs=F.orcs.filter(o=>o.nome!="Exemplo");if(!F||!F.orcs||!F.orcs.length){const o=newOrc();F={orcs:[o],cur:o.id}}
 const fcur=()=>F.orcs.find(o=>o.id==F.cur)||F.orcs[0];
 const fsave=()=>store.set("arq-forja",F);
@@ -1033,7 +1060,7 @@ function pills(el,L,sel,multi){$(el).innerHTML=L.map(([k,n])=>`<button type="but
 function ftypeopts(){const o=fcur();[...$("gTipo").options].forEach(op=>{op.disabled=o.raca=="olog"?op.value!="olog":op.value=="olog"})}
 function fform(keepNote){const o=fcur();if(!keepNote){const n=$("forgeNote");if(n)n.hidden=true}
  $("gNome").value=o.nome;$("gRaca").value=o.raca;$("gNv").value=o.nv;$("gMe").value=o.me;$("gRar").value=o.rar;$("gTipo").value=o.tipo;$("gCls").value=o.cls;$("gSit").value=o.sit;$("gFun").value=o.fun;
- ftypeopts();$("gIron").checked=o.iron;$("gZero").checked=o.zero;$("gLend").checked=o.lend;
+ ftypeopts();$("gIron").checked=o.iron;["mf","enf","flech","exa","abal"].forEach(k=>$("g_"+k).checked=!!o[k]);$("gZero").checked=o.zero;$("gLend").checked=o.lend;
  pills("gFra",GF,o.fra,1);pills("gImu",GI,o.imu,1);pills("gEle",GE,o.ele,0);pills("gWant",GI,o.want,1);
  $("forgeList").innerHTML=F.orcs.map(x=>`<span class="ochip"><button type="button" class="pill" data-o="${x.id}" aria-pressed="${x.id==o.id}">${esc(x.nome||"Sem nome")} · nv ${x.nv}</button><button type="button" class="ox" data-ox="${x.id}" aria-label="Apagar ${esc(x.nome||"orc sem nome")}" title="Apagar"><svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>`).join("");
  fstale()}
@@ -1041,7 +1068,7 @@ function finit(){
  $("gTipo").innerHTML=GT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
  $("gCls").innerHTML=O.cls.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
  $("gFun").innerHTML=GFUN.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
- const up=(e)=>{const o=fcur();const prev={raca:o.raca,tipo:o.tipo};o.nome=$("gNome").value.trim();o.raca=$("gRaca").value;o.nv=Math.max(1,Math.min(85,+$("gNv").value||1));o.me=Math.max(1,Math.min(85,+$("gMe").value||1));o.rar=$("gRar").value;o.tipo=$("gTipo").value;o.cls=$("gCls").value;o.sit=$("gSit").value;o.fun=$("gFun").value;o.iron=$("gIron").checked;o.zero=$("gZero").checked;o.lend=$("gLend").checked;
+ const up=(e)=>{const o=fcur();const prev={raca:o.raca,tipo:o.tipo};o.nome=$("gNome").value.trim();o.raca=$("gRaca").value;o.nv=Math.max(1,Math.min(85,+$("gNv").value||1));o.me=Math.max(1,Math.min(85,+$("gMe").value||1));o.rar=$("gRar").value;o.tipo=$("gTipo").value;o.cls=$("gCls").value;o.sit=$("gSit").value;o.fun=$("gFun").value;o.iron=$("gIron").checked;o.zero=$("gZero").checked;o.lend=$("gLend").checked;["mf","enf","flech","exa","abal"].forEach(k=>o[k]=$("g_"+k).checked);
   const ch=o.raca!=prev.raca?"raca":o.tipo!=prev.tipo?"tipo":"";if(ch){frules(o,ch);$("gRaca").value=o.raca;$("gTipo").value=o.tipo;ftypeopts()}fsave();fstale();
   $("forgeList").querySelector(`[data-o="${o.id}"]`)&&($("forgeList").querySelector(`[data-o="${o.id}"]`).textContent=`${o.nome||"Sem nome"} · nv ${o.nv}`)};
  $("forgeForm").addEventListener("input",e=>{if(e.target.matches("input,select"))up(e)});
@@ -1068,15 +1095,24 @@ function fplan(){const o=fcur(),st=[],nome=esc(o.nome||"seu orc");
  const faltam=o.want.filter(w=>!o.imu.includes(w));
  // 0. recrutar
  if(o.sit=="ini"){
-  if(o.iron)add("Quebrar a Vontade de Ferro","Domine e humilhe. Cada humilhação tem uma chance de tirar o traço; às vezes bastam duas, às vezes muitas. Cada humilhação também baixa o nível e pode trazer fraquezas novas, então pare assim que o traço sair.","r","Alto");
+  if(o.iron)add("Quebrar a Vontade de Ferro","Domine e humilhe. Cada humilhação tem uma chance de tirar o traço. Jogadores recomendam humilhar no máximo 2 vezes: a partir da terceira, o orc sempre corre o risco de perder imunidade, fúria ou bônus e ganhar fraqueza. Dica: domine um posto avançado em cada região para fazer as humilhações lá.","r","Alto");
   if(o.nv>o.me)add("Baixar o nível para recrutar",`Ele está no nível ${o.nv} e você no ${o.me}. Só dá para recrutar orc do seu nível ou abaixo: humilhe até ele ficar no ${o.me} ou menos, ou suba você antes.`,"c","Médio");
   add("Dominar e recrutar","Quebre o orc em combate, domine e escolha recrutar. Daí em diante ele é seu seguidor e entra nos passos abaixo.","c","Baixo");
  }
  if(o.sit=="onl")add("Atenção: orc vindo do online","Jogadores contam que um orc recrutado em vingança online não ganha traços novos depois que a missão acaba. Se ainda estiver na missão, faça ele matar os capitães em volta para subir. Não o mande ser guarda-costas de um Chefe de Guerra durante a missão, ou ele não chega à sua guarnição.","r","—");
+ const disc=[];
+ if(o.imu.includes("mald"))disc.push("veio imune a maldição");
+ if(o.enf)disc.push("é enfurecido por um elemento a que ainda não é imune (difícil ganhar essa imunidade depois, a não ser que ele já tenha nascido com a imunidade e a fúria juntas)");
+ if(o.flech)disc.push("é atordoado ou imobilizado por flechas (muito difícil ganhar imunidade a flechas)");
+ if(o.exa)disc.push("tem Exaustão: fica atordoado quando a fúria acaba, e até hoje ninguém achou jeito de tirar");
+ if(o.abal&&o.fun!="chefe")disc.push("tem Mestre abalado e não é Chefe de Guerra");
+ const alvo7=new Set([...o.imu,...o.want]).size>=6;
+ if(disc.length)add(alvo7?"Este orc é candidato a descarte":"Sinais de alerta",`${alvo7?"Para uma meta perto do 7777, jogadores recomendam descartar orcs que ":"Jogadores evitam investir muito em orcs que "}${disc.join("; ")}. ${alvo7?"Considere começar com outro orc.":"Para metas menores ele ainda pode servir."}`,"r","—");
+ if(alvo7)add("Escolha bem a base",`<ul><li>Procure orcs com 6 ou 7 atributos de classe: são os mais fáceis de levar ao 7777.</li><li>Se você já passou do nível 65, use orcs das Arenas de Luta como base.</li><li>Medo de moscas e de aranhas não é motivo de descarte: dá para transformar, por exemplo, em O Infestado.</li></ul>`,"r","—");
  // 1. armadilha do elemento
  if(o.ele!="nada"&&elem.includes(o.ele))add("Desarmar a armadilha do próprio elemento",`A arma dele é de ${gl(GE,o.ele).toLowerCase()} e ele é fraco a isso: vai se atordoar sozinho. Use uma Ordem de Treinamento para trocar o tipo de dano da arma (ex.: por maldição ou veneno, se ele não for fraco a eles). É o primeiro conserto.`,"c","Baixo");
  // 2. nível
- if(o.nv<o.me)add(`Subir do nível ${o.nv} até o ${o.me}`,`Nível baixo vem com mais fraquezas; nível alto, com mais forças. Ele nunca passa do seu nível, então ${o.me} é o teto agora.<ul><li><b>Arenas de Luta:</b> cada vitória rende muita experiência, até 10 níveis. Escolha adversários que ele vença.</li><li><b>Missões de seguidor:</b> mande-o matar capitães inimigos.</li><li>Suba o seu próprio nível também: o teto dele sobe junto.</li></ul>`,"c","Médio (arena pode matar)");
+ if(o.nv<o.me)add(`Subir do nível ${o.nv} até o ${o.me}`,`Nível baixo vem com mais fraquezas; nível alto, com mais forças. Ele nunca passa do seu nível, então ${o.me} é o teto agora.${o.want.length?`<p><b>Não suba direto.</b> Pare em cada janela da escada de imunidades (passo seguinte): flechas entre 18 e 23, execuções antes do 30, fogo e bestas antes do 40.</p>`:""}<ul><li><b>Arenas de Luta:</b> cada vitória rende muita experiência, até 10 níveis. Escolha adversários que ele vença.</li><li><b>Missões de seguidor:</b> mande-o matar capitães inimigos.</li><li>Suba o seu próprio nível também: o teto dele sobe junto.</li></ul>`,"c","Médio (arena pode matar)");
  else if(o.nv>=o.me&&o.sit!="ini")add("Ele já está no seu nível","Para ele crescer mais, você precisa subir de nível primeiro. Enquanto isso, use as missões abaixo para mexer nos traços.","c","—");
  // 3. medos
  if(medos.length)add(`Perder ${medos.length>1?"os medos":"o medo"}: ${medos.map(m=>gl(GF,m).replace("Medo de ","").toLowerCase()).join(", ")}`,"Medos costumam sumir com o nível, então o passo anterior já ajuda. Para acelerar, use missões Nemesis de provação e de caçada de feras: elas podem adicionar ou trocar traços. Um jogador estima uns 60% de chance de melhorar e 40% de piorar; se ele lutar mal contra a besta, pode ganhar uma fraqueza mortal.","r","Médio");
@@ -1089,8 +1125,12 @@ function fplan(){const o=fcur(),st=[],nome=esc(o.nome||"seu orc");
   mald:["Um jogador cita uma arma amaldiçoada (por Ordem de Treinamento) junto com um Senhor da tribo Mística na região. Método pouco documentado.","r"],
   furt:["Use furtividade contra ele várias vezes nas lutas e depois deixe-o morrer ou matar você, esperando ele voltar. Jogadores dizem que assim já ganharam imunidade a furtividade.","r"],
   bestas:["Missões de caçada de feras e provação: lutando bem contra bestas, pode ganhar a força; lutando mal, ganha fraqueza.","r"],
-  gelo:["Sem método conhecido além de nível alto, enganar a morte e sorte.","x"],dist:["Sem método conhecido além de nível alto, enganar a morte e sorte.","x"],exec:["Sem método conhecido além de nível alto, enganar a morte e sorte.","x"]};
- if(faltam.length)add(`Buscar ${faltam.length>1?`as ${faltam.length} imunidades`:"a imunidade"}: ${faltam.map(k=>gl(GI,k).toLowerCase()).join(", ")}`,`<ul>${faltam.map(k=>`<li><b>${gl(GI,k)}:</b> ${IM[k][0]} <span class="tag ${S_[IM[k][1]][0]}" style="font-size:9px">${S_[IM[k][1]][1]}</span></li>`).join("")}</ul>Regra geral: nível alto traz mais forças, e cada vez que ele engana a morte os traços são sorteados de novo. Nunca decapite o orc que você quer melhorar.`,"r","Alto (envolve morrer)");
+  gelo:["Dentro da janela, ataque com gelo e deixe-o te vencer ou enganar a morte; repita até ganhar.","r"],dist:["Dentro da janela, use muitas flechas nele nas lutas e deixe-o te vencer ou enganar a morte; repita até ganhar.","r"],exec:["Dentro da janela, tente execuções nele e deixe-o te vencer ou enganar a morte (sem decapitar); repita até ganhar.","r"]};
+ const LAD=[["dist","entre os níveis 18 e 23"],["exec","antes do nível 30"],["fogo","antes do nível 40"],["bestas","antes do nível 40"],["veneno","depois do 40"],["gelo","depois do veneno"],["mald","por último"]];
+ const furtOk=o.imu.includes("furt");
+ const ord=LAD.filter(([k])=>faltam.includes(k)&&!(k=="bestas"&&furtOk));
+ const extra=faltam.filter(k=>!LAD.some(([l])=>l==k));
+ if(ord.length||extra.length||(o.want.length&&!o.mf))add(`Buscar as imunidades na ordem certa`,`Jogadores que montam orcs "7777" seguem uma escada por nível: cada imunidade tem uma janela em que é mais fácil de pegar.<ol class="ladder">${ord.map(([k,w])=>`<li><b>${gl(GI,k)}</b> · ${w}. <span class="how">${IM[k][0]}</span></li>`).join("")}${extra.map(k=>`<li><b>${gl(GI,k)}</b> · sem janela definida. <span class="how">${IM[k][0]}</span></li>`).join("")}</ol>${o.mf?"":`<p><b>Bônus Matador de Feras:</b> tente pegar junto com fogo e bestas, antes do nível 40. Ele elimina feras com um golpe.</p>`}${furtOk?`<p><b>Ele já veio imune a furtividade:</b> excelente. Nesse caso pule a imunidade a bestas e busque só o Matador de Feras; com ele, na prática, o orc fica com 8 imunidades.</p>`:""}<p>Nunca decapite o orc que você quer melhorar, e cada vez que ele engana a morte os traços são sorteados de novo.</p>`,"r","Alto (envolve morrer e humilhar)");
  // 6. lendário
  if(o.lend&&o.rar!="lend")add("Tornar lendário",`<ul><li><b>Ordem de Treinamento lendária:</b> o caminho mais direto; transforma um orc comum com bons traços em lendário. Vem nos baús de espólios de guerra (conquistas e vinganças online) e nos desafios da comunidade.</li><li><b>Deixar ele te matar várias vezes:</b> cada vitória sobre Talion o fortalece, até chegar a Épico ou Lendário.</li><li><b>Cicatriz lendária:</b> morrer por fogo, ser cortado ao meio e afins (capítulo VI).</li></ul>Faça isso depois de acertar os traços: uma ordem épica troca o traço épico que ele já tem.`,"c","Baixo");
  // 7. classe / tipo / função
@@ -1100,7 +1140,7 @@ function fplan(){const o=fcur(),st=[],nome=esc(o.nome||"seu orc");
  if(o.tipo=="arqueiro"&&(o.fun=="guarda"||o.fun=="arena"))add("Aviso sobre arqueiros","Jogadores acham arqueiros e caçadores básicos fracos sem muito investimento. Para guarda-costas ou arena, um tipo de corpo a corpo costuma render mais; se for ficar com ele, a classe Atirador ajuda.","r","—");
  // realismo
  const alvo=new Set([...o.imu,...o.want]).size;
- const real=alvo<=4?["Meta realista","Os melhores orcs que jogadores relatam têm umas 4 imunidades. Sua meta está nesse patamar.","t-ok"]:alvo<=6?["Meta ambiciosa",`Você quer ${alvo} imunidades. Os melhores orcs relatados têm umas 4; passar disso exige muita repetição e sorte.`,"t-rel"]:["Meta quase impossível",`Você quer ${alvo} imunidades. Jogadores relatam que chegar a 7 exige farmar Arenas por muito tempo e pura sorte, e o jogo tem só umas 9 no total. Trate como sonho, não como plano: priorize fogo, bestas, furtividade e execuções.`,"t-leg"];
+ const real=alvo<=4?["Meta realista","Os melhores orcs que jogadores relatam têm umas 4 imunidades. Sua meta está nesse patamar.","t-ok"]:alvo<=6?["Meta ambiciosa",`Você quer ${alvo} imunidades. Os melhores orcs relatados têm umas 4; passar disso exige muita repetição e sorte.`,"t-rel"]:["Meta 7777",`Você quer ${alvo} imunidades. Jogadores dedicados dizem que dá, seguindo a escada por nível com muita paciência e recarregando o jogo. Mas o designer do jogo disse que cada orc tem uma fraqueza embutida que nunca sai, e muitos 7777 do online são feitos com trapaça. Conte com muitas horas.`,"t-leg"];
  if(!st.length)add("Nada a fazer","Com o que você marcou, ele já atende à meta. Marque imunidades desejadas ou fraquezas para gerar um plano.","c","—");
  $("plan").innerHTML=`<div class="clip"><span>Ordem de campanha · ${nome}</span><span>${o.raca=="olog"?"Olog":"Uruk"} · nv ${o.nv} · ${gl(GT,o.tipo)}</span></div>
  <h2>Plano para ${nome}</h2>
