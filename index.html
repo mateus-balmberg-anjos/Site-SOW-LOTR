@@ -1015,8 +1015,8 @@ const GT=[["guerreiro","Guerreiro"],["arqueiro","Arqueiro"],["selvagem","Selvage
 const GE=[["nada","Nenhum"],["fogo","Fogo"],["veneno","Veneno"],["mald","Maldição"],["gelo","Gelo"]];
 const GFUN=[["guarda","Guarda-costas"],["senhor","Senhor de fortaleza"],["chefe","Chefe de Guerra"],["arena","Arenas de Luta"],["espiao","Espião"]];
 const gl=(L,k)=>(L.find(x=>x[0]==k)||["",k])[1];
-const newOrc=()=>({id:"g"+Date.now(),nome:"",raca:"uruk",nv:12,me:30,rar:"comum",tipo:"arqueiro",cls:"outra",sit:"seg",fra:["veneno","m_moscas"],imu:[],ele:"nada",iron:false,want:GI.map(x=>x[0]),zero:true,lend:true,fun:"guarda"});
-let F=store.get("arq-forja",null);if(!F||!F.orcs||!F.orcs.length){const o=newOrc();o.nome="Exemplo";F={orcs:[o],cur:o.id}}
+const newOrc=()=>({id:"g"+Date.now()+Math.random().toString(36).slice(2,6),nome:"",raca:"uruk",nv:1,me:1,rar:"comum",tipo:"guerreiro",cls:"outra",sit:"seg",fra:[],imu:[],ele:"nada",iron:false,want:[],zero:false,lend:false,fun:"guarda"});
+let F=store.get("arq-forja",null);if(F&&F.orcs)F.orcs=F.orcs.filter(o=>o.nome!="Exemplo");if(!F||!F.orcs||!F.orcs.length){const o=newOrc();F={orcs:[o],cur:o.id}}
 const fcur=()=>F.orcs.find(o=>o.id==F.cur)||F.orcs[0];
 const fsave=()=>store.set("arq-forja",F);
 const BEAST=["m_caragor","m_ghul","m_aranha","m_graug"];
@@ -1049,9 +1049,9 @@ function finit(){
  $("forgeForm").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const g=b.parentElement.id,k=b.dataset.k,o=fcur(),key={gFra:"fra",gImu:"imu",gEle:"ele",gWant:"want"}[g];
   if(key=="ele")o.ele=k;else o[key]=o[key].includes(k)?o[key].filter(x=>x!=k):[...o[key],k];
   frules(o,key);fsave();fform(true)});
- const fdel=id=>{if(F.orcs.length<=1){const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs=[o];F.cur=o.id}else{F.orcs=F.orcs.filter(x=>x.id!=id);if(!F.orcs.some(x=>x.id==F.cur))F.cur=F.orcs[0].id}fsave();fform()};
+ const fdel=id=>{if(F.orcs.length<=1){const o=newOrc();F.orcs=[o];F.cur=o.id}else{F.orcs=F.orcs.filter(x=>x.id!=id);if(!F.orcs.some(x=>x.id==F.cur))F.cur=F.orcs[0].id}fsave();fform()};
 $("forgeList").addEventListener("click",e=>{const x=e.target.closest("[data-ox]");if(x){fdel(x.dataset.ox);return}const b=e.target.closest("[data-o]");if(b){F.cur=b.dataset.o;fsave();fform()}});
- $("forgeNew").onclick=()=>{const o=newOrc();o.fra=[];o.want=[];o.nv=1;F.orcs.push(o);F.cur=o.id;fsave();fform();$("gNome").focus()};
+ $("forgeNew").onclick=()=>{const o=newOrc();F.orcs.push(o);F.cur=o.id;fsave();fform();$("gNome").focus()};
  $("forgeDel").onclick=()=>fdel(F.cur);
  $("forgeGo").onclick=fgen;
 }
